@@ -1,4 +1,0 @@
-# Historical direct package versions. Select a compatible CUDA/PyTorch stack separately.
-lerobot[pusht]==0.7.0
-gymnasium==1.4.0
-gym-pusht==0.1.8
