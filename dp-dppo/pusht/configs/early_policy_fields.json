@@ -1,0 +1,23 @@
+{
+  "type": "diffusion",
+  "n_obs_steps": 2,
+  "horizon": 16,
+  "n_action_steps": 8,
+  "vision_backbone": "resnet18",
+  "crop_shape": [
+    84,
+    84
+  ],
+  "noise_scheduler_type": "DDPM",
+  "num_train_timesteps": 100,
+  "beta_schedule": "squaredcos_cap_v2",
+  "optimizer_lr": 0.0001,
+  "optimizer_betas": [
+    0.95,
+    0.999
+  ],
+  "optimizer_eps": 1e-08,
+  "optimizer_weight_decay": 1e-06,
+  "scheduler_name": "cosine",
+  "scheduler_warmup_steps": 500
+}
