@@ -1,0 +1,54 @@
+{
+  "protocol_id": "actor_dose_diagnostic_v1",
+  "status": "fixed_before_evaluation",
+  "created_date": "2026-12-19",
+  "research_question": "Does additional actor-only optimization cause action-critic scores to become disconnected from realized returns, and how much do generated actions drift across actor doses?",
+  "scope": "Diagnostic evaluation only on existing shortened-training MuJoCo Walker2D checkpoints; no training and no checkpoint modification.",
+  "independent_training_seeds": [2, 3, 4],
+  "models": {
+    "source_0": "Existing source checkpoint before actor-dose continuation",
+    "actor_50k": "Existing checkpoint after 50000 additional actor-only gradient updates",
+    "actor_200k": "Existing checkpoint after 200000 additional actor-only gradient updates"
+  },
+  "controls": {
+    "new_environment_interactions_for_training": 0,
+    "new_model_training": false,
+    "modify_existing_checkpoints": false,
+    "same_states_and_policy_seeds_across_actor_doses": true,
+    "twin_critics_within_each_checkpoint": "unchanged from the corresponding existing checkpoint"
+  },
+  "fresh_evaluation": {
+    "states_per_model": 32,
+    "candidate_chunks_per_state": 4,
+    "followups_per_candidate": 4,
+    "candidate_rollouts_per_model": 512,
+    "models_total": 9,
+    "candidate_rollouts_total": 4608,
+    "environment_seeds": "70000..70031",
+    "candidate_policy_seeds": "71000..71031",
+    "followup_policy_seeds": "72000..72127",
+    "save_candidate_action_chunks": true
+  },
+  "preregistered_metrics": [
+    "mean_q_score",
+    "mean_actual_discounted_return",
+    "mean_absolute_q_minus_actual",
+    "pooled_pearson_q_vs_actual",
+    "mean_spearman_per_state",
+    "pairwise_concordance_rate",
+    "top1_oracle_accuracy",
+    "mean_top1_regret",
+    "paired_candidate_action_rms_drift_from_source"
+  ],
+  "interpretation": {
+    "critic_overoptimization_supported_if": "Actor dose increases action drift while critic scores and realized returns become less aligned or Q-minus-actual error increases.",
+    "alternative_explanations": "Policy stochasticity, limited state coverage, shortened source training, and Monte Carlo return noise can also affect the metrics.",
+    "limitation": "Fresh-initial-state candidate auditing is not exact Q calibration over full trajectories. Results apply only to these checkpoints and interventions, not to full joint DSRL training in general."
+  },
+  "execution": {
+    "smoke_test_first": "Seed 2 source_0 only, one fresh state, four candidates and four follow-ups; output must be validated before the full run.",
+    "full_output_directory": "runs/actor_dose_diagnostic",
+    "smoke_output_directory": "runs/actor_dose_diagnostic_smoke",
+    "refuse_to_reuse_output_directories": true
+  }
+}

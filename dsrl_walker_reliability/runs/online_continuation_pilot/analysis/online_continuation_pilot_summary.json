@@ -1,0 +1,139 @@
+{
+  "scope": "Single-development-seed online DSRL continuation pilot; not independent confirmation",
+  "training_seed": 2,
+  "new_environment_transitions": 80000,
+  "actor_updates_added": 200000,
+  "noise_critic_updates_added": 100000,
+  "evaluation_episodes": 500,
+  "policy_metrics": {
+    "source_0": {
+      "episodes": 100,
+      "return_mean": 3603.5048224393213,
+      "return_median": 3836.8447116216703,
+      "return_std": 630.3505137527488,
+      "early_termination_rate": 0.17,
+      "early_termination_episodes": 17,
+      "worst_20pct_return_mean": 2602.1997781794516
+    },
+    "actor_200k_fixed": {
+      "episodes": 100,
+      "return_mean": 3590.149043107927,
+      "return_median": 3824.8634195774794,
+      "return_std": 608.8429361444641,
+      "early_termination_rate": 0.18,
+      "early_termination_episodes": 18,
+      "worst_20pct_return_mean": 2584.4195505306125
+    },
+    "joint_200k_fixed": {
+      "episodes": 100,
+      "return_mean": 2005.398368426729,
+      "return_median": 1806.0795761942863,
+      "return_std": 740.2024229796278,
+      "early_termination_rate": 0.98,
+      "early_termination_episodes": 98,
+      "worst_20pct_return_mean": 1255.8567238695919
+    },
+    "online_40k": {
+      "episodes": 100,
+      "return_mean": 3175.7113675124697,
+      "return_median": 3880.1642412543297,
+      "return_std": 1297.9701482385212,
+      "early_termination_rate": 0.29,
+      "early_termination_episodes": 29,
+      "worst_20pct_return_mean": 771.8226077869534
+    },
+    "online_80k": {
+      "episodes": 100,
+      "return_mean": 3788.643490665704,
+      "return_median": 3867.811920121312,
+      "return_std": 400.68164143822713,
+      "early_termination_rate": 0.05,
+      "early_termination_episodes": 5,
+      "worst_20pct_return_mean": 3378.8384055882693
+    }
+  },
+  "contrasts": {
+    "primary_online80k_minus_source": {
+      "return_mean_change": 185.13866822638258,
+      "return_change_evaluation_bootstrap_95pct_ci": [
+        35.882502217989725,
+        337.5268143987116
+      ],
+      "early_termination_rate_change": -0.12,
+      "early_termination_change_evaluation_bootstrap_95pct_ci": [
+        -0.21,
+        -0.03
+      ],
+      "return_improved_episodes": 62,
+      "return_worsened_episodes": 38
+    },
+    "online80k_minus_joint200k_fixed": {
+      "return_mean_change": 1783.245122238975,
+      "return_change_evaluation_bootstrap_95pct_ci": [
+        1607.3424069515936,
+        1951.3891635186021
+      ],
+      "early_termination_rate_change": -0.93,
+      "early_termination_change_evaluation_bootstrap_95pct_ci": [
+        -0.98,
+        -0.88
+      ],
+      "return_improved_episodes": 93,
+      "return_worsened_episodes": 7
+    },
+    "online80k_minus_actor200k_fixed": {
+      "return_mean_change": 198.49444755777716,
+      "return_change_evaluation_bootstrap_95pct_ci": [
+        61.768940377127386,
+        339.2224516858235
+      ],
+      "early_termination_rate_change": -0.13,
+      "early_termination_change_evaluation_bootstrap_95pct_ci": [
+        -0.22,
+        -0.05
+      ],
+      "return_improved_episodes": 71,
+      "return_worsened_episodes": 29
+    },
+    "online40k_minus_source": {
+      "return_mean_change": -427.79345492685155,
+      "return_change_evaluation_bootstrap_95pct_ci": [
+        -729.1831242047796,
+        -137.66496605961402
+      ],
+      "early_termination_rate_change": 0.12,
+      "early_termination_change_evaluation_bootstrap_95pct_ci": [
+        0.0,
+        0.24
+      ],
+      "return_improved_episodes": 59,
+      "return_worsened_episodes": 41
+    },
+    "online80k_minus_online40k": {
+      "return_mean_change": 612.9321231532341,
+      "return_change_evaluation_bootstrap_95pct_ci": [
+        357.80506321027434,
+        877.2472695166249
+      ],
+      "early_termination_rate_change": -0.24,
+      "early_termination_change_evaluation_bootstrap_95pct_ci": [
+        -0.34,
+        -0.14
+      ],
+      "return_improved_episodes": 48,
+      "return_worsened_episodes": 52
+    }
+  },
+  "confirmation_gate": {
+    "mean_return_positive": true,
+    "early_termination_change_at_most_0.05": true,
+    "expand_to_confirmation": true
+  },
+  "guardrails": [
+    "The development seed is not independent confirmation; any improvement requires the prespecified confirmation stage",
+    "No checkpoint, seed or endpoint replacement based on observed policy outcomes",
+    "A technical failure before policy evaluation may be rerun with identical seeds in a new attempt directory",
+    "Online continuation differs from the fixed-replay arm in fresh data, so a benefit supports the importance of fresh data under this protocol rather than a unique causal mechanism",
+    "Results remain limited to shortened Walker2D training and MuJoCo early-termination proxies"
+  ]
+}

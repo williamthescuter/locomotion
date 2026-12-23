@@ -1,0 +1,150 @@
+{
+  "scope": "Exploratory conservative action-critic scoring for the 100k seed1 model",
+  "protocol": "Select one scoring rule by mean selection lift on 16 development states; evaluate that frozen rule on 32 disjoint fresh states. Other fresh-rule results are shown for transparency, not as independent confirmations.",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "selected_rule": "min_q_minus_0.5_disagreement",
+  "selected_rule_on_development": "min_q_minus_0.5_disagreement",
+  "development_metrics": {
+    "min_q_baseline": {
+      "states": 16,
+      "mean_spearman": -0.0875,
+      "pairwise_concordance_rate": 0.4583333333333333,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_regret_magnitude": 141.25863177650348,
+      "mean_selection_lift": 10.820516394836496
+    },
+    "mean_q": {
+      "states": 16,
+      "mean_spearman": 0.024999999999999994,
+      "pairwise_concordance_rate": 0.5104166666666666,
+      "top1_oracle_accuracy": 0.375,
+      "mean_regret_magnitude": 130.07336029084018,
+      "mean_selection_lift": 22.00578788049979
+    },
+    "min_q_minus_0.25_disagreement": {
+      "states": 16,
+      "mean_spearman": -0.08750000000000001,
+      "pairwise_concordance_rate": 0.4479166666666667,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_regret_magnitude": 141.25863177650348,
+      "mean_selection_lift": 10.820516394836496
+    },
+    "min_q_minus_0.5_disagreement": {
+      "states": 16,
+      "mean_spearman": -0.08750000000000001,
+      "pairwise_concordance_rate": 0.4583333333333333,
+      "top1_oracle_accuracy": 0.375,
+      "mean_regret_magnitude": 127.65434395444689,
+      "mean_selection_lift": 24.4248042168931
+    },
+    "min_q_minus_1_disagreement": {
+      "states": 16,
+      "mean_spearman": -0.1375,
+      "pairwise_concordance_rate": 0.4270833333333333,
+      "top1_oracle_accuracy": 0.375,
+      "mean_regret_magnitude": 153.80710910076002,
+      "mean_selection_lift": -1.7279609294200284
+    },
+    "min_q_minus_2_disagreement": {
+      "states": 16,
+      "mean_spearman": -0.125,
+      "pairwise_concordance_rate": 0.4375,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_regret_magnitude": 177.3106417655623,
+      "mean_selection_lift": -25.231493594222336
+    }
+  },
+  "fresh_metrics": {
+    "min_q_baseline": {
+      "states": 32,
+      "mean_spearman": 0.049999999999999975,
+      "pairwise_concordance_rate": 0.5260416666666666,
+      "top1_oracle_accuracy": 0.34375,
+      "mean_regret_magnitude": 85.82594719413888,
+      "mean_selection_lift": 2.3890165128440373
+    },
+    "mean_q": {
+      "states": 32,
+      "mean_spearman": 0.16249999999999998,
+      "pairwise_concordance_rate": 0.578125,
+      "top1_oracle_accuracy": 0.40625,
+      "mean_regret_magnitude": 74.17683525700963,
+      "mean_selection_lift": 14.038128449973296
+    },
+    "min_q_minus_0.25_disagreement": {
+      "states": 32,
+      "mean_spearman": 0.031249999999999986,
+      "pairwise_concordance_rate": 0.5104166666666666,
+      "top1_oracle_accuracy": 0.375,
+      "mean_regret_magnitude": 73.2309507539779,
+      "mean_selection_lift": 14.98401295300502
+    },
+    "min_q_minus_0.5_disagreement": {
+      "states": 32,
+      "mean_spearman": 0.06249999999999997,
+      "pairwise_concordance_rate": 0.5260416666666666,
+      "top1_oracle_accuracy": 0.40625,
+      "mean_regret_magnitude": 69.02976931644967,
+      "mean_selection_lift": 19.185194390533248
+    },
+    "min_q_minus_1_disagreement": {
+      "states": 32,
+      "mean_spearman": -0.012500000000000011,
+      "pairwise_concordance_rate": 0.5,
+      "top1_oracle_accuracy": 0.34375,
+      "mean_regret_magnitude": 75.53500426293148,
+      "mean_selection_lift": 12.679959444051438
+    },
+    "min_q_minus_2_disagreement": {
+      "states": 32,
+      "mean_spearman": 0.018749999999999992,
+      "pairwise_concordance_rate": 0.5104166666666666,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_regret_magnitude": 78.4309133762864,
+      "mean_selection_lift": 9.784050330696527
+    }
+  },
+  "fresh_selected_rule_vs_baseline": {
+    "mean_spearman": {
+      "change_selected_rule_minus_min_q": 0.012500000000000004,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.15625,
+        0.1875
+      ]
+    },
+    "top1_oracle_accuracy": {
+      "change_selected_rule_minus_min_q": 0.0625,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.0625,
+        0.1875
+      ]
+    },
+    "mean_regret_magnitude": {
+      "change_selected_rule_minus_min_q": -16.79617787768921,
+      "paired_state_bootstrap_95pct_ci": [
+        -42.19373196054515,
+        -1.3870127358100177
+      ]
+    },
+    "mean_selection_lift": {
+      "change_selected_rule_minus_min_q": 16.79617787768921,
+      "paired_state_bootstrap_95pct_ci": [
+        1.3870127358100177,
+        42.19373196054515
+      ]
+    },
+    "pairwise_concordance_rate": {
+      "change_selected_rule_minus_min_q": 0.0,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.07291666666666669,
+        0.078125
+      ]
+    }
+  },
+  "guardrails": [
+    "Realized returns are four-follow-up Monte Carlo estimates, not exact expected Q values.",
+    "State-level candidate selection does not establish episode-level walking improvement; any promising rule requires new-seed policy evaluation.",
+    "The same fresh states are used to compare the selected rule and baseline, but not to select the rule.",
+    "All rules use the official twin action critic; no critic retraining is performed."
+  ]
+}

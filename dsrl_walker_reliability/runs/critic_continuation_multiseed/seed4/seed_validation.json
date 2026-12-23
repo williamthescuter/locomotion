@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "seed": 4,
+  "checkpoint_sha256": {
+    "source_400k": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+    "critic_only": "1ffc91ae225c9f60ccdb24797c79079ed5fb0f8469a08fd24d02cadb24a66739",
+    "joint": "ab872cbea8586626b2b8f7e2021599dfae2b3d804a4ad20e8177d8b82e556aba"
+  },
+  "critic_states_per_model": 32,
+  "candidate_rollouts_per_model": 512,
+  "policy_episodes_per_model_method": 100,
+  "policy_episodes_this_seed": 600,
+  "source_vs_critic_only_k1_exact": true,
+  "source_vs_critic_only_candidate_returns_exact_within_1e-6": true,
+  "evaluation_seeds": {
+    "critic": "env=32000..32031; candidate=42000..42031; followup=43000..43127",
+    "policy": "env=33000..33099; policy=44000..44099"
+  }
+}

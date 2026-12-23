@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-22",
+  "scope": "Two independent executions of the same 200-update seed-2 joint-training smoke configuration",
+  "first_run": "runs/joint_dose_smoke_003",
+  "repeat_run": "runs/joint_dose_repro_smoke",
+  "module_and_optimizer_digests_identical": true,
+  "evaluation_environment_seed": 59000,
+  "evaluation_policy_seed": 69000,
+  "evaluation_return_identical": true,
+  "evaluation_return": 3880.9811932742596,
+  "evaluation_raw_steps": 1000,
+  "replay_unchanged": true,
+  "note": "This is an engineering reproducibility check, not an additional experimental training seed or evidence of policy improvement"
+}

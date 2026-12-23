@@ -1,0 +1,92 @@
+{
+  "scope": "Configuration and prefix-reproducibility audit for the seed-1 100k versus 400k training-dose control",
+  "original_log": "<workspace>\\dsrl_walker_reliability\\runs\\100k_seed1\\training_stdout.log",
+  "extended_log_snapshot": "<workspace>\\dsrl_walker_reliability\\runs\\400k_seed1\\training_stdout_snapshot.log",
+  "original_logged_training_points": 85,
+  "extended_logged_training_points_in_snapshot": 415,
+  "common_gradient_update_counts": 3,
+  "common_gradient_update_range": [
+    2480,
+    18680
+  ],
+  "covers_original_logged_prefix": true,
+  "config_differences": {
+    "log_dir": {
+      "100k": "/path/to/dsrl_walker_reliability/runs/100k_seed1",
+      "400k": "/path/to/dsrl_walker_reliability/runs/400k_seed1"
+    },
+    "name": {
+      "100k": "dsrl_walker_100k_seed1",
+      "400k": "dsrl_walker_400k_seed1"
+    },
+    "save_model_interval": {
+      "100k": 10000,
+      "400k": 5000
+    },
+    "train.total_timesteps": {
+      "100k": 17000,
+      "400k": 92000
+    }
+  },
+  "unexpected_config_changes": [],
+  "comparisons": {
+    "total_timesteps": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 0,
+      "all_exactly_equal": true,
+      "all_close_1e-12": true
+    },
+    "ep_rew_mean": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 450.0,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    },
+    "ep_len_mean": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 24.0,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    },
+    "actor_loss": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 40.0,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    },
+    "critic_loss": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 339.0,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    },
+    "noise_critic_loss": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 280.0,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    },
+    "ent_coef": {
+      "matched_log_points": 3,
+      "first_matched_gradient_update": 2480,
+      "last_matched_gradient_update": 18680,
+      "max_absolute_difference": 0.035,
+      "all_exactly_equal": false,
+      "all_close_1e-12": false
+    }
+  },
+  "prefix_exactly_reproduced": false,
+  "interpretation": "The training prefix is not bit-exact despite matched optimization settings and seed. Treat this as a matched-configuration dose comparison, not a deterministic continuation; one training seed remains a limitation."
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "Official online DSRL continuation with fresh environment transitions",
+  "mode": "joint_official_online_fresh_data",
+  "seed": 4,
+  "optimization_seed": 7004,
+  "online_environment_seed": 20004,
+  "source_checkpoint": "/path/to/dsrl_walker_reliability/runs/critic_continuation_multiseed/seed4/base/gym-dsrl/dsrl_walker_400k_seed4/2026-12-18_20-17-07_4/checkpoint/final.zip",
+  "source_checkpoint_sha256": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+  "initial_replay_file": "/path/to/dsrl_walker_reliability/runs/critic_continuation_multiseed/seed4/continuation/shared_initial_replay.npz",
+  "initial_replay_file_sha256": "7cca747c4f5513bf9bb4fd10b83b7deac76304178b35a9d329326e3b369154fc",
+  "initial_replay_digest": "4c8af796310b16894b3f9e29c8a4c8e39acdb33513f71de466e1b0c18d1ac789",
+  "initial_replay_size": 2001,
+  "initial_num_timesteps": 92000,
+  "final_num_timesteps": 172000,
+  "new_environment_transitions": 80000,
+  "new_replay_transitions": 80000,
+  "final_replay_size": 22001,
+  "final_replay_digest": "964d57587483f3d08cf19b447039e482afb37f7625c19821cda07c85f0a25f47",
+  "online_replay_file": "/path/to/dsrl_walker_reliability/runs/online_continuation_confirmation/seed4/training/online_replay.npz",
+  "online_replay_file_sha256": "b609e21955b02c002e03ca551f4103321e36ead7b54a070e353c08772289ec20",
+  "source_cumulative_official_gradient_updates": 230000,
+  "actor_updates_added": 200000,
+  "expected_actor_updates_added": 200000,
+  "noise_critic_updates_added": 100000,
+  "main_gradient_steps_per_train_call": 20,
+  "noise_critic_gradient_steps_per_train_call": 10,
+  "checkpoints": {
+    "40000": {
+      "path": "/path/to/dsrl_walker_reliability/runs/online_continuation_confirmation/seed4/training/online_40000.zip",
+      "sha256": "f8a298663787b9c1357b721ee15592cf256db7e1441317984a44a1e348cc00d6",
+      "expected_actor_updates_added": 100000,
+      "zip_corrupt_member": null
+    },
+    "80000": {
+      "path": "/path/to/dsrl_walker_reliability/runs/online_continuation_confirmation/seed4/training/online_80000.zip",
+      "sha256": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26",
+      "expected_actor_updates_added": 200000,
+      "zip_corrupt_member": null
+    }
+  },
+  "module_and_optimizer_digests_before": {
+    "actor": "4847fc2ff441c32fb5efe42102974e4399304a87a648753a32cd4a520f0712dc",
+    "action_critic": "43897d436b982b3776af832f3069f11f5efb9838ca0d815982e1458189ae1207",
+    "action_critic_target": "9f97b815924250c1381e5cd8ca94478f306a046f23bb6186d08947e975ea77f0",
+    "noise_critic": "5c6bdb97d774df3df6a5ba3f5cd4892414fdb0ad7128e3819610d0aad107c10b",
+    "entropy_coefficient": "b463292741bf8a4acfd469de5275adbd8835fa68d416d09a2c18bb34c5396762",
+    "actor_optimizer": "00576c04fc09328ea5ec577504e935c6274fb8206e85449d9916701ef4a222dd",
+    "action_critic_optimizer": "e11fa66719489cb27f8a11448ace7c121272f656dc46d45a29a5b2fc68423ca8",
+    "noise_critic_optimizer": "1b95ab56343e953701f9e1459d3687bb85d4d1972f3fe815649028e4eac97415",
+    "entropy_optimizer": "a6b6da6bb40bec15701bcc85be772693db2081b91cdc65bcbba651618540411a"
+  },
+  "module_and_optimizer_digests_after": {
+    "actor": "e654eedec1e70c6adab95ae62633aca04197c73afdf76a1bee5cfbf5e4c3ae44",
+    "action_critic": "dfaa17996ab8f78fc0a2f4c0233aebe8d28ce6885ae1e8347c9ec4174ebd006b",
+    "action_critic_target": "1cc62fe4fbea4270bcc0365a728210b949ccb5f14a0cf23c074059414f008200",
+    "noise_critic": "e17b1a389cbb317de4ba250b578d0d42e1702885372752f1546e6d3eabd66799",
+    "entropy_coefficient": "462f258e0694fdb042f8f23a9811257e1cf15c207f172fb69046349f7662f3ba",
+    "actor_optimizer": "0be8780798ed52657671c68785b3fbe9ff792f3633f9a474a873e5b8541d6fe3",
+    "action_critic_optimizer": "c87af5eaa622a35b34d023ebeda78a4b17dff67c880ee6c1e88ecf83844e1bad",
+    "noise_critic_optimizer": "245784fabf35e5949655debe569510a2a7e1deea4516d5b153dd4e50918ed9c8",
+    "entropy_optimizer": "f3b576d23552da2184af2d6b36e3ace6fb9393d0d8c61ef7647a38535d834f1a"
+  },
+  "unchanged": {
+    "actor": false,
+    "action_critic": false,
+    "action_critic_target": false,
+    "noise_critic": false,
+    "entropy_coefficient": false,
+    "actor_optimizer": false,
+    "action_critic_optimizer": false,
+    "noise_critic_optimizer": false,
+    "entropy_optimizer": false
+  },
+  "elapsed_seconds": 2733.4787437140476
+}

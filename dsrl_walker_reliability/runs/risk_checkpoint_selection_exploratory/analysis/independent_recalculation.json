@@ -1,0 +1,50 @@
+{
+  "validation_episodes_verified": 1800,
+  "test_episodes_verified": 1200,
+  "seeds": {
+    "2": {
+      "selected_model": "online_80k",
+      "return_change": 191.77380417669016,
+      "early_termination_rate_change": -0.15,
+      "worst_20pct_return_change": 829.2083047268911,
+      "useful_rule_recalculated": true
+    },
+    "3": {
+      "selected_model": "source_0",
+      "return_change": 0.0,
+      "early_termination_rate_change": 0.0,
+      "worst_20pct_return_change": 0.0,
+      "useful_rule_recalculated": false
+    },
+    "4": {
+      "selected_model": "online_80k",
+      "return_change": 34.52140705704252,
+      "early_termination_rate_change": -0.005,
+      "worst_20pct_return_change": 151.98836553259753,
+      "useful_rule_recalculated": true
+    }
+  },
+  "file_sha256": {
+    "seed2_validation_source_0": "abf473b3d1d1aad037981d7551d7edfb44130c288a468150892ac132f8af05c7",
+    "seed2_validation_online_40k": "85ffeb36b79536c6cc804d0d751dad57c8fd102cc2317e731a19127778d181ac",
+    "seed2_validation_online_80k": "cd71f70dc8a824385cf19c8de59a10ffa733a3872fb0d0483c799aed62f1b577",
+    "seed2_test_source_0": "f20fca39441045ee68ccc8ef84cfebf6177f89eedb8dcf3bd41f540bb8f0fbcf",
+    "seed2_test_selected": "4f60f47f5b5e77f9497237892fb5b4bddcec386ba66b3bebe94c16e58336a235",
+    "seed3_validation_source_0": "f86d0fa5668b5e49d525620ed69f79fbcccd36f4af7e37d47269313fba1cb198",
+    "seed3_validation_online_40k": "0afe93c7dd0f4474efa8757e003654bee2f9ca1302b07dc2b799fd78f8d50367",
+    "seed3_validation_online_80k": "d169afab7ef7fd0f79e205bd2a5d0da9c4458880ea459789e45f666d4aca8cb2",
+    "seed3_test_source_0": "8b1517f957e173fbc184e1e1aa59312ba2dedeaad1a3f19220b0c266418bc8cb",
+    "seed3_test_selected": "e0965fddb32e75e3a2048b3ffccdb9cf2d2be6542426535da12439811421b5cf",
+    "seed4_validation_source_0": "25902a860c1270ad0b844a8d57ba0a5c05a8ffe0269ed68e293f918c6cbbeb50",
+    "seed4_validation_online_40k": "b5d9e74a48b105e8772a4fb0eb38dc6c41196f693ba47f3aff427b1783bfc5c5",
+    "seed4_validation_online_80k": "4480249bf011685bbff5421700651fe5f28ea47ac5cebc858cff2472faa84fed",
+    "seed4_test_source_0": "b7a3a9a5c84c45f884cc26e5c3611aef0bda25b860971bdec9fe9067168823e4",
+    "seed4_test_selected": "c36ce7bfc406f17df5ad85912a256dae1033d9c498ce2fcc672a664af5a41c35"
+  },
+  "cross_seed_recalculated": {
+    "mean_return_change": 75.4317370779109,
+    "mean_early_termination_rate_change": -0.051666666666666666,
+    "mean_worst_20pct_return_change": 327.06555675316287,
+    "all_selection_choices_and_summary_point_estimates_match": true
+  }
+}

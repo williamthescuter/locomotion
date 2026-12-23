@@ -1,0 +1,283 @@
+{
+  "scope": "Development-set paired comparison of inference-time interventions; no retraining",
+  "validation": {
+    "three_training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "stochastic_k1",
+      "deterministic_k1",
+      "stochastic_k4",
+      "stochastic_k8"
+    ],
+    "episodes_per_method_per_seed": 20,
+    "total_episodes": 240,
+    "same_fixed_seed_pairs_across_all_methods": true,
+    "checkpoint_hashes_match_original_training_runs": true,
+    "five_step_replay_exact_on_repeated_gpu_runs": true,
+    "five_step_replay_exact_on_repeated_cpu_runs": true,
+    "one_episode_cross_script_replay_exact": true,
+    "cross_device_note": "GPU and CPU traces differ only by small floating-point errors; formal comparisons use one device."
+  },
+  "per_method": {
+    "stochastic_k1": {
+      "candidate_k": 1,
+      "actor_deterministic": false,
+      "critic_selection": false,
+      "per_training_seed": [
+        {
+          "training_seed": 1,
+          "return_mean": 3345.0353157788513,
+          "return_median": 3656.7398484945297,
+          "return_min": 1770.096217751503,
+          "worst_20pct_return_mean_cvar": 2010.547359406948,
+          "early_termination_rate": 0.3,
+          "early_termination_episodes": 6,
+          "full_length_episodes": 14,
+          "mean_action_selection_ms": 2.797803276605511
+        },
+        {
+          "training_seed": 2,
+          "return_mean": 3289.7833829760552,
+          "return_median": 3653.5320514440536,
+          "return_min": 1368.9006788730621,
+          "worst_20pct_return_mean_cvar": 1792.6160703599453,
+          "early_termination_rate": 0.3,
+          "early_termination_episodes": 6,
+          "full_length_episodes": 14,
+          "mean_action_selection_ms": 2.80341275158594
+        },
+        {
+          "training_seed": 3,
+          "return_mean": 3610.085753624141,
+          "return_median": 3795.0674652457237,
+          "return_min": 1824.2115720510483,
+          "worst_20pct_return_mean_cvar": 2779.851102799177,
+          "early_termination_rate": 0.1,
+          "early_termination_episodes": 2,
+          "full_length_episodes": 18,
+          "mean_action_selection_ms": 2.783095373230929
+        }
+      ],
+      "pooled_60_episode_descriptive": {
+        "return_mean": 3414.968150793016,
+        "return_std_sample": 712.8114694377459,
+        "return_median": 3700.661901950836,
+        "return_min": 1368.9006788730621,
+        "return_max": 3948.397074639797,
+        "worst_20pct_return_mean_cvar": 2125.9929915070534,
+        "early_termination_rate": 0.23333333333333334,
+        "early_termination_episodes": 14,
+        "full_length_episodes": 46,
+        "raw_length_mean": 917.9333333333333,
+        "mean_action_selection_ms": 2.7947704671407934
+      },
+      "paired_vs_stochastic_k1": {
+        "mean_return_difference": 0.0,
+        "median_return_difference": 0.0,
+        "improved_episodes": 0,
+        "worsened_episodes": 0,
+        "unchanged_episodes": 60,
+        "early_termination_rate_difference": 0.0,
+        "early_terminations_prevented": 0,
+        "early_terminations_induced": 0,
+        "mean_raw_length_difference": 0.0
+      }
+    },
+    "deterministic_k1": {
+      "candidate_k": 1,
+      "actor_deterministic": true,
+      "critic_selection": false,
+      "per_training_seed": [
+        {
+          "training_seed": 1,
+          "return_mean": 2758.650553429127,
+          "return_median": 3442.768698811531,
+          "return_min": 422.78845179080963,
+          "worst_20pct_return_mean_cvar": 996.7577909827232,
+          "early_termination_rate": 0.5,
+          "early_termination_episodes": 10,
+          "full_length_episodes": 10,
+          "mean_action_selection_ms": 2.7529735050192206
+        },
+        {
+          "training_seed": 2,
+          "return_mean": 3433.3963916480543,
+          "return_median": 3707.4578624367714,
+          "return_min": 1873.3797385692596,
+          "worst_20pct_return_mean_cvar": 2308.3178328871727,
+          "early_termination_rate": 0.25,
+          "early_termination_episodes": 5,
+          "full_length_episodes": 15,
+          "mean_action_selection_ms": 2.7652011716957863
+        },
+        {
+          "training_seed": 3,
+          "return_mean": 3510.2850897461176,
+          "return_median": 3777.807080298662,
+          "return_min": 1499.5192911624908,
+          "worst_20pct_return_mean_cvar": 2233.8563607931137,
+          "early_termination_rate": 0.2,
+          "early_termination_episodes": 4,
+          "full_length_episodes": 16,
+          "mean_action_selection_ms": 2.737259341816819
+        }
+      ],
+      "pooled_60_episode_descriptive": {
+        "return_mean": 3234.1106782744328,
+        "return_std_sample": 927.7123274452174,
+        "return_median": 3727.257968902588,
+        "return_min": 422.78845179080963,
+        "return_max": 4017.918384552002,
+        "worst_20pct_return_mean_cvar": 1590.8220557967823,
+        "early_termination_rate": 0.31666666666666665,
+        "early_termination_episodes": 19,
+        "full_length_episodes": 41,
+        "raw_length_mean": 868.8666666666667,
+        "mean_action_selection_ms": 2.751811339510609
+      },
+      "paired_vs_stochastic_k1": {
+        "mean_return_difference": -180.85747251858314,
+        "median_return_difference": -25.567248225212097,
+        "improved_episodes": 27,
+        "worsened_episodes": 33,
+        "unchanged_episodes": 0,
+        "early_termination_rate_difference": 0.08333333333333333,
+        "early_terminations_prevented": 8,
+        "early_terminations_induced": 13,
+        "mean_raw_length_difference": -49.06666666666667
+      }
+    },
+    "stochastic_k4": {
+      "candidate_k": 4,
+      "actor_deterministic": false,
+      "critic_selection": true,
+      "per_training_seed": [
+        {
+          "training_seed": 1,
+          "return_mean": 3353.775785224326,
+          "return_median": 3722.211978673935,
+          "return_min": 1433.0117005109787,
+          "worst_20pct_return_mean_cvar": 1971.6512850522995,
+          "early_termination_rate": 0.25,
+          "early_termination_episodes": 5,
+          "full_length_episodes": 15,
+          "mean_action_selection_ms": 3.243583127139016
+        },
+        {
+          "training_seed": 2,
+          "return_mean": 3685.915987819433,
+          "return_median": 3756.654159426689,
+          "return_min": 2696.2571538686752,
+          "worst_20pct_return_mean_cvar": 3373.4781942367554,
+          "early_termination_rate": 0.2,
+          "early_termination_episodes": 4,
+          "full_length_episodes": 16,
+          "mean_action_selection_ms": 3.264968262725303
+        },
+        {
+          "training_seed": 3,
+          "return_mean": 3595.1437345229087,
+          "return_median": 3799.687342107296,
+          "return_min": 1795.7397021055222,
+          "worst_20pct_return_mean_cvar": 2672.105753593147,
+          "early_termination_rate": 0.15,
+          "early_termination_episodes": 3,
+          "full_length_episodes": 17,
+          "mean_action_selection_ms": 3.264485333647047
+        }
+      ],
+      "pooled_60_episode_descriptive": {
+        "return_mean": 3544.9451691888894,
+        "return_std_sample": 587.977542471071,
+        "return_median": 3756.5789878964424,
+        "return_min": 1433.0117005109787,
+        "return_max": 3986.0733741521835,
+        "worst_20pct_return_mean_cvar": 2593.7136384919286,
+        "early_termination_rate": 0.2,
+        "early_termination_episodes": 12,
+        "full_length_episodes": 48,
+        "raw_length_mean": 940.2,
+        "mean_action_selection_ms": 3.2576789078371218
+      },
+      "paired_vs_stochastic_k1": {
+        "mean_return_difference": 129.97701839587342,
+        "median_return_difference": 48.900459453463554,
+        "improved_episodes": 36,
+        "worsened_episodes": 24,
+        "unchanged_episodes": 0,
+        "early_termination_rate_difference": -0.03333333333333333,
+        "early_terminations_prevented": 11,
+        "early_terminations_induced": 9,
+        "mean_raw_length_difference": 22.266666666666666
+      }
+    },
+    "stochastic_k8": {
+      "candidate_k": 8,
+      "actor_deterministic": false,
+      "critic_selection": true,
+      "per_training_seed": [
+        {
+          "training_seed": 1,
+          "return_mean": 3478.791796526685,
+          "return_median": 3742.816567480564,
+          "return_min": 1584.3723412752151,
+          "worst_20pct_return_mean_cvar": 2360.5414894744754,
+          "early_termination_rate": 0.25,
+          "early_termination_episodes": 5,
+          "full_length_episodes": 15,
+          "mean_action_selection_ms": 3.2529550053646297
+        },
+        {
+          "training_seed": 2,
+          "return_mean": 3081.020580673218,
+          "return_median": 3713.330360710621,
+          "return_min": 576.4599828720093,
+          "worst_20pct_return_mean_cvar": 1476.261997550726,
+          "early_termination_rate": 0.55,
+          "early_termination_episodes": 11,
+          "full_length_episodes": 9,
+          "mean_action_selection_ms": 3.278929522062569
+        },
+        {
+          "training_seed": 3,
+          "return_mean": 3613.734205006808,
+          "return_median": 3862.1396563127637,
+          "return_min": 1695.2233355641365,
+          "worst_20pct_return_mean_cvar": 2515.432428792119,
+          "early_termination_rate": 0.25,
+          "early_termination_episodes": 5,
+          "full_length_episodes": 15,
+          "mean_action_selection_ms": 3.340974145969472
+        }
+      ],
+      "pooled_60_episode_descriptive": {
+        "return_mean": 3391.1821940689038,
+        "return_std_sample": 822.6519932099019,
+        "return_median": 3752.3168302178383,
+        "return_min": 576.4599828720093,
+        "return_max": 4007.045955300331,
+        "worst_20pct_return_mean_cvar": 1885.6001892089844,
+        "early_termination_rate": 0.35,
+        "early_termination_episodes": 21,
+        "full_length_episodes": 39,
+        "raw_length_mean": 894.0666666666667,
+        "mean_action_selection_ms": 3.2909528911322234
+      },
+      "paired_vs_stochastic_k1": {
+        "mean_return_difference": -23.785956724112232,
+        "median_return_difference": 46.56912610121071,
+        "improved_episodes": 36,
+        "worsened_episodes": 24,
+        "unchanged_episodes": 0,
+        "early_termination_rate_difference": 0.11666666666666667,
+        "early_terminations_prevented": 10,
+        "early_terminations_induced": 17,
+        "mean_raw_length_difference": -23.866666666666667
+      }
+    }
+  },
+  "selection_caution": "These 20 seed pairs were used for method development. Any selected intervention requires confirmation on fresh seed pairs."
+}

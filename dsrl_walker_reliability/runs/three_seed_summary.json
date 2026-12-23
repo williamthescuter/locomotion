@@ -1,0 +1,193 @@
+{
+  "scope": "Three independent DSRL-NA training seeds with identical fixed-seed closed-loop evaluation; not a DPPO/DDPG comparison",
+  "environment": "walker2d-medium-v2",
+  "training_seeds": [
+    1,
+    2,
+    3
+  ],
+  "raw_environment_steps_per_seed": 100016,
+  "evaluation_episodes_per_seed": 20,
+  "total_evaluation_episodes": 60,
+  "fixed_environment_and_policy_seed_pairs": [
+    [
+      10000,
+      20000
+    ],
+    [
+      10001,
+      20001
+    ],
+    [
+      10002,
+      20002
+    ],
+    [
+      10003,
+      20003
+    ],
+    [
+      10004,
+      20004
+    ],
+    [
+      10005,
+      20005
+    ],
+    [
+      10006,
+      20006
+    ],
+    [
+      10007,
+      20007
+    ],
+    [
+      10008,
+      20008
+    ],
+    [
+      10009,
+      20009
+    ],
+    [
+      10010,
+      20010
+    ],
+    [
+      10011,
+      20011
+    ],
+    [
+      10012,
+      20012
+    ],
+    [
+      10013,
+      20013
+    ],
+    [
+      10014,
+      20014
+    ],
+    [
+      10015,
+      20015
+    ],
+    [
+      10016,
+      20016
+    ],
+    [
+      10017,
+      20017
+    ],
+    [
+      10018,
+      20018
+    ],
+    [
+      10019,
+      20019
+    ]
+  ],
+  "validation": {
+    "all_training_verifications_passed": true,
+    "all_checkpoint_hashes_match_evaluation": true,
+    "all_evaluation_episode_counts_complete": true,
+    "identical_fixed_test_seeds_across_models": true
+  },
+  "per_seed": [
+    {
+      "training_seed": 1,
+      "raw_environment_steps": 100016,
+      "training_seconds_config_to_final_save": 402.8450696468353,
+      "training_reward_first_logged": 1983.43408203125,
+      "training_reward_last_logged": 2859.247802734375,
+      "evaluation_episodes": 20,
+      "evaluation_return_mean": 3133.148275990784,
+      "evaluation_return_std_sample": 1016.9184909589951,
+      "evaluation_return_median": 3630.5753383636475,
+      "evaluation_return_min": 304.4643086194992,
+      "evaluation_return_max": 3894.1445653140545,
+      "evaluation_mean_95ci_half_width_student_t": 475.9325038307692,
+      "evaluation_raw_length_mean": 853.8,
+      "full_length_episodes": 13,
+      "full_length_episode_rate": 0.65,
+      "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61"
+    },
+    {
+      "training_seed": 2,
+      "raw_environment_steps": 100016,
+      "training_seconds_config_to_final_save": 469.98378324508667,
+      "training_reward_first_logged": 2503.59375,
+      "training_reward_last_logged": 2681.530029296875,
+      "evaluation_episodes": 20,
+      "evaluation_return_mean": 3415.2472260534764,
+      "evaluation_return_std_sample": 650.9404323389358,
+      "evaluation_return_median": 3654.1171284914017,
+      "evaluation_return_min": 1928.7595613002777,
+      "evaluation_return_max": 4000.082075238228,
+      "evaluation_mean_95ci_half_width_student_t": 304.64949999640163,
+      "evaluation_raw_length_mean": 917.6,
+      "full_length_episodes": 13,
+      "full_length_episode_rate": 0.65,
+      "checkpoint_sha256": "265f9a568eec1035354510da0f30a8ded7275f7cced05e8397fd3224893408bf"
+    },
+    {
+      "training_seed": 3,
+      "raw_environment_steps": 100016,
+      "training_seconds_config_to_final_save": 470.3815588951111,
+      "training_reward_first_logged": 1337.679931640625,
+      "training_reward_last_logged": 2669.0478515625,
+      "evaluation_episodes": 20,
+      "evaluation_return_mean": 3365.386078949273,
+      "evaluation_return_std_sample": 740.1877169576557,
+      "evaluation_return_median": 3705.6671984791756,
+      "evaluation_return_min": 1544.2497955560684,
+      "evaluation_return_max": 3933.7768572568893,
+      "evaluation_mean_95ci_half_width_student_t": 346.41851492367306,
+      "evaluation_raw_length_mean": 894.0,
+      "full_length_episodes": 14,
+      "full_length_episode_rate": 0.7,
+      "checkpoint_sha256": "705816d40c3e69fcd6b933194b67cc70a99c3bfae0ca5ef94f8479d4d290e048"
+    }
+  ],
+  "across_seed_summary": {
+    "mean_of_seed_mean_returns": 3304.5938603311783,
+    "sample_std_of_seed_mean_returns": 150.55472357253046,
+    "min_seed_mean_return": 3133.148275990784,
+    "max_seed_mean_return": 3415.2472260534764,
+    "pooled_60_episode_return_mean_descriptive": 3304.593860331178,
+    "pooled_60_episode_return_std_sample_descriptive": 813.190357271642,
+    "pooled_60_episode_return_median_descriptive": 3667.016985118389,
+    "pooled_60_episode_return_min": 304.4643086194992,
+    "pooled_60_episode_return_max": 4000.082075238228,
+    "pooled_full_length_episode_rate": 0.6666666666666666,
+    "pooled_raw_length_mean": 888.4666666666667,
+    "total_training_seconds_config_to_final_save": 1343.210411787033
+  },
+  "paired_episode_mean_returns": [
+    3547.84973080953,
+    3096.2654799222946,
+    2080.6766086816788,
+    2794.4128952026367,
+    3554.7519371708236,
+    3033.391834437847,
+    2584.926321387291,
+    3742.029870013396,
+    3593.6494139432907,
+    3436.2303347587585,
+    3807.190658291181,
+    2963.7413548628488,
+    2931.7027339140573,
+    3504.4151059389114,
+    3709.317969520887,
+    3804.4513524671397,
+    3773.9860512018204,
+    3167.469683388869,
+    3616.051681359609,
+    3349.3661893506846
+  ],
+  "interpretation_limit": "Three seeds quantify limited training variability; same-budget DPPO/DDPG results are not included, so no relative algorithmic superiority is established."
+}

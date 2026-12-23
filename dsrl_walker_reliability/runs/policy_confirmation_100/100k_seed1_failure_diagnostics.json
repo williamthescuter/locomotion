@@ -1,0 +1,69 @@
+{
+  "scope": "Descriptive failure diagnostics from the completed 100k-seed1 paired 100-episode evaluation",
+  "categories": {
+    "prevented": {
+      "episodes": 22,
+      "mean_k1_return": 2299.907552620227,
+      "mean_k4_return": 3712.3188150728292,
+      "mean_return_change": 1412.4112624526024,
+      "mean_k4_score_margin": 7.87128983931108,
+      "mean_k4_twin_disagreement": 8.214055578058415,
+      "mean_k4_baseline_candidate_fraction": 0.25236363636363635
+    },
+    "induced": {
+      "episodes": 25,
+      "mean_k1_return": 3740.008930520415,
+      "mean_k4_return": 2034.219571967125,
+      "mean_return_change": -1705.7893585532904,
+      "mean_k4_score_margin": 12.108921662925336,
+      "mean_k4_twin_disagreement": 17.758288349493068,
+      "mean_k4_baseline_candidate_fraction": 0.25543927960699214
+    },
+    "both_early": {
+      "episodes": 10,
+      "mean_k1_return": 2270.090374422073,
+      "mean_k4_return": 2112.019360602647,
+      "mean_return_change": -158.0710138194263,
+      "mean_k4_score_margin": 12.564846618853629,
+      "mean_k4_twin_disagreement": 17.646892734589795,
+      "mean_k4_baseline_candidate_fraction": 0.24316549517596403
+    },
+    "both_full_length": {
+      "episodes": 43,
+      "mean_k1_return": 3711.6905872544576,
+      "mean_k4_return": 3749.5671965136776,
+      "mean_return_change": 37.876609259220054,
+      "mean_k4_score_margin": 8.354702996010003,
+      "mean_k4_twin_disagreement": 8.679634881485342,
+      "mean_k4_baseline_candidate_fraction": 0.2534883720930233
+    }
+  },
+  "k4_outcome_comparison": {
+    "k4_score_margin": {
+      "means": {
+        "k4_early": 12.239185936047706,
+        "k4_full_length": 8.191086235281139
+      },
+      "auc_high_value_predicts_early_termination": 0.8672527472527473
+    },
+    "k4_twin_disagreement": {
+      "means": {
+        "k4_early": 17.726461030949274,
+        "k4_full_length": 8.522054194171613
+      },
+      "auc_high_value_predicts_early_termination": 0.9556043956043956
+    },
+    "k4_baseline_candidate_fraction": {
+      "means": {
+        "k4_early": 0.25193248405526986,
+        "k4_full_length": 0.25310769230769226
+      },
+      "auc_high_value_predicts_early_termination": 0.47692307692307695
+    }
+  },
+  "guardrails": [
+    "K4 diagnostics are averaged along the selected trajectory, which can itself change after selection; these are associations, not causal tests.",
+    "The baseline-candidate fraction is exact for the stored K4 trajectory; candidate0 is numerically equal to same-seed K1 at a fresh state within 1e-5.",
+    "AUC=0.5 means no ranking separation between early-terminated and full-length K4 episodes."
+  ]
+}

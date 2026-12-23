@@ -1,0 +1,34 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-22",
+  "status": "fixed_before_joint_results_observed",
+  "purpose": "Independent evaluation-seed replication of the prespecified primary joint-versus-actor contrast before inspecting joint-arm primary outcomes",
+  "relationship_to_original_protocol": "This is an additional evaluation-seed robustness check. It does not replace, repair or change the original endpoint, training checkpoints or original evaluation results",
+  "independent_training_seeds": [2, 3, 4],
+  "models": ["source_0", "actor_200k", "joint_200k"],
+  "checkpoint_rule": "Use exactly the same final checkpoint hashes as the original actor-dose and joint-dose protocols; no retraining, checkpoint selection or modification",
+  "evaluation": {
+    "method": "stochastic_k1",
+    "episodes_per_model_per_training_seed": 100,
+    "environment_seeds": "73000..73099",
+    "policy_seeds": "74000..74099",
+    "pair_rule": "environment seed=73000+i and policy seed=74000+i for i=0..99; identical pairs for all three models",
+    "new_full_episodes": 900,
+    "seed_usage_check": "No matching env_seed or policy_seed entries were found in the existing local experiment records before registration"
+  },
+  "primary_endpoint": "Within each independent training seed, paired mean K=1 return difference on the new seed pairs: joint_200k minus actor_200k",
+  "secondary_endpoint": "Within-seed paired early-termination-rate difference on the new seed pairs: joint_200k minus actor_200k",
+  "analysis_plan": {
+    "experimental_unit": "Independent training seed",
+    "within_seed_uncertainty": "Paired bootstrap over the 100 new evaluation seed pairs, reported as evaluation variability only",
+    "cross_seed_summary": "Report every per-seed effect, arithmetic mean and descriptive Student-t 95% interval over three training seeds (df=2)",
+    "replication_rule": "Compare the sign and magnitude of every original per-seed primary effect with the holdout per-seed effect; report all disagreements and do not pool the two evaluation sets to hide inconsistency",
+    "no_cherry_picking": "Do not replace seeds, checkpoints or endpoints based on observed outcomes"
+  },
+  "guardrails": [
+    "Holdout evaluation-seed replication is not independent training-seed replication; the three training seeds remain the same",
+    "Episode bootstrap intervals describe evaluation variability only",
+    "A same-sign result in both evaluation sets is stronger descriptive evidence but not statistical proof",
+    "All conclusions remain limited to shortened Walker2D training and fixed-replay continuation"
+  ]
+}

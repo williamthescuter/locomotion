@@ -1,0 +1,775 @@
+{
+  "scope": "Preregistered three-seed fixed-critic fixed-replay noise-actor dose ablation",
+  "protocol_version": 1,
+  "experimental_unit": "Independent training seed",
+  "actor_doses": [
+    0,
+    50000,
+    200000
+  ],
+  "total_policy_episodes": 1800,
+  "new_environment_interactions_during_actor_training": 0,
+  "validation": {
+    "2": {
+      "passed": true,
+      "seed": 2,
+      "checkpoint_sha256": {
+        "source_0": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+        "actor_50k": "c98699e1e4a8a6221831c97a0dccc0098027f61bad53b848813d87c0065b1371",
+        "actor_200k": "b84688dd23bdce951c61b93bcede150dce36bf797bdfc7dde3cb1e90f8dcaa9b"
+      },
+      "policy_episodes_per_model_method": 100,
+      "policy_episodes_this_seed": 600,
+      "evaluation_seeds": {
+        "environment": "53000..53099",
+        "policy": "64000..64099"
+      }
+    },
+    "3": {
+      "passed": true,
+      "seed": 3,
+      "checkpoint_sha256": {
+        "source_0": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+        "actor_50k": "2546a45b298b52bce2a1439ddd6e2210c6b80d24d3c470163b6625ce39bc79c4",
+        "actor_200k": "29640ffcf85e2620309528ec20c196de0c6cf4d5aba315ff59ff2d9af99e7660"
+      },
+      "policy_episodes_per_model_method": 100,
+      "policy_episodes_this_seed": 600,
+      "evaluation_seeds": {
+        "environment": "53000..53099",
+        "policy": "64000..64099"
+      }
+    },
+    "4": {
+      "passed": true,
+      "seed": 4,
+      "checkpoint_sha256": {
+        "source_0": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+        "actor_50k": "37e026b877399cf62f77e84fd6dd6851aaafaffdcdcaf4a1d6a39373f5eaeead",
+        "actor_200k": "f1451d46683e72728f621a33250723d1555a96b11737de7f4780d92c6783e03e"
+      },
+      "policy_episodes_per_model_method": 100,
+      "policy_episodes_this_seed": 600,
+      "evaluation_seeds": {
+        "environment": "53000..53099",
+        "policy": "64000..64099"
+      }
+    }
+  },
+  "training": {
+    "2": {
+      "source_checkpoint_sha256": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+      "checkpoint_sha256": {
+        "50000": "c98699e1e4a8a6221831c97a0dccc0098027f61bad53b848813d87c0065b1371",
+        "200000": "b84688dd23bdce951c61b93bcede150dce36bf797bdfc7dde3cb1e90f8dcaa9b"
+      },
+      "initial_replay_file_sha256": "e555b52e029cc64dc0377e1ebb6a576c62ac20ebdf265f58831f44e30e2fea8a",
+      "elapsed_seconds": 1129.6571870611515
+    },
+    "3": {
+      "source_checkpoint_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+      "checkpoint_sha256": {
+        "50000": "2546a45b298b52bce2a1439ddd6e2210c6b80d24d3c470163b6625ce39bc79c4",
+        "200000": "29640ffcf85e2620309528ec20c196de0c6cf4d5aba315ff59ff2d9af99e7660"
+      },
+      "initial_replay_file_sha256": "12c83fdde9f1a5def8d9e0578e43199f799e322f379a35f5ff37f18b962221e8",
+      "elapsed_seconds": 992.417349856114
+    },
+    "4": {
+      "source_checkpoint_sha256": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+      "checkpoint_sha256": {
+        "50000": "37e026b877399cf62f77e84fd6dd6851aaafaffdcdcaf4a1d6a39373f5eaeead",
+        "200000": "f1451d46683e72728f621a33250723d1555a96b11737de7f4780d92c6783e03e"
+      },
+      "initial_replay_file_sha256": "7cca747c4f5513bf9bb4fd10b83b7deac76304178b35a9d329326e3b369154fc",
+      "elapsed_seconds": 876.9924344951287
+    }
+  },
+  "per_seed": {
+    "2": {
+      "policy_per_model": {
+        "source_0": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3721.835944138821,
+            "return_median": 3845.8789943009615,
+            "return_std": 451.0647535632885,
+            "early_termination_rate": 0.13,
+            "early_termination_episodes": 13,
+            "worst_20pct_return_mean": 3123.2768706333823
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3668.3809290912004,
+            "return_median": 3865.2159188836813,
+            "return_std": 599.2709317871764,
+            "early_termination_rate": 0.13,
+            "early_termination_episodes": 13,
+            "worst_20pct_return_mean": 2823.68157792408
+          }
+        },
+        "actor_50k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3559.6565432426332,
+            "return_median": 3827.086788892746,
+            "return_std": 668.0414868715698,
+            "early_termination_rate": 0.21,
+            "early_termination_episodes": 21,
+            "worst_20pct_return_mean": 2452.748514118791
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3606.974932942018,
+            "return_median": 3826.3254391625524,
+            "return_std": 562.7182169261067,
+            "early_termination_rate": 0.21,
+            "early_termination_episodes": 21,
+            "worst_20pct_return_mean": 2661.8784764803945
+          }
+        },
+        "actor_200k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3574.5025519346445,
+            "return_median": 3819.445036947727,
+            "return_std": 612.3246339561772,
+            "early_termination_rate": 0.23,
+            "early_termination_episodes": 23,
+            "worst_20pct_return_mean": 2530.051822307706
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3714.3412400619686,
+            "return_median": 3826.6127198189497,
+            "return_std": 436.49121522041,
+            "early_termination_rate": 0.14,
+            "early_termination_episodes": 14,
+            "worst_20pct_return_mean": 3145.504080416076
+          }
+        }
+      },
+      "k1_monotonic_nondecreasing_across_doses": false,
+      "policy_contrasts": {
+        "primary_actor200k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": -147.33339220417665,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -306.09256324669303,
+            8.097541966399636
+          ],
+          "early_termination_rate_change": 0.1,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.01,
+            0.2
+          ],
+          "return_improved_episodes": 41,
+          "return_worsened_episodes": 59
+        },
+        "actor50k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_50k/stochastic_k1",
+          "return_mean_change": -162.17940089618787,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -327.1799398605935,
+            -5.016510991865373
+          ],
+          "early_termination_rate_change": 0.08,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.02,
+            0.18
+          ],
+          "return_improved_episodes": 35,
+          "return_worsened_episodes": 65
+        },
+        "actor200k_k1_minus_actor50k_k1": {
+          "left": "actor_50k/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": 14.846008692011237,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -158.8611177038364,
+            189.6956690413244
+          ],
+          "early_termination_rate_change": 0.02,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.09,
+            0.14
+          ],
+          "return_improved_episodes": 52,
+          "return_worsened_episodes": 48
+        },
+        "actor50k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_50k/stochastic_k4",
+          "return_mean_change": -61.40599614918232,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -228.37688312410472,
+            110.44138420818085
+          ],
+          "early_termination_rate_change": 0.08,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.02,
+            0.18
+          ],
+          "return_improved_episodes": 47,
+          "return_worsened_episodes": 53
+        },
+        "actor200k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_200k/stochastic_k4",
+          "return_mean_change": 45.96031097076833,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -96.55213953548855,
+            198.88141135982607
+          ],
+          "early_termination_rate_change": 0.01,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.07024999999999978,
+            0.1
+          ],
+          "return_improved_episodes": 39,
+          "return_worsened_episodes": 61
+        }
+      }
+    },
+    "3": {
+      "policy_per_model": {
+        "source_0": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3494.8662570270153,
+            "return_median": 3810.192143589258,
+            "return_std": 679.6998457706147,
+            "early_termination_rate": 0.3,
+            "early_termination_episodes": 30,
+            "worst_20pct_return_mean": 2257.8375680960717
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3409.3576633925736,
+            "return_median": 3807.4544926080853,
+            "return_std": 853.8235569592096,
+            "early_termination_rate": 0.27,
+            "early_termination_episodes": 27,
+            "worst_20pct_return_mean": 1837.5098207243718
+          }
+        },
+        "actor_50k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3565.687933227718,
+            "return_median": 3783.677185744047,
+            "return_std": 575.8529964696038,
+            "early_termination_rate": 0.22,
+            "early_termination_episodes": 22,
+            "worst_20pct_return_mean": 2637.7293815143407
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3500.4553387375176,
+            "return_median": 3793.7005330324173,
+            "return_std": 609.9960978056309,
+            "early_termination_rate": 0.31,
+            "early_termination_episodes": 31,
+            "worst_20pct_return_mean": 2402.9293753929437
+          }
+        },
+        "actor_200k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3416.907665845938,
+            "return_median": 3766.2849338948727,
+            "return_std": 680.9630843527509,
+            "early_termination_rate": 0.37,
+            "early_termination_episodes": 37,
+            "worst_20pct_return_mean": 2164.3315114036204
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3595.110481163934,
+            "return_median": 3799.5176794081926,
+            "return_std": 595.8582760847947,
+            "early_termination_rate": 0.2,
+            "early_termination_episodes": 20,
+            "worst_20pct_return_mean": 2668.35123661086
+          }
+        }
+      },
+      "k1_monotonic_nondecreasing_across_doses": false,
+      "policy_contrasts": {
+        "primary_actor200k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": -77.95859118107707,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -278.4834134988067,
+            122.39504843809083
+          ],
+          "early_termination_rate_change": 0.07,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.06,
+            0.21
+          ],
+          "return_improved_episodes": 36,
+          "return_worsened_episodes": 64
+        },
+        "actor50k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_50k/stochastic_k1",
+          "return_mean_change": 70.82167620070278,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -110.444860025309,
+            255.61053974038734
+          ],
+          "early_termination_rate_change": -0.08,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.2,
+            0.05
+          ],
+          "return_improved_episodes": 43,
+          "return_worsened_episodes": 57
+        },
+        "actor200k_k1_minus_actor50k_k1": {
+          "left": "actor_50k/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": -148.78026738177985,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -330.3168122526957,
+            32.38592481026602
+          ],
+          "early_termination_rate_change": 0.15,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            0.03,
+            0.27
+          ],
+          "return_improved_episodes": 43,
+          "return_worsened_episodes": 57
+        },
+        "actor50k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_50k/stochastic_k4",
+          "return_mean_change": 91.097675344944,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -111.33465508185326,
+            294.7639205420739
+          ],
+          "early_termination_rate_change": 0.04,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.09,
+            0.17
+          ],
+          "return_improved_episodes": 50,
+          "return_worsened_episodes": 50
+        },
+        "actor200k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_200k/stochastic_k4",
+          "return_mean_change": 185.75281777136027,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -20.476391484733664,
+            404.03838978544945
+          ],
+          "early_termination_rate_change": -0.07,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.19,
+            0.05
+          ],
+          "return_improved_episodes": 50,
+          "return_worsened_episodes": 50
+        }
+      }
+    },
+    "4": {
+      "policy_per_model": {
+        "source_0": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3663.6614349334454,
+            "return_median": 3872.8703963160515,
+            "return_std": 689.5936978593259,
+            "early_termination_rate": 0.13,
+            "early_termination_episodes": 13,
+            "worst_20pct_return_mean": 2752.7794862441488
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3679.260436436636,
+            "return_median": 3859.8241477794945,
+            "return_std": 546.0030953170193,
+            "early_termination_rate": 0.16,
+            "early_termination_episodes": 16,
+            "worst_20pct_return_mean": 2829.520146580413
+          }
+        },
+        "actor_50k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3558.414878074946,
+            "return_median": 3858.0617483332753,
+            "return_std": 680.4289539825869,
+            "early_termination_rate": 0.26,
+            "early_termination_episodes": 26,
+            "worst_20pct_return_mean": 2303.597768522799
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3590.043931697402,
+            "return_median": 3855.6438912246376,
+            "return_std": 580.6636517333507,
+            "early_termination_rate": 0.26,
+            "early_termination_episodes": 26,
+            "worst_20pct_return_mean": 2530.3871935056522
+          }
+        },
+        "actor_200k": {
+          "stochastic_k1": {
+            "episodes": 100,
+            "return_mean": 3537.3134649698854,
+            "return_median": 3847.762803018093,
+            "return_std": 723.4902477744971,
+            "early_termination_rate": 0.29,
+            "early_termination_episodes": 29,
+            "worst_20pct_return_mean": 2211.057492845133
+          },
+          "stochastic_k4": {
+            "episodes": 100,
+            "return_mean": 3496.256498534037,
+            "return_median": 3841.9992825984955,
+            "return_std": 748.1787770409197,
+            "early_termination_rate": 0.27,
+            "early_termination_episodes": 27,
+            "worst_20pct_return_mean": 2099.3396683357655
+          }
+        }
+      },
+      "k1_monotonic_nondecreasing_across_doses": false,
+      "policy_contrasts": {
+        "primary_actor200k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": -126.34796996355988,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -307.1805453535374,
+            58.093919552406156
+          ],
+          "early_termination_rate_change": 0.16,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            0.05,
+            0.2602499999999964
+          ],
+          "return_improved_episodes": 45,
+          "return_worsened_episodes": 55
+        },
+        "actor50k_k1_minus_source_k1": {
+          "left": "source_0/stochastic_k1",
+          "right": "actor_50k/stochastic_k1",
+          "return_mean_change": -105.24655685849953,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -299.00559635585176,
+            94.45905278334641
+          ],
+          "early_termination_rate_change": 0.13,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            0.02,
+            0.24
+          ],
+          "return_improved_episodes": 49,
+          "return_worsened_episodes": 51
+        },
+        "actor200k_k1_minus_actor50k_k1": {
+          "left": "actor_50k/stochastic_k1",
+          "right": "actor_200k/stochastic_k1",
+          "return_mean_change": -21.101413105060345,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -226.45856337752485,
+            186.70142736786488
+          ],
+          "early_termination_rate_change": 0.03,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.1,
+            0.16
+          ],
+          "return_improved_episodes": 48,
+          "return_worsened_episodes": 52
+        },
+        "actor50k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_50k/stochastic_k4",
+          "return_mean_change": -89.21650473923422,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -240.08664320734283,
+            55.83652436631615
+          ],
+          "early_termination_rate_change": 0.1,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            -0.01,
+            0.21
+          ],
+          "return_improved_episodes": 48,
+          "return_worsened_episodes": 52
+        },
+        "actor200k_k4_minus_source_k4": {
+          "left": "source_0/stochastic_k4",
+          "right": "actor_200k/stochastic_k4",
+          "return_mean_change": -183.00393790259957,
+          "return_change_evaluation_bootstrap_95pct_ci": [
+            -343.93227567485957,
+            -29.435841471590823
+          ],
+          "early_termination_rate_change": 0.11,
+          "early_termination_change_evaluation_bootstrap_95pct_ci": [
+            0.01,
+            0.21
+          ],
+          "return_improved_episodes": 43,
+          "return_worsened_episodes": 57
+        }
+      }
+    }
+  },
+  "k1_monotonic_nondecreasing_seed_count": 0,
+  "cross_seed": {
+    "primary_actor200k_k1_minus_source_k1_return": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        -147.33339220417665,
+        -77.95859118107707,
+        -126.34796996355988
+      ],
+      "mean": -117.21331778293786,
+      "min": -147.33339220417665,
+      "max": -77.95859118107707,
+      "sample_std": 35.57804318810088,
+      "descriptive_student_t_95pct_ci_df2": [
+        -205.594076580105,
+        -28.83255898577073
+      ],
+      "positive_seeds": 0,
+      "negative_seeds": 3,
+      "zero_seeds": 0
+    },
+    "primary_actor200k_k1_minus_source_k1_early_termination_rate": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        0.1,
+        0.07,
+        0.16
+      ],
+      "mean": 0.11,
+      "min": 0.07,
+      "max": 0.16,
+      "sample_std": 0.0458257569495584,
+      "descriptive_student_t_95pct_ci_df2": [
+        -0.0038374910121839467,
+        0.22383749101218395
+      ],
+      "positive_seeds": 3,
+      "negative_seeds": 0,
+      "zero_seeds": 0
+    },
+    "actor50k_k1_minus_source_k1_return": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        -162.17940089618787,
+        70.82167620070278,
+        -105.24655685849953
+      ],
+      "mean": -65.53476051799487,
+      "min": -162.17940089618787,
+      "max": 70.82167620070278,
+      "sample_std": 121.47076009690596,
+      "descriptive_student_t_95pct_ci_df2": [
+        -367.2848565610443,
+        236.21533552505457
+      ],
+      "positive_seeds": 1,
+      "negative_seeds": 2,
+      "zero_seeds": 0
+    },
+    "actor50k_k1_minus_source_k1_early_termination_rate": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        0.08,
+        -0.08,
+        0.13
+      ],
+      "mean": 0.043333333333333335,
+      "min": -0.08,
+      "max": 0.13,
+      "sample_std": 0.1096965511460289,
+      "descriptive_student_t_95pct_ci_df2": [
+        -0.2291680062277141,
+        0.3158346728943808
+      ],
+      "positive_seeds": 2,
+      "negative_seeds": 1,
+      "zero_seeds": 0
+    },
+    "actor200k_k1_minus_actor50k_k1_return": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        14.846008692011237,
+        -148.78026738177985,
+        -21.101413105060345
+      ],
+      "mean": -51.67855726494299,
+      "min": -148.78026738177985,
+      "max": 14.846008692011237,
+      "sample_std": 85.99192324965647,
+      "descriptive_student_t_95pct_ci_df2": [
+        -265.2943367233882,
+        161.93722219350224
+      ],
+      "positive_seeds": 1,
+      "negative_seeds": 2,
+      "zero_seeds": 0
+    },
+    "actor200k_k1_minus_actor50k_k1_early_termination_rate": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        0.02,
+        0.15,
+        0.03
+      ],
+      "mean": 0.06666666666666667,
+      "min": 0.02,
+      "max": 0.15,
+      "sample_std": 0.07234178138070235,
+      "descriptive_student_t_95pct_ci_df2": [
+        -0.11304028060309225,
+        0.2463736139364256
+      ],
+      "positive_seeds": 3,
+      "negative_seeds": 0,
+      "zero_seeds": 0
+    },
+    "actor50k_k4_minus_source_k4_return": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        -61.40599614918232,
+        91.097675344944,
+        -89.21650473923422
+      ],
+      "mean": -19.84160851449085,
+      "min": -89.21650473923422,
+      "max": 91.097675344944,
+      "sample_std": 97.07728686177079,
+      "descriptive_student_t_95pct_ci_df2": [
+        -260.99495777128976,
+        221.31174074230805
+      ],
+      "positive_seeds": 1,
+      "negative_seeds": 2,
+      "zero_seeds": 0
+    },
+    "actor50k_k4_minus_source_k4_early_termination_rate": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        0.08,
+        0.04,
+        0.1
+      ],
+      "mean": 0.07333333333333333,
+      "min": 0.04,
+      "max": 0.1,
+      "sample_std": 0.030550504633038936,
+      "descriptive_student_t_95pct_ci_df2": [
+        -0.0025583273414559737,
+        0.14922499400812264
+      ],
+      "positive_seeds": 3,
+      "negative_seeds": 0,
+      "zero_seeds": 0
+    },
+    "actor200k_k4_minus_source_k4_return": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        45.96031097076833,
+        185.75281777136027,
+        -183.00393790259957
+      ],
+      "mean": 16.236396946509682,
+      "min": -183.00393790259957,
+      "max": 185.75281777136027,
+      "sample_std": 186.16664446803372,
+      "descriptive_student_t_95pct_ci_df2": [
+        -446.227185263941,
+        478.69997915696035
+      ],
+      "positive_seeds": 2,
+      "negative_seeds": 1,
+      "zero_seeds": 0
+    },
+    "actor200k_k4_minus_source_k4_early_termination_rate": {
+      "training_seeds": [
+        2,
+        3,
+        4
+      ],
+      "per_seed": [
+        0.01,
+        -0.07,
+        0.11
+      ],
+      "mean": 0.016666666666666666,
+      "min": -0.07,
+      "max": 0.11,
+      "sample_std": 0.0901849950564579,
+      "descriptive_student_t_95pct_ci_df2": [
+        -0.2073652805955228,
+        0.24069861392885614
+      ],
+      "positive_seeds": 2,
+      "negative_seeds": 1,
+      "zero_seeds": 0
+    }
+  },
+  "interpretation_guardrails": [
+    "This is an actor-optimization ablation with fixed critics and fixed data, not a full online DSRL environment-step dose experiment.",
+    "Freezing critics can expose actor overoptimization of critic errors; a negative result does not show that full joint DSRL training must fail.",
+    "The fixed replay contains 8004 transitions rather than the source run's full historical replay, so conclusions are limited to this controlled state distribution.",
+    "K=4 is an added inference-time intervention, not original DSRL deployment.",
+    "Early termination is a MuJoCo environment proxy, not human-annotated falls.",
+    "All results are Walker simulation and do not establish real-robot performance.",
+    "Three training seeds remain a small replication sample.",
+    "Episode bootstrap intervals describe evaluation variability, not training-seed uncertainty.",
+    "The cross-seed Student-t interval is descriptive with only df=2."
+  ]
+}

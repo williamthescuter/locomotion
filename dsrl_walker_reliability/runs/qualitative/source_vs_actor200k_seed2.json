@@ -1,0 +1,20 @@
+{
+  "environment": "walker2d-medium-v2",
+  "training_seed": 2,
+  "env_seed": 53040,
+  "policy_seed": 64040,
+  "selection": "Illustrative case selected after the confirmatory metrics were fixed; never used for quantitative estimates.",
+  "source": {
+    "checkpoint_sha256": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+    "return": 3845.3200590014458,
+    "raw_steps": 1000,
+    "early_termination": false
+  },
+  "actor_200k": {
+    "checkpoint_sha256": "b84688dd23bdce951c61b93bcede150dce36bf797bdfc7dde3cb1e90f8dcaa9b",
+    "return": 1356.5364054441452,
+    "raw_steps": 396,
+    "early_termination": true
+  },
+  "fps": 25
+}

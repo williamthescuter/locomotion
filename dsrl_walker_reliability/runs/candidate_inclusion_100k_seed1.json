@@ -1,0 +1,168 @@
+{
+  "scope": "Same-seed K1 versus K4 candidate-inclusion diagnostic; no environment stepping or training",
+  "checkpoint": "/path/to/dsrl_walker_reliability/runs/100k_seed1/gym-dsrl/dsrl_walker_100k_seed1/2026-12-17_11-57-12_1/checkpoint/final.zip",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "training_seed": 1,
+  "states": 8,
+  "candidate_k": 4,
+  "records": [
+    {
+      "state_index": 0,
+      "env_seed": 16000,
+      "policy_seed": 27000,
+      "rms_difference_to_k1_per_candidate": [
+        8.646807145851199e-07,
+        0.28345921635627747,
+        0.22682012617588043,
+        0.24383865296840668
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        3.516674041748047e-06,
+        1.131035566329956,
+        0.8335594534873962,
+        0.8895506858825684
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 1,
+      "env_seed": 16001,
+      "policy_seed": 27001,
+      "rms_difference_to_k1_per_candidate": [
+        5.511593599294429e-07,
+        0.2211982011795044,
+        0.1294948309659958,
+        0.13434761762619019
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        1.8291175365447998e-06,
+        0.8758545517921448,
+        0.3592311143875122,
+        0.5143637657165527
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 2,
+      "env_seed": 16002,
+      "policy_seed": 27002,
+      "rms_difference_to_k1_per_candidate": [
+        4.27086291665546e-07,
+        0.212549090385437,
+        0.2417665272951126,
+        0.21086524426937103
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        1.1324882507324219e-06,
+        0.886878490447998,
+        0.8271236419677734,
+        0.9101791381835938
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 3,
+      "env_seed": 16003,
+      "policy_seed": 27003,
+      "rms_difference_to_k1_per_candidate": [
+        3.0611116130785376e-07,
+        0.2029750496149063,
+        0.18521597981452942,
+        0.17256250977516174
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        6.109476089477539e-07,
+        0.5718240737915039,
+        0.5625730752944946,
+        0.649504542350769
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 4,
+      "env_seed": 16004,
+      "policy_seed": 27004,
+      "rms_difference_to_k1_per_candidate": [
+        3.8210490060919255e-07,
+        0.23673535883426666,
+        0.18645812571048737,
+        0.26159870624542236
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        1.0058283805847168e-06,
+        0.7678031921386719,
+        0.5872011184692383,
+        0.6890263557434082
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 5,
+      "env_seed": 16005,
+      "policy_seed": 27005,
+      "rms_difference_to_k1_per_candidate": [
+        4.0477868878951995e-07,
+        0.11848350614309311,
+        0.23430605232715607,
+        0.19048626720905304
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        9.462237358093262e-07,
+        0.31380146741867065,
+        0.6042602062225342,
+        0.5507471561431885
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 6,
+      "env_seed": 16006,
+      "policy_seed": 27006,
+      "rms_difference_to_k1_per_candidate": [
+        5.20627509104088e-07,
+        0.16466124355793,
+        0.1666875034570694,
+        0.1902533769607544
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        1.1175870895385742e-06,
+        0.47931382060050964,
+        0.541313648223877,
+        0.6111376881599426
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    },
+    {
+      "state_index": 7,
+      "env_seed": 16007,
+      "policy_seed": 27007,
+      "rms_difference_to_k1_per_candidate": [
+        3.330505080612056e-07,
+        0.07043418288230896,
+        0.11555635184049606,
+        0.2565400302410126
+      ],
+      "max_abs_difference_to_k1_per_candidate": [
+        8.083879947662354e-07,
+        0.20058932900428772,
+        0.31642115116119385,
+        0.7034187316894531
+      ],
+      "candidate0_matches_k1_at_1e-5": true,
+      "any_candidate_matches_k1_at_1e-5": true
+    }
+  ],
+  "summary": {
+    "candidate0_match_rate": 1.0,
+    "any_candidate_match_rate": 1.0,
+    "candidate0_max_abs_difference": 3.516674041748047e-06
+  },
+  "interpretation": "A candidate0 match supports interpreting K4 as the same-seed K1 sample plus three additional samples. It does not establish that critic selection improves performance."
+}

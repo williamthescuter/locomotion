@@ -1,0 +1,16 @@
+{
+  "algorithm": "dsrl_na",
+  "environment": "walker2d-medium-v2",
+  "seed": 1,
+  "verification_passed": true,
+  "actual_summed_environment_transitions": 17000,
+  "raw_training_environment_steps": 68000,
+  "raw_initial_collection_environment_steps": 32016,
+  "raw_environment_steps_including_initial_collection": 100016,
+  "config_to_final_save_elapsed_seconds": 402.8450696468353,
+  "training_reward_first_logged": 1983.43408203125,
+  "training_reward_last_logged": 2859.247802734375,
+  "training_episode_length_raw_steps_first_logged": 596.0,
+  "training_episode_length_raw_steps_last_logged": 765.3023071289062,
+  "evaluation_scope": "training rollout diagnostics; not fixed-seed evaluation"
+}

@@ -1,0 +1,63 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-22",
+  "status": "fixed_before_online_training",
+  "question": "Does official online DSRL continuation with fresh environment transitions improve the source policy under a gradient budget matched to the failed fixed-replay joint arm?",
+  "environment": "walker2d-medium-v2",
+  "algorithm": "dsrl_na",
+  "development_training_seed": 2,
+  "confirmation_training_seeds_if_pilot_passes": [3, 4],
+  "source": {
+    "checkpoint_rule": "Use each seed's own existing source checkpoint and existing 8004-transition initial replay; do not replace either file",
+    "initial_replay_transitions": 8004,
+    "optimization_seed_rule": "training seed + 7000",
+    "online_environment_seed_rule": "training seed + 20000"
+  },
+  "online_training": {
+    "training_path": "Official DSRL.learn and DSRL.train with fresh rollouts and replay additions; algorithm losses and update ratios unchanged",
+    "new_sb3_transitions": 80000,
+    "checkpoint_new_transition_doses": [40000, 80000],
+    "expected_added_actor_updates_at_each_dose": [100000, 200000],
+    "actor_update_tolerance": "At most one 20-update train call from the nominal dose because continuation preserves the saved training-phase offset; record actual counts",
+    "train_freq": 2,
+    "n_envs": 4,
+    "main_gradient_steps_per_train_call": 20,
+    "noise_critic_gradient_steps_per_train_call": 10,
+    "replay_buffer_size": 200000,
+    "fixed_replay_source_file_must_remain_unchanged": true
+  },
+  "pilot_evaluation": {
+    "training_seed": 2,
+    "models": ["source_0", "actor_200k_fixed", "joint_200k_fixed", "online_40k", "online_80k"],
+    "method": "stochastic_k1",
+    "episodes_per_model": 100,
+    "environment_seeds": "83000..83099",
+    "policy_seeds": "84000..84099",
+    "full_episodes": 500,
+    "primary_endpoint": "Paired mean K=1 return difference online_80k minus source_0",
+    "secondary_endpoints": [
+      "Paired early-termination-rate difference online_80k minus source_0",
+      "Paired mean K=1 return difference online_80k minus joint_200k_fixed at a matched 200000 actor-update budget",
+      "Dose comparison online_40k versus online_80k"
+    ]
+  },
+  "confirmation_rule": {
+    "requirement_to_expand": "Development-seed online_80k minus source_0 mean K=1 return must be positive, and its paired early-termination-rate change must not exceed +0.05",
+    "purpose": "This is a development gate, not evidence of generalization",
+    "confirmation_training_seeds": [3, 4],
+    "confirmation_evaluation_all_training_seeds": [2, 3, 4],
+    "confirmation_models": ["source_0", "online_80k"],
+    "confirmation_environment_seeds": "93000..93099",
+    "confirmation_policy_seeds": "94000..94099",
+    "confirmation_episodes_per_model_per_training_seed": 100,
+    "confirmation_full_episodes": 600,
+    "confirmation_primary_endpoint": "Per-training-seed paired mean K=1 return difference online_80k minus source_0 on the new confirmation seed pairs"
+  },
+  "guardrails": [
+    "The development seed is not independent confirmation; any improvement requires the prespecified confirmation stage",
+    "No checkpoint, seed or endpoint replacement based on observed policy outcomes",
+    "A technical failure before policy evaluation may be rerun with identical seeds in a new attempt directory",
+    "Online continuation differs from the fixed-replay arm in fresh data, so a benefit supports the importance of fresh data under this protocol rather than a unique causal mechanism",
+    "Results remain limited to shortened Walker2D training and MuJoCo early-termination proxies"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "scope": "Fresh-state paired critic audit for one training-seed dose control; evaluation only",
+  "validation": {
+    "training_seed": 1,
+    "states_per_model": 32,
+    "candidates_per_state": 4,
+    "paired_followups_per_candidate": 4,
+    "candidate_rollouts_per_model": 512,
+    "fresh_seed_ranges": {
+      "environment": "13000..13031",
+      "candidate_policy": "24000..24031",
+      "followup_policy": "25000..25127"
+    },
+    "same_states_and_random_seeds_across_models": true,
+    "checkpoint_hashes_verified": true
+  },
+  "per_dose": {
+    "100k": {
+      "states": 32,
+      "candidate_rollouts": 512,
+      "mean_spearman": 0.049999999999999975,
+      "pairwise_concordance_rate": 0.5260416666666666,
+      "top1_oracle_accuracy": 0.34375,
+      "mean_regret_magnitude": 85.82594719413888,
+      "mean_selection_lift": 2.3890165128440373,
+      "mean_candidate_pool_return": 1060.6573345979205,
+      "mean_oracle_return": 1148.8722983049033,
+      "mean_actual_return_spread": 202.58172226877127,
+      "mean_q_score_spread": 8.290374755859375,
+      "mean_candidate_pairwise_action_rms": 0.17478142230651478,
+      "mean_twin_disagreement": 13.32430648803711
+    },
+    "400k": {
+      "states": 32,
+      "candidate_rollouts": 512,
+      "mean_spearman": -0.0875,
+      "pairwise_concordance_rate": 0.4791666666666667,
+      "top1_oracle_accuracy": 0.1875,
+      "mean_regret_magnitude": 83.66571042333476,
+      "mean_selection_lift": -6.148251841367891,
+      "mean_candidate_pool_return": 1191.3248688869307,
+      "mean_oracle_return": 1268.8423274688978,
+      "mean_actual_return_spread": 194.19846136758787,
+      "mean_q_score_spread": 2.8433189392089844,
+      "mean_candidate_pairwise_action_rms": 0.15040389925651923,
+      "mean_twin_disagreement": 1.2839727401733398
+    }
+  },
+  "paired_changes": {
+    "spearman": {
+      "mean_change_400k_minus_100k": -0.1375,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.4624999999999999,
+        0.18140624999999777
+      ]
+    },
+    "regret_magnitude": {
+      "mean_change_400k_minus_100k": -2.160236770804122,
+      "paired_state_bootstrap_95pct_ci": [
+        -48.24469325692636,
+        47.19472596602145
+      ]
+    },
+    "selection_lift": {
+      "mean_change_400k_minus_100k": -8.537268354211928,
+      "paired_state_bootstrap_95pct_ci": [
+        -52.661304275324525,
+        32.28480773445993
+      ]
+    },
+    "top1_accuracy": {
+      "mean_change_400k_minus_100k": -0.15625,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.375,
+        0.0625
+      ]
+    },
+    "pool_return": {
+      "mean_change_400k_minus_100k": 130.6675342890103,
+      "paired_state_bootstrap_95pct_ci": [
+        104.41387054083302,
+        156.78906861831965
+      ]
+    },
+    "oracle_return": {
+      "mean_change_400k_minus_100k": 119.97002916399421,
+      "paired_state_bootstrap_95pct_ci": [
+        101.5561454178096,
+        137.66862597629373
+      ]
+    },
+    "actual_return_spread": {
+      "mean_change_400k_minus_100k": -8.383260901183395,
+      "paired_state_bootstrap_95pct_ci": [
+        -57.433265873256886,
+        42.631488886230166
+      ]
+    },
+    "q_score_spread": {
+      "mean_change_400k_minus_100k": -5.447055816650391,
+      "paired_state_bootstrap_95pct_ci": [
+        -6.598048305511474,
+        -4.301156711578369
+      ]
+    },
+    "candidate_pairwise_rms": {
+      "mean_change_400k_minus_100k": -0.02437752304999556,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.0339801484261377,
+        -0.014775009753343187
+      ]
+    },
+    "mean_twin_disagreement": {
+      "mean_change_400k_minus_100k": -12.04033374786377,
+      "paired_state_bootstrap_95pct_ci": [
+        -13.00561158657074,
+        -11.079930901527405
+      ]
+    },
+    "pairwise_concordance_rate": {
+      "change_400k_minus_100k": -0.046874999999999944,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.18229166666666669,
+        0.08854166666666669
+      ]
+    }
+  },
+  "interpretation_guardrails": [
+    "Four paired follow-ups reduce Monte Carlo noise but do not recover exact expected Q values.",
+    "DSRL's action critic includes an entropy-dependent policy objective, so ranking is more directly relevant than absolute Q calibration here.",
+    "Candidate action RMS and oracle-headroom metrics diagnose coverage; they do not by themselves prove actor or critic causation.",
+    "One training seed cannot establish a universal training-dose effect.",
+    "Bootstrap intervals describe resampled state-level variability, not a substitute for more independent training seeds."
+  ]
+}

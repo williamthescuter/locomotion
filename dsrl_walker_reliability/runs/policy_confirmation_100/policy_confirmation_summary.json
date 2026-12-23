@@ -1,0 +1,109 @@
+{
+  "scope": "Fresh 100-episode paired confirmation for one seed-1 training-dose control and inference-time K=4 selection",
+  "validation": {
+    "training_seed": 1,
+    "episodes_per_method_per_dose": 100,
+    "total_episodes": 400,
+    "fresh_seed_pairs": "env=14000..14099; policy=26000..26099",
+    "same_seed_pairs_across_all_groups": true,
+    "checkpoint_hashes_verified": true
+  },
+  "per_group": {
+    "100k": {
+      "stochastic_k1": {
+        "episodes": 100,
+        "return_mean": 3264.0178841681777,
+        "return_std_sample": 854.9498431876002,
+        "early_termination_rate": 0.32,
+        "early_termination_episodes": 32,
+        "worst_20pct_return_mean_cvar": 1721.9666100919246,
+        "mean_action_selection_ms": 7.617754135097361
+      },
+      "stochastic_k4": {
+        "episodes": 100,
+        "return_mean": 3148.78086286895,
+        "return_std_sample": 972.6746689232396,
+        "early_termination_rate": 0.35,
+        "early_termination_episodes": 35,
+        "worst_20pct_return_mean_cvar": 1387.4252887547016,
+        "mean_action_selection_ms": 9.908346724081865
+      }
+    },
+    "400k": {
+      "stochastic_k1": {
+        "episodes": 100,
+        "return_mean": 3371.1991603771244,
+        "return_std_sample": 1004.0575747839937,
+        "early_termination_rate": 0.28,
+        "early_termination_episodes": 28,
+        "worst_20pct_return_mean_cvar": 1554.5030556970596,
+        "mean_action_selection_ms": 2.80813567040169
+      },
+      "stochastic_k4": {
+        "episodes": 100,
+        "return_mean": 3533.058845835616,
+        "return_std_sample": 833.344543301786,
+        "early_termination_rate": 0.18,
+        "early_termination_episodes": 18,
+        "worst_20pct_return_mean_cvar": 2238.23448140691,
+        "mean_action_selection_ms": 3.295265646031981
+      }
+    }
+  },
+  "k4_minus_k1_by_dose": {
+    "100k": {
+      "return_mean_change": -115.23702129922808,
+      "return_change_bootstrap_95pct_ci": [
+        -377.6173185824789,
+        132.48202019612674
+      ],
+      "early_termination_rate_change": 0.03,
+      "early_termination_change_bootstrap_95pct_ci": [
+        -0.1,
+        0.17
+      ],
+      "return_improved_episodes": 54,
+      "return_worsened_episodes": 46,
+      "early_terminations_prevented": 22,
+      "early_terminations_induced": 25
+    },
+    "400k": {
+      "return_mean_change": 161.859685458492,
+      "return_change_bootstrap_95pct_ci": [
+        -102.90795438868469,
+        423.32152678837963
+      ],
+      "early_termination_rate_change": -0.1,
+      "early_termination_change_bootstrap_95pct_ci": [
+        -0.22,
+        0.02
+      ],
+      "return_improved_episodes": 57,
+      "return_worsened_episodes": 43,
+      "early_terminations_prevented": 25,
+      "early_terminations_induced": 15
+    }
+  },
+  "training_dose_400k_minus_100k_stochastic_k1": {
+    "return_mean_change": 107.18127620894637,
+    "return_change_bootstrap_95pct_ci": [
+      -144.90509935412942,
+      357.7500483282877
+    ],
+    "early_termination_rate_change": -0.04,
+    "early_termination_change_bootstrap_95pct_ci": [
+      -0.17,
+      0.09
+    ],
+    "return_improved_episodes": 72,
+    "return_worsened_episodes": 28,
+    "early_terminations_prevented": 23,
+    "early_terminations_induced": 19
+  },
+  "guardrails": [
+    "These are fresh evaluation seeds for one training seed, not 100 independent training runs.",
+    "Early termination is the Walker environment's realized episode-ending proxy, not a separately annotated video-based fall label.",
+    "Percentile bootstrap intervals describe evaluation-seed variability and do not establish cross-training-seed significance.",
+    "K=4 selection is our added inference-time intervention, not an original DSRL deployment step."
+  ]
+}

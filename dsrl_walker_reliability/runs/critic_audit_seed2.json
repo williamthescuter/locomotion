@@ -1,0 +1,1286 @@
+{
+  "scope": "fresh-state action-critic ranking audit with paired realized returns; no training",
+  "algorithm": "dsrl_na",
+  "environment": "walker2d-medium-v2",
+  "training_seed": 2,
+  "checkpoint": "/path/to/dsrl_walker_reliability/runs/100k_seed2/gym-dsrl/dsrl_walker_100k_seed2/2026-12-17_13-58-52_2/checkpoint/final.zip",
+  "checkpoint_sha256": "265f9a568eec1035354510da0f30a8ded7275f7cced05e8397fd3224893408bf",
+  "discount_per_action_chunk": 0.99,
+  "action_chunk_steps": 4,
+  "max_episode_raw_steps": 1000,
+  "states_requested": 16,
+  "candidate_k": 4,
+  "followups_per_candidate": 2,
+  "candidate_seed_rule": "candidate policy seed=22000+state index",
+  "followup_seed_rule": "same two follow-up policy seeds for every candidate within a state",
+  "value_ground_truth_note": "Realized discounted chunk-level Monte Carlo returns under the current stochastic policy; not a hand-labelled Q target.",
+  "states_data": [
+    {
+      "state_index": 0,
+      "env_seed": 12000,
+      "candidate_policy_seed": 22000,
+      "followup_policy_seeds": [
+        23000,
+        23001
+      ],
+      "q1": [
+        1254.832275390625,
+        1263.8778076171875,
+        1263.8585205078125,
+        1262.95068359375
+      ],
+      "q2": [
+        1255.9554443359375,
+        1250.7117919921875,
+        1250.7838134765625,
+        1253.7320556640625
+      ],
+      "scores_min_q": [
+        1254.832275390625,
+        1250.7117919921875,
+        1250.7838134765625,
+        1253.7320556640625
+      ],
+      "twin_disagreement_abs": [
+        1.1231689453125,
+        13.166015625,
+        13.07470703125,
+        9.2186279296875
+      ],
+      "realized_discounted_returns": [
+        [
+          1193.274817297024,
+          1177.4721189969698,
+          1108.7278208808266,
+          1173.6971324548426
+        ],
+        [
+          1159.154016519088,
+          1187.6344008578635,
+          1064.8790835480793,
+          1165.0569002645423
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          832.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          684.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1176.214416908056,
+        1182.5532599274165,
+        1086.803452214453,
+        1169.3770163596923
+      ],
+      "selected_index": 0,
+      "oracle_index": 1,
+      "selected_actual_return": 1176.214416908056,
+      "oracle_actual_return": 1182.5532599274165,
+      "candidate_pool_mean_return": 1153.7370363524044,
+      "top1_regret_selected_minus_oracle": -6.338843019360638,
+      "selection_lift_over_candidate_pool_mean": 22.477380555651507,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.19999999999999998,
+      "pairwise_concordant": 3,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 1,
+      "env_seed": 12001,
+      "candidate_policy_seed": 22001,
+      "followup_policy_seeds": [
+        23002,
+        23003
+      ],
+      "q1": [
+        1262.7611083984375,
+        1258.7833251953125,
+        1258.747802734375,
+        1258.041748046875
+      ],
+      "q2": [
+        1249.819091796875,
+        1248.8623046875,
+        1250.5447998046875,
+        1248.186279296875
+      ],
+      "scores_min_q": [
+        1249.819091796875,
+        1248.8623046875,
+        1250.5447998046875,
+        1248.186279296875
+      ],
+      "twin_disagreement_abs": [
+        12.9420166015625,
+        9.9210205078125,
+        8.2030029296875,
+        9.85546875
+      ],
+      "realized_discounted_returns": [
+        [
+          1078.2670764278073,
+          1170.700658053959,
+          1132.9030772905671,
+          825.5576588251853
+        ],
+        [
+          1041.8189944809737,
+          1195.7101061823605,
+          1183.1540885938903,
+          1210.2310128654613
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          732.0,
+          1000.0,
+          804.0,
+          464.0
+        ],
+        [
+          704.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1060.0430354543905,
+        1183.2053821181598,
+        1158.0285829422287,
+        1017.8943358453232
+      ],
+      "selected_index": 2,
+      "oracle_index": 1,
+      "selected_actual_return": 1158.0285829422287,
+      "oracle_actual_return": 1183.2053821181598,
+      "candidate_pool_mean_return": 1104.7928340900255,
+      "top1_regret_selected_minus_oracle": -25.176799175931137,
+      "selection_lift_over_candidate_pool_mean": 53.23574885220319,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": 0.39999999999999997,
+      "pairwise_concordant": 4,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 2,
+      "env_seed": 12002,
+      "candidate_policy_seed": 22002,
+      "followup_policy_seeds": [
+        23004,
+        23005
+      ],
+      "q1": [
+        1258.686767578125,
+        1259.5267333984375,
+        1258.5465087890625,
+        1263.4906005859375
+      ],
+      "q2": [
+        1252.216064453125,
+        1254.18359375,
+        1251.1529541015625,
+        1246.785888671875
+      ],
+      "scores_min_q": [
+        1252.216064453125,
+        1254.18359375,
+        1251.1529541015625,
+        1246.785888671875
+      ],
+      "twin_disagreement_abs": [
+        6.470703125,
+        5.3431396484375,
+        7.3935546875,
+        16.7047119140625
+      ],
+      "realized_discounted_returns": [
+        [
+          1211.3014247593046,
+          1233.6857796826516,
+          1200.9504771109175,
+          1024.972787806416
+        ],
+        [
+          1184.7841277023338,
+          1170.1116775649516,
+          1172.0962123813874,
+          1203.6343929269328
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          596.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1198.042776230819,
+        1201.8987286238016,
+        1186.5233447461524,
+        1114.3035903666744
+      ],
+      "selected_index": 1,
+      "oracle_index": 1,
+      "selected_actual_return": 1201.8987286238016,
+      "oracle_actual_return": 1201.8987286238016,
+      "candidate_pool_mean_return": 1175.1921099918618,
+      "top1_regret_selected_minus_oracle": 0.0,
+      "selection_lift_over_candidate_pool_mean": 26.70661863193982,
+      "selected_is_actual_best": true,
+      "spearman_q_vs_actual": 1.0,
+      "pairwise_concordant": 6,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 3,
+      "env_seed": 12003,
+      "candidate_policy_seed": 22003,
+      "followup_policy_seeds": [
+        23006,
+        23007
+      ],
+      "q1": [
+        1260.1905517578125,
+        1262.7823486328125,
+        1257.3555908203125,
+        1263.939208984375
+      ],
+      "q2": [
+        1250.6553955078125,
+        1255.447509765625,
+        1246.533935546875,
+        1253.7073974609375
+      ],
+      "scores_min_q": [
+        1250.6553955078125,
+        1255.447509765625,
+        1246.533935546875,
+        1253.7073974609375
+      ],
+      "twin_disagreement_abs": [
+        9.53515625,
+        7.3348388671875,
+        10.8216552734375,
+        10.2318115234375
+      ],
+      "realized_discounted_returns": [
+        [
+          1133.1039487066712,
+          1157.771301936133,
+          1180.6271830456699,
+          1181.2625923045473
+        ],
+        [
+          1206.2128449440866,
+          941.1640113757154,
+          1188.6398554354155,
+          1184.7314678566847
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          564.0,
+          972.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1169.658396825379,
+        1049.4676566559242,
+        1184.6335192405427,
+        1182.997030080616
+      ],
+      "selected_index": 1,
+      "oracle_index": 2,
+      "selected_actual_return": 1049.4676566559242,
+      "oracle_actual_return": 1184.6335192405427,
+      "candidate_pool_mean_return": 1146.6891507006155,
+      "top1_regret_selected_minus_oracle": -135.16586258461848,
+      "selection_lift_over_candidate_pool_mean": -97.22149404469133,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.7999999999999999,
+      "pairwise_concordant": 1,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 4,
+      "env_seed": 12004,
+      "candidate_policy_seed": 22004,
+      "followup_policy_seeds": [
+        23008,
+        23009
+      ],
+      "q1": [
+        1262.2830810546875,
+        1260.0103759765625,
+        1261.5279541015625,
+        1258.9058837890625
+      ],
+      "q2": [
+        1248.1103515625,
+        1246.66748046875,
+        1245.0762939453125,
+        1250.6312255859375
+      ],
+      "scores_min_q": [
+        1248.1103515625,
+        1246.66748046875,
+        1245.0762939453125,
+        1250.6312255859375
+      ],
+      "twin_disagreement_abs": [
+        14.1727294921875,
+        13.3428955078125,
+        16.45166015625,
+        8.274658203125
+      ],
+      "realized_discounted_returns": [
+        [
+          1163.5009667795357,
+          996.6100229709937,
+          1059.7005803845432,
+          1170.7004214411334
+        ],
+        [
+          1223.1426218831796,
+          929.0450821188798,
+          1216.3540234113204,
+          1250.0610479156253
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          636.0,
+          720.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          528.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1193.3217943313575,
+        962.8275525449367,
+        1138.027301897932,
+        1210.3807346783792
+      ],
+      "selected_index": 3,
+      "oracle_index": 3,
+      "selected_actual_return": 1210.3807346783792,
+      "oracle_actual_return": 1210.3807346783792,
+      "candidate_pool_mean_return": 1126.1393458631514,
+      "top1_regret_selected_minus_oracle": 0.0,
+      "selection_lift_over_candidate_pool_mean": 84.24138881522777,
+      "selected_is_actual_best": true,
+      "spearman_q_vs_actual": 0.7999999999999999,
+      "pairwise_concordant": 5,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 5,
+      "env_seed": 12005,
+      "candidate_policy_seed": 22005,
+      "followup_policy_seeds": [
+        23010,
+        23011
+      ],
+      "q1": [
+        1265.1328125,
+        1259.5240478515625,
+        1261.3409423828125,
+        1256.5709228515625
+      ],
+      "q2": [
+        1246.885986328125,
+        1251.4122314453125,
+        1246.438720703125,
+        1250.9754638671875
+      ],
+      "scores_min_q": [
+        1246.885986328125,
+        1251.4122314453125,
+        1246.438720703125,
+        1250.9754638671875
+      ],
+      "twin_disagreement_abs": [
+        18.246826171875,
+        8.11181640625,
+        14.9022216796875,
+        5.595458984375
+      ],
+      "realized_discounted_returns": [
+        [
+          1195.970191349323,
+          1124.588871154283,
+          1114.251808604847,
+          1130.604548379023
+        ],
+        [
+          549.5316150701694,
+          1255.5814135430167,
+          952.9568740991878,
+          1190.4338744548857
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          908.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          244.0,
+          1000.0,
+          584.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        872.7509032097462,
+        1190.0851423486497,
+        1033.6043413520174,
+        1160.5192114169545
+      ],
+      "selected_index": 1,
+      "oracle_index": 1,
+      "selected_actual_return": 1190.0851423486497,
+      "oracle_actual_return": 1190.0851423486497,
+      "candidate_pool_mean_return": 1064.239899581842,
+      "top1_regret_selected_minus_oracle": 0.0,
+      "selection_lift_over_candidate_pool_mean": 125.84524276680759,
+      "selected_is_actual_best": true,
+      "spearman_q_vs_actual": 0.7999999999999999,
+      "pairwise_concordant": 5,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 6,
+      "env_seed": 12006,
+      "candidate_policy_seed": 22006,
+      "followup_policy_seeds": [
+        23012,
+        23013
+      ],
+      "q1": [
+        1262.0592041015625,
+        1263.7015380859375,
+        1261.9927978515625,
+        1264.9378662109375
+      ],
+      "q2": [
+        1248.2366943359375,
+        1248.956298828125,
+        1250.0435791015625,
+        1253.078857421875
+      ],
+      "scores_min_q": [
+        1248.2366943359375,
+        1248.956298828125,
+        1250.0435791015625,
+        1253.078857421875
+      ],
+      "twin_disagreement_abs": [
+        13.822509765625,
+        14.7452392578125,
+        11.94921875,
+        11.8590087890625
+      ],
+      "realized_discounted_returns": [
+        [
+          1206.448958187139,
+          1161.4403297183867,
+          908.0233878250265,
+          1167.873372480391
+        ],
+        [
+          1200.6701432122234,
+          1171.3261655105064,
+          1114.4526048952127,
+          1177.7396447334772
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          540.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1203.559550699681,
+        1166.3832476144466,
+        1011.2379963601196,
+        1172.8065086069341
+      ],
+      "selected_index": 3,
+      "oracle_index": 0,
+      "selected_actual_return": 1172.8065086069341,
+      "oracle_actual_return": 1203.559550699681,
+      "candidate_pool_mean_return": 1138.4968258202953,
+      "top1_regret_selected_minus_oracle": -30.75304209274691,
+      "selection_lift_over_candidate_pool_mean": 34.30968278663886,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.39999999999999997,
+      "pairwise_concordant": 2,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 7,
+      "env_seed": 12007,
+      "candidate_policy_seed": 22007,
+      "followup_policy_seeds": [
+        23014,
+        23015
+      ],
+      "q1": [
+        1261.1937255859375,
+        1252.09619140625,
+        1257.6368408203125,
+        1261.1571044921875
+      ],
+      "q2": [
+        1248.4207763671875,
+        1247.5133056640625,
+        1248.30810546875,
+        1252.0440673828125
+      ],
+      "scores_min_q": [
+        1248.4207763671875,
+        1247.5133056640625,
+        1248.30810546875,
+        1252.0440673828125
+      ],
+      "twin_disagreement_abs": [
+        12.77294921875,
+        4.5828857421875,
+        9.3287353515625,
+        9.113037109375
+      ],
+      "realized_discounted_returns": [
+        [
+          1141.4677379304235,
+          1210.4335604872892,
+          881.4795174243186,
+          1100.3807309980646
+        ],
+        [
+          1160.6615645871832,
+          832.5415659827216,
+          1203.823249207996,
+          1193.7483502176804
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          540.0,
+          812.0
+        ],
+        [
+          1000.0,
+          464.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1151.0646512588032,
+        1021.4875632350054,
+        1042.6513833161573,
+        1147.0645406078725
+      ],
+      "selected_index": 3,
+      "oracle_index": 0,
+      "selected_actual_return": 1147.0645406078725,
+      "oracle_actual_return": 1151.0646512588032,
+      "candidate_pool_mean_return": 1090.5670346044594,
+      "top1_regret_selected_minus_oracle": -4.000110650930765,
+      "selection_lift_over_candidate_pool_mean": 56.49750600341304,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": 0.7999999999999999,
+      "pairwise_concordant": 5,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 8,
+      "env_seed": 12008,
+      "candidate_policy_seed": 22008,
+      "followup_policy_seeds": [
+        23016,
+        23017
+      ],
+      "q1": [
+        1260.2225341796875,
+        1261.0076904296875,
+        1262.2598876953125,
+        1264.1611328125
+      ],
+      "q2": [
+        1259.1898193359375,
+        1248.7015380859375,
+        1255.0523681640625,
+        1252.06591796875
+      ],
+      "scores_min_q": [
+        1259.1898193359375,
+        1248.7015380859375,
+        1255.0523681640625,
+        1252.06591796875
+      ],
+      "twin_disagreement_abs": [
+        1.03271484375,
+        12.30615234375,
+        7.20751953125,
+        12.09521484375
+      ],
+      "realized_discounted_returns": [
+        [
+          899.995114405977,
+          1220.538763983042,
+          1169.459668525573,
+          1190.0176308887476
+        ],
+        [
+          1259.5773843467073,
+          1085.2962250866701,
+          1213.4764380209506,
+          1221.6604220946556
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          504.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          688.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1079.786249376342,
+        1152.917494534856,
+        1191.4680532732618,
+        1205.8390264917016
+      ],
+      "selected_index": 0,
+      "oracle_index": 3,
+      "selected_actual_return": 1079.786249376342,
+      "oracle_actual_return": 1205.8390264917016,
+      "candidate_pool_mean_return": 1157.5027059190404,
+      "top1_regret_selected_minus_oracle": -126.0527771153595,
+      "selection_lift_over_candidate_pool_mean": -77.71645654269832,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.39999999999999997,
+      "pairwise_concordant": 2,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 9,
+      "env_seed": 12009,
+      "candidate_policy_seed": 22009,
+      "followup_policy_seeds": [
+        23018,
+        23019
+      ],
+      "q1": [
+        1263.9979248046875,
+        1266.6043701171875,
+        1265.9246826171875,
+        1260.7156982421875
+      ],
+      "q2": [
+        1249.7489013671875,
+        1247.8985595703125,
+        1248.3079833984375,
+        1248.455078125
+      ],
+      "scores_min_q": [
+        1249.7489013671875,
+        1247.8985595703125,
+        1248.3079833984375,
+        1248.455078125
+      ],
+      "twin_disagreement_abs": [
+        14.2490234375,
+        18.705810546875,
+        17.61669921875,
+        12.2606201171875
+      ],
+      "realized_discounted_returns": [
+        [
+          1143.307668452272,
+          1175.3623111372644,
+          1122.4458973955404,
+          1213.683236022141
+        ],
+        [
+          1162.123915281415,
+          1161.584281721519,
+          416.53795477704864,
+          1219.3099591375997
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          252.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1152.7157918668436,
+        1168.4732964293917,
+        769.4919260862946,
+        1216.4965975798705
+      ],
+      "selected_index": 0,
+      "oracle_index": 3,
+      "selected_actual_return": 1152.7157918668436,
+      "oracle_actual_return": 1216.4965975798705,
+      "candidate_pool_mean_return": 1076.7944029906,
+      "top1_regret_selected_minus_oracle": -63.78080571302689,
+      "selection_lift_over_candidate_pool_mean": 75.92138887624355,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": 0.0,
+      "pairwise_concordant": 3,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 10,
+      "env_seed": 12010,
+      "candidate_policy_seed": 22010,
+      "followup_policy_seeds": [
+        23020,
+        23021
+      ],
+      "q1": [
+        1260.0635986328125,
+        1260.8577880859375,
+        1258.852783203125,
+        1259.1011962890625
+      ],
+      "q2": [
+        1250.4705810546875,
+        1246.89892578125,
+        1250.4215087890625,
+        1250.58349609375
+      ],
+      "scores_min_q": [
+        1250.4705810546875,
+        1246.89892578125,
+        1250.4215087890625,
+        1250.58349609375
+      ],
+      "twin_disagreement_abs": [
+        9.593017578125,
+        13.9588623046875,
+        8.4312744140625,
+        8.5177001953125
+      ],
+      "realized_discounted_returns": [
+        [
+          769.5763502900503,
+          1183.905903877219,
+          1206.595552795244,
+          1202.0671667778086
+        ],
+        [
+          1088.2807990151537,
+          895.8364487900787,
+          1137.5616335742438,
+          1188.4968425382845
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          424.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          528.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        928.928574652602,
+        1039.871176333649,
+        1172.078593184744,
+        1195.2820046580464
+      ],
+      "selected_index": 3,
+      "oracle_index": 3,
+      "selected_actual_return": 1195.2820046580464,
+      "oracle_actual_return": 1195.2820046580464,
+      "candidate_pool_mean_return": 1084.0400872072603,
+      "top1_regret_selected_minus_oracle": 0.0,
+      "selection_lift_over_candidate_pool_mean": 111.2419174507861,
+      "selected_is_actual_best": true,
+      "spearman_q_vs_actual": 0.39999999999999997,
+      "pairwise_concordant": 4,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 11,
+      "env_seed": 12011,
+      "candidate_policy_seed": 22011,
+      "followup_policy_seeds": [
+        23022,
+        23023
+      ],
+      "q1": [
+        1262.2176513671875,
+        1262.6026611328125,
+        1267.0882568359375,
+        1257.7127685546875
+      ],
+      "q2": [
+        1255.0084228515625,
+        1260.9068603515625,
+        1254.5234375,
+        1251.0841064453125
+      ],
+      "scores_min_q": [
+        1255.0084228515625,
+        1260.9068603515625,
+        1254.5234375,
+        1251.0841064453125
+      ],
+      "twin_disagreement_abs": [
+        7.209228515625,
+        1.69580078125,
+        12.5648193359375,
+        6.628662109375
+      ],
+      "realized_discounted_returns": [
+        [
+          1222.1255525644995,
+          1284.0141246092498,
+          1073.6629000901069,
+          1228.1896260743122
+        ],
+        [
+          804.7945173162458,
+          1222.9348935521764,
+          1170.910447667277,
+          1206.4606596135473
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          416.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1013.4600349403727,
+        1253.4745090807132,
+        1122.286673878692,
+        1217.3251428439298
+      ],
+      "selected_index": 1,
+      "oracle_index": 1,
+      "selected_actual_return": 1253.4745090807132,
+      "oracle_actual_return": 1253.4745090807132,
+      "candidate_pool_mean_return": 1151.636590185927,
+      "top1_regret_selected_minus_oracle": 0.0,
+      "selection_lift_over_candidate_pool_mean": 101.8379188947863,
+      "selected_is_actual_best": true,
+      "spearman_q_vs_actual": 0.19999999999999998,
+      "pairwise_concordant": 3,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 12,
+      "env_seed": 12012,
+      "candidate_policy_seed": 22012,
+      "followup_policy_seeds": [
+        23024,
+        23025
+      ],
+      "q1": [
+        1258.4964599609375,
+        1256.256591796875,
+        1260.5589599609375,
+        1257.607666015625
+      ],
+      "q2": [
+        1248.77685546875,
+        1251.7083740234375,
+        1248.666748046875,
+        1250.3468017578125
+      ],
+      "scores_min_q": [
+        1248.77685546875,
+        1251.7083740234375,
+        1248.666748046875,
+        1250.3468017578125
+      ],
+      "twin_disagreement_abs": [
+        9.7196044921875,
+        4.5482177734375,
+        11.8922119140625,
+        7.2608642578125
+      ],
+      "realized_discounted_returns": [
+        [
+          1241.4052928763085,
+          1221.2176863853474,
+          1168.4757797166592,
+          924.1985607631204
+        ],
+        [
+          1151.8285256770137,
+          1088.1429085502868,
+          1172.5860215629368,
+          1073.1665360843594
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          912.0,
+          496.0
+        ],
+        [
+          1000.0,
+          692.0,
+          1000.0,
+          744.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1196.616909276661,
+        1154.6802974678171,
+        1170.530900639798,
+        998.68254842374
+      ],
+      "selected_index": 1,
+      "oracle_index": 0,
+      "selected_actual_return": 1154.6802974678171,
+      "oracle_actual_return": 1196.616909276661,
+      "candidate_pool_mean_return": 1130.127663952004,
+      "top1_regret_selected_minus_oracle": -41.93661180884396,
+      "selection_lift_over_candidate_pool_mean": 24.552633515813113,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.6000000000000001,
+      "pairwise_concordant": 2,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 13,
+      "env_seed": 12013,
+      "candidate_policy_seed": 22013,
+      "followup_policy_seeds": [
+        23026,
+        23027
+      ],
+      "q1": [
+        1265.5506591796875,
+        1259.9371337890625,
+        1263.134033203125,
+        1261.06201171875
+      ],
+      "q2": [
+        1253.5703125,
+        1249.5548095703125,
+        1245.3497314453125,
+        1251.168701171875
+      ],
+      "scores_min_q": [
+        1253.5703125,
+        1249.5548095703125,
+        1245.3497314453125,
+        1251.168701171875
+      ],
+      "twin_disagreement_abs": [
+        11.9803466796875,
+        10.38232421875,
+        17.7843017578125,
+        9.893310546875
+      ],
+      "realized_discounted_returns": [
+        [
+          1176.1043624482108,
+          792.1183560402295,
+          982.4294698662436,
+          1145.8547854882052
+        ],
+        [
+          839.6838098518148,
+          1099.0664414365265,
+          872.7889779375853,
+          1160.9903033748824
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          392.0,
+          652.0,
+          836.0
+        ],
+        [
+          504.0,
+          1000.0,
+          540.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1007.8940861500128,
+        945.592398738378,
+        927.6092239019144,
+        1153.4225444315439
+      ],
+      "selected_index": 0,
+      "oracle_index": 3,
+      "selected_actual_return": 1007.8940861500128,
+      "oracle_actual_return": 1153.4225444315439,
+      "candidate_pool_mean_return": 1008.6295633054623,
+      "top1_regret_selected_minus_oracle": -145.52845828153113,
+      "selection_lift_over_candidate_pool_mean": -0.7354771554495301,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": 0.7999999999999999,
+      "pairwise_concordant": 5,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 14,
+      "env_seed": 12014,
+      "candidate_policy_seed": 22014,
+      "followup_policy_seeds": [
+        23028,
+        23029
+      ],
+      "q1": [
+        1264.2161865234375,
+        1263.7236328125,
+        1257.7152099609375,
+        1257.5750732421875
+      ],
+      "q2": [
+        1250.6212158203125,
+        1249.864501953125,
+        1249.4755859375,
+        1249.764892578125
+      ],
+      "scores_min_q": [
+        1250.6212158203125,
+        1249.864501953125,
+        1249.4755859375,
+        1249.764892578125
+      ],
+      "twin_disagreement_abs": [
+        13.594970703125,
+        13.859130859375,
+        8.2396240234375,
+        7.8101806640625
+      ],
+      "realized_discounted_returns": [
+        [
+          1136.103857576006,
+          1194.7071039557263,
+          922.4519998825556,
+          1073.8851354808737
+        ],
+        [
+          1193.8484313051824,
+          1171.1558542109226,
+          1209.1878877206573,
+          1243.1548919520878
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          856.0,
+          1000.0,
+          560.0,
+          752.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1164.9761444405942,
+        1182.9314790833246,
+        1065.8199438016063,
+        1158.5200137164807
+      ],
+      "selected_index": 0,
+      "oracle_index": 1,
+      "selected_actual_return": 1164.9761444405942,
+      "oracle_actual_return": 1182.9314790833246,
+      "candidate_pool_mean_return": 1143.0618952605014,
+      "top1_regret_selected_minus_oracle": -17.95533464273035,
+      "selection_lift_over_candidate_pool_mean": 21.91424918009284,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": 0.7999999999999999,
+      "pairwise_concordant": 5,
+      "pairwise_total": 6
+    },
+    {
+      "state_index": 15,
+      "env_seed": 12015,
+      "candidate_policy_seed": 22015,
+      "followup_policy_seeds": [
+        23030,
+        23031
+      ],
+      "q1": [
+        1257.9532470703125,
+        1262.1708984375,
+        1257.7210693359375,
+        1259.8751220703125
+      ],
+      "q2": [
+        1248.0740966796875,
+        1253.7091064453125,
+        1249.2183837890625,
+        1253.097412109375
+      ],
+      "scores_min_q": [
+        1248.0740966796875,
+        1253.7091064453125,
+        1249.2183837890625,
+        1253.097412109375
+      ],
+      "twin_disagreement_abs": [
+        9.879150390625,
+        8.4617919921875,
+        8.502685546875,
+        6.7777099609375
+      ],
+      "realized_discounted_returns": [
+        [
+          1191.354283172927,
+          1176.1388265260778,
+          1175.6782727820635,
+          1162.8028965242627
+        ],
+        [
+          1178.20624355492,
+          1043.7657064429018,
+          859.584800419458,
+          1050.1785610723002
+        ]
+      ],
+      "realized_raw_lengths": [
+        [
+          1000.0,
+          1000.0,
+          980.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          676.0,
+          512.0,
+          716.0
+        ]
+      ],
+      "actual_mean_returns": [
+        1184.7802633639235,
+        1109.9522664844899,
+        1017.6315366007607,
+        1106.4907287982815
+      ],
+      "selected_index": 1,
+      "oracle_index": 0,
+      "selected_actual_return": 1109.9522664844899,
+      "oracle_actual_return": 1184.7802633639235,
+      "candidate_pool_mean_return": 1104.7136988118639,
+      "top1_regret_selected_minus_oracle": -74.82799687943361,
+      "selection_lift_over_candidate_pool_mean": 5.238567672626004,
+      "selected_is_actual_best": false,
+      "spearman_q_vs_actual": -0.19999999999999998,
+      "pairwise_concordant": 3,
+      "pairwise_total": 6
+    }
+  ],
+  "states_completed": 16,
+  "elapsed_seconds_so_far": 89.55508188996464,
+  "summary": {
+    "states": 16,
+    "candidate_rollouts": 128,
+    "mean_spearman_per_state": 0.21249999999999997,
+    "median_spearman_per_state": 0.3,
+    "pairwise_concordance_rate": 0.6041666666666666,
+    "top1_oracle_accuracy": 0.3125,
+    "mean_top1_regret": -41.969790122782086,
+    "mean_selection_lift_over_candidate_pool": 35.521676016211906,
+    "mean_candidate_pool_return": 1116.0225527898322,
+    "mean_oracle_return": 1193.5140189288263,
+    "pooled_pearson_q_vs_actual": 0.2721994161624431,
+    "mean_absolute_q_minus_actual": 134.49681633553405,
+    "mean_q_score": 1250.5193691253662,
+    "mean_actual_discounted_return": 1116.0225527898322
+  },
+  "elapsed_seconds": 89.55598506901879
+}

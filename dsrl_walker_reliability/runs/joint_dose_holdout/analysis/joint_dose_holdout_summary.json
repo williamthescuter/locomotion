@@ -1,0 +1,161 @@
+{
+  "scope": "Preregistered independent evaluation-seed replication of joint 200k minus actor 200k under K=1",
+  "experimental_unit": "Independent training seed",
+  "training_seeds": [
+    2,
+    3,
+    4
+  ],
+  "new_policy_episodes": 900,
+  "per_seed": {
+    "2": {
+      "original": {
+        "return_mean_change": -1565.8555146431179,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1746.7045078849847,
+          -1375.1824495652336
+        ],
+        "early_termination_rate_change": 0.73,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.64,
+          0.8102499999999964
+        ],
+        "return_improved_episodes": 11,
+        "return_worsened_episodes": 89
+      },
+      "holdout": {
+        "return_mean_change": -1297.8663038662821,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1521.2257342151554,
+          -1064.8310310594234
+        ],
+        "early_termination_rate_change": 0.68,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.58,
+          0.78
+        ],
+        "return_improved_episodes": 13,
+        "return_worsened_episodes": 87
+      },
+      "same_direction": true,
+      "holdout_minus_original_effect": 267.98921077683576,
+      "absolute_effect_magnitude_difference": -267.98921077683576
+    },
+    "3": {
+      "original": {
+        "return_mean_change": -1719.6672201218234,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1933.1639433393525,
+          -1497.5673468950156
+        ],
+        "early_termination_rate_change": 0.62,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.52,
+          0.72
+        ],
+        "return_improved_episodes": 7,
+        "return_worsened_episodes": 93
+      },
+      "holdout": {
+        "return_mean_change": -1770.1768210088649,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1996.868267832147,
+          -1534.633900635219
+        ],
+        "early_termination_rate_change": 0.73,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.64,
+          0.82
+        ],
+        "return_improved_episodes": 10,
+        "return_worsened_episodes": 90
+      },
+      "same_direction": true,
+      "holdout_minus_original_effect": -50.509600887041415,
+      "absolute_effect_magnitude_difference": 50.509600887041415
+    },
+    "4": {
+      "original": {
+        "return_mean_change": -1779.1821131969616,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1981.431847320503,
+          -1570.1520321018456
+        ],
+        "early_termination_rate_change": 0.71,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.62,
+          0.8
+        ],
+        "return_improved_episodes": 8,
+        "return_worsened_episodes": 92
+      },
+      "holdout": {
+        "return_mean_change": -1783.1236775234015,
+        "return_change_evaluation_bootstrap_95pct_ci": [
+          -1969.1679931375395,
+          -1579.9512250958423
+        ],
+        "early_termination_rate_change": 0.75,
+        "early_termination_change_evaluation_bootstrap_95pct_ci": [
+          0.66,
+          0.84
+        ],
+        "return_improved_episodes": 5,
+        "return_worsened_episodes": 95
+      },
+      "same_direction": true,
+      "holdout_minus_original_effect": -3.9415643264399023,
+      "absolute_effect_magnitude_difference": 3.9415643264399023
+    }
+  },
+  "original_cross_seed": {
+    "per_seed": [
+      -1565.8555146431179,
+      -1719.6672201218234,
+      -1779.1821131969616
+    ],
+    "mean": -1688.2349493206345,
+    "min": -1779.1821131969616,
+    "max": -1565.8555146431179,
+    "sample_std": 110.0820155539844,
+    "descriptive_student_t_95pct_ci_df2": [
+      -1961.6938355540578,
+      -1414.7760630872112
+    ],
+    "positive_seeds": 0,
+    "negative_seeds": 3
+  },
+  "holdout_cross_seed": {
+    "per_seed": [
+      -1297.8663038662821,
+      -1770.1768210088649,
+      -1783.1236775234015
+    ],
+    "mean": -1617.0556007995162,
+    "min": -1783.1236775234015,
+    "max": -1297.8663038662821,
+    "sample_std": 276.5018277171983,
+    "descriptive_student_t_95pct_ci_df2": [
+      -2303.9242184255327,
+      -930.1869831734997
+    ],
+    "positive_seeds": 0,
+    "negative_seeds": 3
+  },
+  "replication": {
+    "same_direction_seed_count": 3,
+    "original_and_holdout_mean_have_same_direction": true,
+    "holdout_minus_original_per_seed": [
+      267.98921077683576,
+      -50.509600887041415,
+      -3.9415643264399023
+    ],
+    "note": "Same-direction descriptive replication is not statistical proof and does not add independent training seeds"
+  },
+  "guardrails": [
+    "Holdout evaluation-seed replication is not independent training-seed replication; the three training seeds remain the same",
+    "Episode bootstrap intervals describe evaluation variability only",
+    "A same-sign result in both evaluation sets is stronger descriptive evidence but not statistical proof",
+    "All conclusions remain limited to shortened Walker2D training and fixed-replay continuation"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "seed": 4,
+  "checkpoint_sha256": {
+    "joint_50k": "7068c8b23ae9711b4118fbc80a6bf58c72fbeb10612ec1bd9818656ad643abd8",
+    "joint_200k": "7f3aedf46da791a6263f064498139c5922ec252e7fd3b2c8cdb4a6bd5a536c64"
+  },
+  "policy_episodes_per_model_method": 100,
+  "policy_episodes_this_seed": 400,
+  "evaluation_seeds": {
+    "environment": "53000..53099",
+    "policy": "64000..64099"
+  }
+}

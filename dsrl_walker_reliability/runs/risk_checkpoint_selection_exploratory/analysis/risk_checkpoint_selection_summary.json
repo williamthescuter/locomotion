@@ -1,0 +1,286 @@
+{
+  "evidence_status": "Exploratory evaluation of a newly defined checkpoint selector on existing training seeds; not independent new-training-seed confirmation",
+  "selection": {
+    "2": {
+      "selected_model": "online_80k",
+      "selected_checkpoint_sha256": "8e91a4ee3d911c7010552e7c7e0ded3e59264e9407b25b0dc37dc68ca23e905f",
+      "candidates": {
+        "source_0": {
+          "return_mean": 3722.414445868604,
+          "return_median": 3841.232185500674,
+          "early_termination_rate": 0.12,
+          "worst_20pct_return_mean": 3154.978830237253,
+          "checkpoint_sha256": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        },
+        "online_40k": {
+          "return_mean": 3103.4621998497796,
+          "return_median": 3871.808529045433,
+          "early_termination_rate": 0.355,
+          "worst_20pct_return_mean": 708.1459442889434,
+          "checkpoint_sha256": "f424b50e32e6e045f380e1700ef65dc779503f9b84c9ede3dd67d60deba0535b",
+          "eligible": false,
+          "early_gate_passed": false,
+          "tail_gate_passed": false
+        },
+        "online_80k": {
+          "return_mean": 3850.440836065486,
+          "return_median": 3868.791976451874,
+          "early_termination_rate": 0.035,
+          "worst_20pct_return_mean": 3687.409223893285,
+          "checkpoint_sha256": "8e91a4ee3d911c7010552e7c7e0ded3e59264e9407b25b0dc37dc68ca23e905f",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        }
+      },
+      "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+    },
+    "3": {
+      "selected_model": "source_0",
+      "selected_checkpoint_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+      "candidates": {
+        "source_0": {
+          "return_mean": 3544.099213112397,
+          "return_median": 3818.5649167895317,
+          "early_termination_rate": 0.225,
+          "worst_20pct_return_mean": 2389.7979553997516,
+          "checkpoint_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        },
+        "online_40k": {
+          "return_mean": 3427.5619406947867,
+          "return_median": 3869.330235734582,
+          "early_termination_rate": 0.36,
+          "worst_20pct_return_mean": 1853.2561597371473,
+          "checkpoint_sha256": "c2282560ce52416e657ee612e8f385b8e2a68ec9988edb0e8a20e165a46eeb6a",
+          "eligible": false,
+          "early_gate_passed": false,
+          "tail_gate_passed": false
+        },
+        "online_80k": {
+          "return_mean": 3422.9664287908126,
+          "return_median": 3879.059154972434,
+          "early_termination_rate": 0.23,
+          "worst_20pct_return_mean": 1517.0023434689967,
+          "checkpoint_sha256": "c317ffc194eb513b1c9d2004e2bcff90b30bc79f2a861da1e05b25ab504ab5cd",
+          "eligible": false,
+          "early_gate_passed": true,
+          "tail_gate_passed": false
+        }
+      },
+      "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+    },
+    "4": {
+      "selected_model": "online_80k",
+      "selected_checkpoint_sha256": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26",
+      "candidates": {
+        "source_0": {
+          "return_mean": 3666.274860433666,
+          "return_median": 3865.525578290224,
+          "early_termination_rate": 0.165,
+          "worst_20pct_return_mean": 2762.192220247211,
+          "checkpoint_sha256": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        },
+        "online_40k": {
+          "return_mean": 3719.019862110326,
+          "return_median": 3886.3507655858994,
+          "early_termination_rate": 0.11,
+          "worst_20pct_return_mean": 2958.9641023173926,
+          "checkpoint_sha256": "f8a298663787b9c1357b721ee15592cf256db7e1441317984a44a1e348cc00d6",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        },
+        "online_80k": {
+          "return_mean": 3725.046573069543,
+          "return_median": 3875.2980442643166,
+          "early_termination_rate": 0.115,
+          "worst_20pct_return_mean": 3043.780824059248,
+          "checkpoint_sha256": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26",
+          "eligible": true,
+          "early_gate_passed": true,
+          "tail_gate_passed": true
+        }
+      },
+      "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+    }
+  },
+  "per_seed": {
+    "2": {
+      "selected_model": "online_80k",
+      "checkpoint_sha256": {
+        "source_0": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+        "selected": "8e91a4ee3d911c7010552e7c7e0ded3e59264e9407b25b0dc37dc68ca23e905f"
+      },
+      "test_metrics": {
+        "source_0": {
+          "return_mean": 3649.9832881952093,
+          "return_median": 3842.1733651459217,
+          "return_std": 545.0154788409536,
+          "early_termination_rate": 0.175,
+          "worst_20pct_return_mean": 2788.6705273712055
+        },
+        "selected": {
+          "return_mean": 3841.7570923718995,
+          "return_median": 3876.862999498844,
+          "return_std": 256.28392328090536,
+          "early_termination_rate": 0.025,
+          "worst_20pct_return_mean": 3617.8788320980966
+        }
+      },
+      "selected_minus_source": {
+        "return_mean_change": 191.77380417669016,
+        "return_change_episode_bootstrap_95pct_ci": [
+          109.49665138685421,
+          280.9304643275465
+        ],
+        "return_median_change": 34.68963435292244,
+        "early_termination_rate_change": -0.15,
+        "early_change_episode_bootstrap_95pct_ci": [
+          -0.21,
+          -0.095
+        ],
+        "worst_20pct_return_mean_change": 829.2083047268911,
+        "improved_episodes": 127,
+        "worsened_episodes": 73
+      },
+      "useful_effect_rule_passed": true
+    },
+    "3": {
+      "selected_model": "source_0",
+      "checkpoint_sha256": {
+        "source_0": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+        "selected": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a"
+      },
+      "test_metrics": {
+        "source_0": {
+          "return_mean": 3490.443656684393,
+          "return_median": 3803.2651425153017,
+          "return_std": 732.7822107854289,
+          "early_termination_rate": 0.245,
+          "worst_20pct_return_mean": 2141.8117623882367
+        },
+        "selected": {
+          "return_mean": 3490.443656684393,
+          "return_median": 3803.2651425153017,
+          "return_std": 732.7822107854289,
+          "early_termination_rate": 0.245,
+          "worst_20pct_return_mean": 2141.8117623882367
+        }
+      },
+      "selected_minus_source": {
+        "return_mean_change": 0.0,
+        "return_change_episode_bootstrap_95pct_ci": [
+          0.0,
+          0.0
+        ],
+        "return_median_change": 0.0,
+        "early_termination_rate_change": 0.0,
+        "early_change_episode_bootstrap_95pct_ci": [
+          0.0,
+          0.0
+        ],
+        "worst_20pct_return_mean_change": 0.0,
+        "improved_episodes": 0,
+        "worsened_episodes": 0
+      },
+      "useful_effect_rule_passed": false
+    },
+    "4": {
+      "selected_model": "online_80k",
+      "checkpoint_sha256": {
+        "source_0": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+        "selected": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26"
+      },
+      "test_metrics": {
+        "source_0": {
+          "return_mean": 3663.667918052622,
+          "return_median": 3862.829699904658,
+          "return_std": 632.8477677181751,
+          "early_termination_rate": 0.145,
+          "worst_20pct_return_mean": 2759.916436391184
+        },
+        "selected": {
+          "return_mean": 3698.1893251096644,
+          "return_median": 3876.0416692644358,
+          "return_std": 551.797948735049,
+          "early_termination_rate": 0.14,
+          "worst_20pct_return_mean": 2911.9048019237816
+        }
+      },
+      "selected_minus_source": {
+        "return_mean_change": 34.52140705704252,
+        "return_change_episode_bootstrap_95pct_ci": [
+          -75.12800817847031,
+          148.29270562159687
+        ],
+        "return_median_change": 13.211969359777868,
+        "early_termination_rate_change": -0.005,
+        "early_change_episode_bootstrap_95pct_ci": [
+          -0.07,
+          0.06
+        ],
+        "worst_20pct_return_mean_change": 151.98836553259753,
+        "improved_episodes": 103,
+        "worsened_episodes": 97
+      },
+      "useful_effect_rule_passed": true
+    }
+  },
+  "selected_minus_source_return_cross_seed": {
+    "per_seed": [
+      191.77380417669016,
+      0.0,
+      34.52140705704252
+    ],
+    "mean": 75.4317370779109,
+    "descriptive_student_t_95pct_ci_df2": [
+      -178.50424295592336,
+      329.36771711174515
+    ],
+    "positive_seeds": 2
+  },
+  "selected_minus_source_early_termination_cross_seed": {
+    "per_seed": [
+      -0.15,
+      0.0,
+      -0.005
+    ],
+    "mean": -0.051666666666666666,
+    "descriptive_student_t_95pct_ci_df2": [
+      -0.26330489748546193,
+      0.15997156415212863
+    ],
+    "positive_seeds": 0
+  },
+  "selected_minus_source_worst_20pct_cross_seed": {
+    "per_seed": [
+      829.2083047268911,
+      0.0,
+      151.98836553259753
+    ],
+    "mean": 327.06555675316287,
+    "descriptive_student_t_95pct_ci_df2": [
+      -769.5781881656658,
+      1423.7093016719914
+    ],
+    "positive_seeds": 2
+  },
+  "all_three_useful_effect_rule_passed": false,
+  "new_test_episodes_including_source_pairs": 1200,
+  "guardrails": [
+    "No checkpoint, validation seed, test seed, candidate, threshold, or endpoint replacement after observing validation or test policy outcomes",
+    "A source selection is reported as zero improvement, not as a positive result",
+    "The prior online-confirmation results motivated this selector, so this stage is exploratory even though its new test seeds were not previously evaluated",
+    "A passing exploratory result requires confirmation with newly trained independent seeds before claiming a reliable training method",
+    "Results remain limited to shortened Walker2D training and MuJoCo early-termination and return proxies"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "seed": 2,
+  "source_sha256": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+  "extra_transitions_per_arm": 20000,
+  "extra_raw_environment_steps_per_arm": 80000,
+  "extra_critic_updates_per_arm": 50000,
+  "initial_replay_sha256": "cd83cfc241f33cda0f8ab9b98655b06e6f3c60f8f234bfac25695ca38a116661",
+  "critic_only_unchanged": {
+    "actor": true,
+    "action_critic": false,
+    "action_critic_target": false,
+    "noise_critic": true,
+    "entropy_coefficient": true,
+    "actor_optimizer": true,
+    "noise_critic_optimizer": true,
+    "entropy_optimizer": true
+  },
+  "joint_unchanged": {
+    "actor": false,
+    "action_critic": false,
+    "action_critic_target": false,
+    "noise_critic": false,
+    "entropy_coefficient": false,
+    "actor_optimizer": false,
+    "noise_critic_optimizer": false,
+    "entropy_optimizer": false
+  },
+  "final_sha256": {
+    "critic_only": "259ee3a92d8297aef08cc65b5e5cb10ecab8927ad262427dca123a342d96ea71",
+    "joint": "081ebdabf59d8899f89bb7b1cc160eb23bca0d0e1d37ac92bc3b11265ed9d9b4"
+  }
+}

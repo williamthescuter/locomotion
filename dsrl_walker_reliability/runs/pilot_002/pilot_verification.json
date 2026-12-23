@@ -1,0 +1,77 @@
+{
+  "run_dir": "/path/to/dsrl_walker_reliability/runs/pilot_002/gym-dsrl/dsrl_walker_pilot_002/2026-12-17_11-54-16_1",
+  "scope": "bounded official-parameter pilot; not a final performance comparison",
+  "seed": 1,
+  "algorithm": "dsrl_na",
+  "environment": "walker2d-medium-v2",
+  "official_network_shape": [
+    3,
+    2048
+  ],
+  "utd": 20,
+  "noise_critic_grad_steps": 10,
+  "target_summed_environment_transitions": 100,
+  "actual_summed_environment_transitions": 104,
+  "training_vector_calls": 26,
+  "initial_rollout_vector_calls": 2001,
+  "parallel_environments": 4,
+  "action_chunk_steps": 4,
+  "raw_training_environment_steps": 416,
+  "raw_initial_collection_environment_steps": 32016,
+  "raw_environment_steps_including_initial_collection": 32432,
+  "config_to_final_save_elapsed_seconds": 13.58603048324585,
+  "checkpoint_count": 1,
+  "checkpoints": [
+    {
+      "name": "final.zip",
+      "bytes": 445346883,
+      "sha256": "43e4f518586928952add545cbe2dc815b894abd752c1d1c97ff26a7dd76819a3",
+      "zip_corrupt_member": null
+    }
+  ],
+  "scalar_series": {
+    "SAC_1/train/actor_loss": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.5368643,
+        "value": -80.72274780273438
+      }
+    ],
+    "SAC_1/train/critic_loss": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.536888,
+        "value": 19.769128799438477
+      }
+    ],
+    "SAC_1/train/ent_coef": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.5368955,
+        "value": 0.9290019273757935
+      }
+    ],
+    "SAC_1/train/ent_coef_loss": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.5369015,
+        "value": -1.1957027912139893
+      }
+    ],
+    "SAC_1/train/learning_rate": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.5369074,
+        "value": 0.0003000000142492354
+      }
+    ],
+    "SAC_1/train/noise_critic_loss": [
+      {
+        "step": 104,
+        "wall_time": 1797526469.5369127,
+        "value": 63.520626068115234
+      }
+    ]
+  },
+  "passed": true
+}

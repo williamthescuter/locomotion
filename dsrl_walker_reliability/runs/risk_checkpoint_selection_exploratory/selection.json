@@ -1,0 +1,113 @@
+{
+  "2": {
+    "selected_model": "online_80k",
+    "selected_checkpoint_sha256": "8e91a4ee3d911c7010552e7c7e0ded3e59264e9407b25b0dc37dc68ca23e905f",
+    "candidates": {
+      "source_0": {
+        "return_mean": 3722.414445868604,
+        "return_median": 3841.232185500674,
+        "early_termination_rate": 0.12,
+        "worst_20pct_return_mean": 3154.978830237253,
+        "checkpoint_sha256": "c0b8389cfaee67d64c332b9eb95cec1b10a9e371c308ea1ec9b7da62399aa901",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      },
+      "online_40k": {
+        "return_mean": 3103.4621998497796,
+        "return_median": 3871.808529045433,
+        "early_termination_rate": 0.355,
+        "worst_20pct_return_mean": 708.1459442889434,
+        "checkpoint_sha256": "f424b50e32e6e045f380e1700ef65dc779503f9b84c9ede3dd67d60deba0535b",
+        "eligible": false,
+        "early_gate_passed": false,
+        "tail_gate_passed": false
+      },
+      "online_80k": {
+        "return_mean": 3850.440836065486,
+        "return_median": 3868.791976451874,
+        "early_termination_rate": 0.035,
+        "worst_20pct_return_mean": 3687.409223893285,
+        "checkpoint_sha256": "8e91a4ee3d911c7010552e7c7e0ded3e59264e9407b25b0dc37dc68ca23e905f",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      }
+    },
+    "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+  },
+  "3": {
+    "selected_model": "source_0",
+    "selected_checkpoint_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+    "candidates": {
+      "source_0": {
+        "return_mean": 3544.099213112397,
+        "return_median": 3818.5649167895317,
+        "early_termination_rate": 0.225,
+        "worst_20pct_return_mean": 2389.7979553997516,
+        "checkpoint_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      },
+      "online_40k": {
+        "return_mean": 3427.5619406947867,
+        "return_median": 3869.330235734582,
+        "early_termination_rate": 0.36,
+        "worst_20pct_return_mean": 1853.2561597371473,
+        "checkpoint_sha256": "c2282560ce52416e657ee612e8f385b8e2a68ec9988edb0e8a20e165a46eeb6a",
+        "eligible": false,
+        "early_gate_passed": false,
+        "tail_gate_passed": false
+      },
+      "online_80k": {
+        "return_mean": 3422.9664287908126,
+        "return_median": 3879.059154972434,
+        "early_termination_rate": 0.23,
+        "worst_20pct_return_mean": 1517.0023434689967,
+        "checkpoint_sha256": "c317ffc194eb513b1c9d2004e2bcff90b30bc79f2a861da1e05b25ab504ab5cd",
+        "eligible": false,
+        "early_gate_passed": true,
+        "tail_gate_passed": false
+      }
+    },
+    "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+  },
+  "4": {
+    "selected_model": "online_80k",
+    "selected_checkpoint_sha256": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26",
+    "candidates": {
+      "source_0": {
+        "return_mean": 3666.274860433666,
+        "return_median": 3865.525578290224,
+        "early_termination_rate": 0.165,
+        "worst_20pct_return_mean": 2762.192220247211,
+        "checkpoint_sha256": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      },
+      "online_40k": {
+        "return_mean": 3719.019862110326,
+        "return_median": 3886.3507655858994,
+        "early_termination_rate": 0.11,
+        "worst_20pct_return_mean": 2958.9641023173926,
+        "checkpoint_sha256": "f8a298663787b9c1357b721ee15592cf256db7e1441317984a44a1e348cc00d6",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      },
+      "online_80k": {
+        "return_mean": 3725.046573069543,
+        "return_median": 3875.2980442643166,
+        "early_termination_rate": 0.115,
+        "worst_20pct_return_mean": 3043.780824059248,
+        "checkpoint_sha256": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26",
+        "eligible": true,
+        "early_gate_passed": true,
+        "tail_gate_passed": true
+      }
+    },
+    "selection_uses_only": "environment seeds 103000..103199 and policy seeds 104000..104199"
+  }
+}

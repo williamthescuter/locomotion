@@ -1,0 +1,298 @@
+{
+  "scope": "Same-training-seed dose control: approximately 100k versus 400k raw environment steps including initial collection",
+  "training": {
+    "seed": 1,
+    "100k": {
+      "target_summed_environment_transitions": 17000,
+      "actual_summed_environment_transitions": 17000,
+      "raw_training_environment_steps": 68000,
+      "raw_initial_collection_environment_steps": 32016,
+      "raw_environment_steps_including_initial_collection": 100016,
+      "config_to_final_save_elapsed_seconds": 402.8450696468353,
+      "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61"
+    },
+    "400k": {
+      "target_summed_environment_transitions": 92000,
+      "actual_summed_environment_transitions": 92000,
+      "raw_training_environment_steps": 368000,
+      "raw_initial_collection_environment_steps": 32016,
+      "raw_environment_steps_including_initial_collection": 400016,
+      "config_to_final_save_elapsed_seconds": 2720.547716856003,
+      "checkpoint_sha256": "d1de3e351042a501946156a66aa12c0643fec681eb262306da07ca6f8c3cfdbb"
+    },
+    "diffusion_policy_remains_fixed": true,
+    "other_optimization_hyperparameters_unchanged": true
+  },
+  "paired_policy_evaluation": {
+    "development": {
+      "100k": {
+        "stochastic_k1": {
+          "return_mean": 3345.0353157788513,
+          "early_termination_rate": 0.3,
+          "worst_20pct_return_mean_cvar": 2010.547359406948,
+          "mean_action_selection_ms": 2.797803276605511
+        },
+        "stochastic_k4": {
+          "return_mean": 3353.775785224326,
+          "early_termination_rate": 0.25,
+          "worst_20pct_return_mean_cvar": 1971.6512850522995,
+          "mean_action_selection_ms": 3.243583127139016
+        },
+        "k4_minus_baseline": {
+          "return_mean": 8.740469445474446,
+          "early_termination_rate": -0.04999999999999999,
+          "worst_20pct_return_mean_cvar": -38.89607435464859,
+          "mean_action_selection_ms": 0.4457798505335049
+        }
+      },
+      "400k": {
+        "stochastic_k1": {
+          "return_mean": 3108.99167487286,
+          "early_termination_rate": 0.4,
+          "worst_20pct_return_mean_cvar": 652.4408641085029,
+          "mean_action_selection_ms": 2.8041970929289937
+        },
+        "stochastic_k4": {
+          "return_mean": 3596.9159477537496,
+          "early_termination_rate": 0.2,
+          "worst_20pct_return_mean_cvar": 2612.9838740825653,
+          "mean_action_selection_ms": 3.2627491738095316
+        },
+        "k4_minus_baseline": {
+          "return_mean": 487.9242728808895,
+          "early_termination_rate": -0.2,
+          "worst_20pct_return_mean_cvar": 1960.5430099740624,
+          "mean_action_selection_ms": 0.4585520808805379
+        }
+      }
+    },
+    "fresh": {
+      "100k": {
+        "stochastic_k1": {
+          "return_mean": 2955.529161697626,
+          "early_termination_rate": 0.5,
+          "worst_20pct_return_mean_cvar": 1492.3389330655336,
+          "mean_action_selection_ms": 2.843369395322095
+        },
+        "stochastic_k4": {
+          "return_mean": 2811.6021414622664,
+          "early_termination_rate": 0.6,
+          "worst_20pct_return_mean_cvar": 1546.0430056899786,
+          "mean_action_selection_ms": 3.3026335007360443
+        },
+        "k4_minus_baseline": {
+          "return_mean": -143.92702023535958,
+          "early_termination_rate": 0.09999999999999998,
+          "worst_20pct_return_mean_cvar": 53.70407262444496,
+          "mean_action_selection_ms": 0.45926410541394924
+        }
+      },
+      "400k": {
+        "stochastic_k1": {
+          "return_mean": 3282.7376881016417,
+          "early_termination_rate": 0.2,
+          "worst_20pct_return_mean_cvar": 1096.9434177372605,
+          "mean_action_selection_ms": 2.9891347783289404
+        },
+        "stochastic_k4": {
+          "return_mean": 3286.46315657394,
+          "early_termination_rate": 0.25,
+          "worst_20pct_return_mean_cvar": 1223.396616898477,
+          "mean_action_selection_ms": 3.308756197800122
+        },
+        "k4_minus_baseline": {
+          "return_mean": 3.7254684722984166,
+          "early_termination_rate": 0.04999999999999999,
+          "worst_20pct_return_mean_cvar": 126.45319916121662,
+          "mean_action_selection_ms": 0.3196214194711815
+        }
+      }
+    }
+  },
+  "policy_paired_uncertainty": {
+    "development": {
+      "training_dose_change_stochastic_k1": {
+        "return": {
+          "mean_change": -236.0436409059912,
+          "paired_bootstrap_95pct_ci": [
+            -758.9061155371461,
+            224.77120156462288
+          ],
+          "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+        },
+        "early_termination_rate": {
+          "mean_change": 0.1,
+          "paired_bootstrap_95pct_ci": [
+            -0.15,
+            0.35
+          ],
+          "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+        }
+      },
+      "k4_minus_k1": {
+        "100k": {
+          "return": {
+            "mean_change": 8.740469445474446,
+            "paired_bootstrap_95pct_ci": [
+              -495.76984388236417,
+              510.4260439024074
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          },
+          "early_termination_rate": {
+            "mean_change": -0.05,
+            "paired_bootstrap_95pct_ci": [
+              -0.35,
+              0.25
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          }
+        },
+        "400k": {
+          "return": {
+            "mean_change": 487.9242728808895,
+            "paired_bootstrap_95pct_ci": [
+              -145.21445177996532,
+              1184.950621656603
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          },
+          "early_termination_rate": {
+            "mean_change": -0.2,
+            "paired_bootstrap_95pct_ci": [
+              -0.5,
+              0.1
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          }
+        }
+      }
+    },
+    "fresh": {
+      "training_dose_change_stochastic_k1": {
+        "return": {
+          "mean_change": 327.20852640401574,
+          "paired_bootstrap_95pct_ci": [
+            -290.1532909520576,
+            934.5207829946695
+          ],
+          "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+        },
+        "early_termination_rate": {
+          "mean_change": -0.3,
+          "paired_bootstrap_95pct_ci": [
+            -0.6,
+            0.0
+          ],
+          "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+        }
+      },
+      "k4_minus_k1": {
+        "100k": {
+          "return": {
+            "mean_change": -143.92702023535966,
+            "paired_bootstrap_95pct_ci": [
+              -780.2110232723131,
+              471.8174088952688
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          },
+          "early_termination_rate": {
+            "mean_change": 0.1,
+            "paired_bootstrap_95pct_ci": [
+              -0.25,
+              0.45
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          }
+        },
+        "400k": {
+          "return": {
+            "mean_change": 3.7254684722982345,
+            "paired_bootstrap_95pct_ci": [
+              -627.4085444142273,
+              651.1493316809111
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          },
+          "early_termination_rate": {
+            "mean_change": 0.05,
+            "paired_bootstrap_95pct_ci": [
+              -0.2,
+              0.3
+            ],
+            "note": "Percentile bootstrap over 20 matched seed pairs; descriptive uncertainty, not proof across training seeds."
+          }
+        }
+      }
+    }
+  },
+  "critic_audit": {
+    "100k": {
+      "mean_spearman": -0.0875,
+      "pairwise_concordance_rate": 0.4583333333333333,
+      "top1_oracle_accuracy": 0.3125,
+      "selection_lift_over_pool": 10.820516394836496,
+      "regret_magnitude_oracle_minus_selected": 141.25863177650348,
+      "candidate_pool_return": 1056.8386151421655,
+      "oracle_return": 1208.9177633135055
+    },
+    "400k": {
+      "mean_spearman": -0.0625,
+      "pairwise_concordance_rate": 0.46875,
+      "top1_oracle_accuracy": 0.0625,
+      "selection_lift_over_pool": -35.480367712242796,
+      "regret_magnitude_oracle_minus_selected": 135.05078951435013,
+      "candidate_pool_return": 1178.0499893510287,
+      "oracle_return": 1277.620411153136
+    },
+    "change_400k_minus_100k": {
+      "mean_spearman": 0.024999999999999994,
+      "pairwise_concordance_rate": 0.010416666666666685,
+      "top1_oracle_accuracy": -0.25,
+      "selection_lift_over_pool": -46.30088410707929,
+      "regret_magnitude_oracle_minus_selected": -6.207842262153349,
+      "candidate_pool_return": 121.21137420886316,
+      "oracle_return": 68.70264783963057
+    }
+  },
+  "critic_paired_uncertainty": {
+    "mean_spearman": {
+      "mean_change": 0.024999999999999977,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.3125,
+        0.35
+      ]
+    },
+    "selection_lift_over_pool": {
+      "mean_change": -46.300884107079284,
+      "paired_state_bootstrap_95pct_ci": [
+        -126.0678568418403,
+        29.380296854721657
+      ]
+    },
+    "regret_magnitude_oracle_minus_selected": {
+      "mean_change": -6.207842262153349,
+      "paired_state_bootstrap_95pct_ci": [
+        -101.4481402446104,
+        95.40856252828722
+      ]
+    },
+    "top1_oracle_accuracy": {
+      "mean_change": -0.25,
+      "paired_state_bootstrap_95pct_ci": [
+        -0.5,
+        -0.0625
+      ]
+    }
+  },
+  "validation": {
+    "extended_checkpoint_verified": true,
+    "extended_checkpoint_differs_from_original": true,
+    "same_fixed_policy_evaluation_seeds": true,
+    "same_critic_audit_states_and_random_seeds": true,
+    "unexpected_config_changes": [],
+    "prefix_exactly_reproduced": false,
+    "note": "This is one matched-configuration training-seed dose control, not a bit-exact continuation. Improvement would support undertraining but still requires fresh-state confirmation; no improvement would argue against training amount as the sole explanation. GPU and parallel-environment nondeterminism plus one training seed limit causal attribution."
+  }
+}

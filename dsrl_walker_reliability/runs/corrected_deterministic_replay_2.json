@@ -1,0 +1,54 @@
+{
+  "scope": "paired fixed-seed inference-time intervention; no training",
+  "algorithm": "dsrl_na",
+  "environment": "walker2d-medium-v2",
+  "training_seed": 1,
+  "checkpoint": "/path/to/dsrl_walker_reliability/runs/100k_seed1/gym-dsrl/dsrl_walker_100k_seed1/2026-12-17_11-57-12_1/checkpoint/final.zip",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "action_chunk_steps": 4,
+  "max_episode_raw_steps": 1000,
+  "episodes_per_method": 1,
+  "selection_rule": "argmax over candidates of min(Q1, Q2) from the official action critic",
+  "method_results": {
+    "deterministic_k1": {
+      "candidate_k": 1,
+      "actor_deterministic": true,
+      "critic_selection": false,
+      "episodes_data": [
+        {
+          "episode_index": 0,
+          "env_seed": 10000,
+          "policy_seed": 20000,
+          "return": 3707.0356007814407,
+          "action_blocks": 250,
+          "raw_steps": 1000,
+          "reached_max_episode_steps": true,
+          "mean_action_selection_ms": 2.1175736859440804,
+          "total_action_selection_seconds": 0.5293934214860201,
+          "mean_candidate_score_margin": null,
+          "mean_twin_critic_disagreement": null,
+          "selected_candidate_index_counts": null
+        }
+      ],
+      "summary": {
+        "episodes": 1,
+        "return_mean": 3707.0356007814407,
+        "return_std_sample": 0.0,
+        "return_median": 3707.0356007814407,
+        "return_min": 3707.0356007814407,
+        "return_max": 3707.0356007814407,
+        "worst_20pct_return_mean_cvar": 3707.0356007814407,
+        "worst_20pct_count": 1,
+        "raw_length_mean": 1000.0,
+        "full_length_episodes": 1,
+        "full_length_episode_rate": 1.0,
+        "early_termination_episodes": 0,
+        "early_termination_rate": 0.0,
+        "mean_action_selection_ms": 2.1175736859440804,
+        "elapsed_seconds": 0.6232368299970403
+      }
+    }
+  },
+  "elapsed_seconds_so_far": 2.1518456760095432,
+  "elapsed_seconds": 2.152014448074624
+}

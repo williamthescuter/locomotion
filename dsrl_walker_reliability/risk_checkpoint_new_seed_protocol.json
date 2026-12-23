@@ -1,0 +1,74 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-23",
+  "status": "fixed_before_any_new_seed_training_or_evaluation",
+  "evidence_status": "Independent new-training-seed confirmation of the exploratory risk-aware checkpoint selector",
+  "question": "Does the frozen risk-aware checkpoint selector improve or preserve policy performance on independently trained seeds without allowing severe tail regressions?",
+  "new_training_seeds": [5, 6, 7],
+  "source_training": {
+    "name_rule": "dsrl_walker_400k_seed<training_seed>",
+    "algorithm": "dsrl_na",
+    "environment": "walker2d-medium-v2",
+    "summed_sb3_transitions": 92000,
+    "expected_raw_environment_steps_including_initial_collection": 400016,
+    "train_log_interval": 1,
+    "num_evals": 20,
+    "eval_envs": 5,
+    "save_model_interval": 5000,
+    "wandb": false
+  },
+  "initial_replay": {
+    "collection_rule": "Use the same train_dsrl_critic_continuation collection path and seed offsets as the prior experiment, with 2001 vector calls and n_envs=4",
+    "expected_raw_transitions": 8004,
+    "extra_critic_only_steps_after_replay_is_saved": 20000,
+    "critic_only_checkpoint_used_for_policy_evaluation": false,
+    "reason_for_extra_critic_steps": "Reuse the already verified collection implementation unchanged; only its saved initial replay is passed to online continuation"
+  },
+  "online_training": {
+    "script": "train_dsrl_online_continuation.py",
+    "source": "Each seed's own base checkpoint and initial replay",
+    "new_sb3_transitions": 80000,
+    "checkpoint_new_transition_doses": [40000, 80000],
+    "expected_actor_updates": 200000,
+    "expected_noise_critic_updates": 100000,
+    "train_freq": 2,
+    "n_envs": 4,
+    "main_gradient_steps_per_train_call": 20,
+    "noise_critic_gradient_steps_per_train_call": 10
+  },
+  "frozen_selector": {
+    "candidates_per_seed": ["source_0", "online_40k", "online_80k"],
+    "validation_episodes_per_candidate_per_seed": 200,
+    "validation_environment_seeds": "123000..123199",
+    "validation_policy_seeds": "124000..124199",
+    "total_validation_episodes": 1800,
+    "method": "stochastic_k1",
+    "early_termination_gate": "candidate early-termination rate <= source early-termination rate + 0.05",
+    "tail_gate": "candidate worst-20-percent mean return >= source worst-20-percent mean return",
+    "selection_among_eligible": "Highest validation mean K=1 return; exact ties resolve in order source_0, online_40k, online_80k",
+    "selection_frozen_before_test": true
+  },
+  "held_out_test": {
+    "models_per_seed": ["source_0", "selected_checkpoint"],
+    "episodes_per_model_per_seed": 200,
+    "environment_seeds": "133000..133199",
+    "policy_seeds": "134000..134199",
+    "total_test_episodes_including_source_pairs": 1200,
+    "method": "stochastic_k1",
+    "primary_endpoint": "Per-training-seed paired mean K=1 return difference selected checkpoint minus source",
+    "secondary_endpoints": [
+      "Paired early-termination-rate difference",
+      "Difference of worst-20-percent mean returns",
+      "Difference of median returns"
+    ],
+    "useful_effect_rule": "All three new training seeds must have positive paired mean return change, early-termination-rate change no greater than +0.05, and worst-20-percent mean return change no lower than -100. A source selection has zero improvement and therefore does not pass.",
+    "preservation_rule": "No new training seed may have negative paired mean return change, early-termination-rate change greater than +0.05, or worst-20-percent mean return change below -100. A source selection counts as preservation."
+  },
+  "guardrails": [
+    "No training seed, checkpoint, validation seed, test seed, candidate, threshold, or endpoint replacement after observing new policy outcomes",
+    "The selector and both decision rules are inherited from the exploratory protocol before new training starts; the additional preservation rule distinguishes safe fallback from positive improvement and does not relax the useful-effect rule",
+    "A source selection is zero improvement and cannot count as a positive result",
+    "A technical failure before policy evaluation may be rerun with identical seeds in a new attempt directory; a negative or mixed policy result is not a technical failure",
+    "Results remain limited to shortened Walker2D training and MuJoCo early-termination and return proxies"
+  ]
+}

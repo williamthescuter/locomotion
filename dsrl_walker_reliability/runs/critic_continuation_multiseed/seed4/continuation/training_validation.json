@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "seed": 4,
+  "source_sha256": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+  "extra_transitions_per_arm": 20000,
+  "extra_raw_environment_steps_per_arm": 80000,
+  "extra_critic_updates_per_arm": 50000,
+  "initial_replay_sha256": "4c8af796310b16894b3f9e29c8a4c8e39acdb33513f71de466e1b0c18d1ac789",
+  "critic_only_unchanged": {
+    "actor": true,
+    "action_critic": false,
+    "action_critic_target": false,
+    "noise_critic": true,
+    "entropy_coefficient": true,
+    "actor_optimizer": true,
+    "noise_critic_optimizer": true,
+    "entropy_optimizer": true
+  },
+  "joint_unchanged": {
+    "actor": false,
+    "action_critic": false,
+    "action_critic_target": false,
+    "noise_critic": false,
+    "entropy_coefficient": false,
+    "actor_optimizer": false,
+    "noise_critic_optimizer": false,
+    "entropy_optimizer": false
+  },
+  "final_sha256": {
+    "critic_only": "1ffc91ae225c9f60ccdb24797c79079ed5fb0f8469a08fd24d02cadb24a66739",
+    "joint": "ab872cbea8586626b2b8f7e2021599dfae2b3d804a4ad20e8177d8b82e556aba"
+  }
+}

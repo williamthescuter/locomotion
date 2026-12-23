@@ -1,0 +1,367 @@
+{
+  "protocol_id": "actor_dose_diagnostic_v1",
+  "scope": "Descriptive three-seed diagnostic; no claim of population-level statistical significance.",
+  "seeds": [
+    2,
+    3,
+    4
+  ],
+  "states_per_model": 32,
+  "candidate_rollouts_per_model": 512,
+  "candidate_rollouts_total": 4608,
+  "per_seed_metrics": [
+    {
+      "seed": 2,
+      "model": "source_0",
+      "mean_q_score": 1252.6897602081299,
+      "mean_actual_discounted_return": 1225.1038026580527,
+      "mean_absolute_q_minus_actual": 34.025499200554215,
+      "pooled_pearson_q_vs_actual": 0.06925328728099342,
+      "mean_spearman_per_state": 0.049999999999999996,
+      "pairwise_concordance_rate": 0.5260416666666666,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_top1_regret": -27.363610348953486
+    },
+    {
+      "seed": 2,
+      "model": "actor_50k",
+      "mean_q_score": 1248.8382835388184,
+      "mean_actual_discounted_return": 1217.389926400881,
+      "mean_absolute_q_minus_actual": 37.89172102021071,
+      "pooled_pearson_q_vs_actual": -0.035798847970778445,
+      "mean_spearman_per_state": -0.11249999999999999,
+      "pairwise_concordance_rate": 0.4583333333333333,
+      "top1_oracle_accuracy": 0.15625,
+      "mean_top1_regret": -50.236668536701416
+    },
+    {
+      "seed": 2,
+      "model": "actor_200k",
+      "mean_q_score": 1248.8568029403687,
+      "mean_actual_discounted_return": 1210.7087985437288,
+      "mean_absolute_q_minus_actual": 41.040633952408356,
+      "pooled_pearson_q_vs_actual": 0.11269740378545705,
+      "mean_spearman_per_state": 0.11249999999999999,
+      "pairwise_concordance_rate": 0.546875,
+      "top1_oracle_accuracy": 0.1875,
+      "mean_top1_regret": -29.271021689046584
+    },
+    {
+      "seed": 3,
+      "model": "source_0",
+      "mean_q_score": 1277.507592201233,
+      "mean_actual_discounted_return": 1193.2159322627829,
+      "mean_absolute_q_minus_actual": 84.87675408846722,
+      "pooled_pearson_q_vs_actual": 0.05815162782685939,
+      "mean_spearman_per_state": -0.012499999999999997,
+      "pairwise_concordance_rate": 0.4895833333333333,
+      "top1_oracle_accuracy": 0.21875,
+      "mean_top1_regret": -65.50824605301523
+    },
+    {
+      "seed": 3,
+      "model": "actor_50k",
+      "mean_q_score": 1275.415503501892,
+      "mean_actual_discounted_return": 1196.3525742573509,
+      "mean_absolute_q_minus_actual": 79.49979811999992,
+      "pooled_pearson_q_vs_actual": 0.24883304738824652,
+      "mean_spearman_per_state": 0.35,
+      "pairwise_concordance_rate": 0.6510416666666666,
+      "top1_oracle_accuracy": 0.40625,
+      "mean_top1_regret": -35.686882923620026
+    },
+    {
+      "seed": 3,
+      "model": "actor_200k",
+      "mean_q_score": 1275.5730257034302,
+      "mean_actual_discounted_return": 1197.7009177947502,
+      "mean_absolute_q_minus_actual": 78.53810089435154,
+      "pooled_pearson_q_vs_actual": 0.30560383498693044,
+      "mean_spearman_per_state": 0.38125,
+      "pairwise_concordance_rate": 0.6614583333333334,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_top1_regret": -31.961351112461287
+    },
+    {
+      "seed": 4,
+      "model": "source_0",
+      "mean_q_score": 1245.6167364120483,
+      "mean_actual_discounted_return": 1253.2702266245885,
+      "mean_absolute_q_minus_actual": 41.54837134141766,
+      "pooled_pearson_q_vs_actual": -0.16629268872815986,
+      "mean_spearman_per_state": -0.14375,
+      "pairwise_concordance_rate": 0.4479166666666667,
+      "top1_oracle_accuracy": 0.15625,
+      "mean_top1_regret": -40.28489400823444
+    },
+    {
+      "seed": 4,
+      "model": "actor_50k",
+      "mean_q_score": 1244.5056495666504,
+      "mean_actual_discounted_return": 1228.7212608704845,
+      "mean_absolute_q_minus_actual": 43.11621244899031,
+      "pooled_pearson_q_vs_actual": 0.002082156448212591,
+      "mean_spearman_per_state": -0.043750000000000025,
+      "pairwise_concordance_rate": 0.4895833333333333,
+      "top1_oracle_accuracy": 0.25,
+      "mean_top1_regret": -51.49255997517289
+    },
+    {
+      "seed": 4,
+      "model": "actor_200k",
+      "mean_q_score": 1244.4767141342163,
+      "mean_actual_discounted_return": 1225.1540662175726,
+      "mean_absolute_q_minus_actual": 43.42798987875904,
+      "pooled_pearson_q_vs_actual": 0.18078406050027981,
+      "mean_spearman_per_state": 0.0062500000000000056,
+      "pairwise_concordance_rate": 0.5052083333333334,
+      "top1_oracle_accuracy": 0.21875,
+      "mean_top1_regret": -45.14804926928442
+    }
+  ],
+  "aggregate_metrics": {
+    "source_0": {
+      "mean_q_score": {
+        "mean_across_three_seeds": 1258.6046962738037,
+        "values_seed_2_3_4": [
+          1252.6897602081299,
+          1277.507592201233,
+          1245.6167364120483
+        ]
+      },
+      "mean_actual_discounted_return": {
+        "mean_across_three_seeds": 1223.8633205151416,
+        "values_seed_2_3_4": [
+          1225.1038026580527,
+          1193.2159322627829,
+          1253.2702266245885
+        ]
+      },
+      "mean_absolute_q_minus_actual": {
+        "mean_across_three_seeds": 53.4835415434797,
+        "values_seed_2_3_4": [
+          34.025499200554215,
+          84.87675408846722,
+          41.54837134141766
+        ]
+      },
+      "pooled_pearson_q_vs_actual": {
+        "mean_across_three_seeds": -0.012962591206769014,
+        "values_seed_2_3_4": [
+          0.06925328728099342,
+          0.05815162782685939,
+          -0.16629268872815986
+        ]
+      },
+      "mean_spearman_per_state": {
+        "mean_across_three_seeds": -0.03541666666666666,
+        "values_seed_2_3_4": [
+          0.049999999999999996,
+          -0.012499999999999997,
+          -0.14375
+        ]
+      },
+      "pairwise_concordance_rate": {
+        "mean_across_three_seeds": 0.48784722222222227,
+        "values_seed_2_3_4": [
+          0.5260416666666666,
+          0.4895833333333333,
+          0.4479166666666667
+        ]
+      },
+      "top1_oracle_accuracy": {
+        "mean_across_three_seeds": 0.22916666666666666,
+        "values_seed_2_3_4": [
+          0.3125,
+          0.21875,
+          0.15625
+        ]
+      },
+      "mean_top1_regret": {
+        "mean_across_three_seeds": -44.38558347006772,
+        "values_seed_2_3_4": [
+          -27.363610348953486,
+          -65.50824605301523,
+          -40.28489400823444
+        ]
+      }
+    },
+    "actor_50k": {
+      "mean_q_score": {
+        "mean_across_three_seeds": 1256.2531455357869,
+        "values_seed_2_3_4": [
+          1248.8382835388184,
+          1275.415503501892,
+          1244.5056495666504
+        ]
+      },
+      "mean_actual_discounted_return": {
+        "mean_across_three_seeds": 1214.1545871762387,
+        "values_seed_2_3_4": [
+          1217.389926400881,
+          1196.3525742573509,
+          1228.7212608704845
+        ]
+      },
+      "mean_absolute_q_minus_actual": {
+        "mean_across_three_seeds": 53.50257719640032,
+        "values_seed_2_3_4": [
+          37.89172102021071,
+          79.49979811999992,
+          43.11621244899031
+        ]
+      },
+      "pooled_pearson_q_vs_actual": {
+        "mean_across_three_seeds": 0.07170545195522689,
+        "values_seed_2_3_4": [
+          -0.035798847970778445,
+          0.24883304738824652,
+          0.002082156448212591
+        ]
+      },
+      "mean_spearman_per_state": {
+        "mean_across_three_seeds": 0.06458333333333333,
+        "values_seed_2_3_4": [
+          -0.11249999999999999,
+          0.35,
+          -0.043750000000000025
+        ]
+      },
+      "pairwise_concordance_rate": {
+        "mean_across_three_seeds": 0.532986111111111,
+        "values_seed_2_3_4": [
+          0.4583333333333333,
+          0.6510416666666666,
+          0.4895833333333333
+        ]
+      },
+      "top1_oracle_accuracy": {
+        "mean_across_three_seeds": 0.2708333333333333,
+        "values_seed_2_3_4": [
+          0.15625,
+          0.40625,
+          0.25
+        ]
+      },
+      "mean_top1_regret": {
+        "mean_across_three_seeds": -45.80537047849811,
+        "values_seed_2_3_4": [
+          -50.236668536701416,
+          -35.686882923620026,
+          -51.49255997517289
+        ]
+      }
+    },
+    "actor_200k": {
+      "mean_q_score": {
+        "mean_across_three_seeds": 1256.3021809260051,
+        "values_seed_2_3_4": [
+          1248.8568029403687,
+          1275.5730257034302,
+          1244.4767141342163
+        ]
+      },
+      "mean_actual_discounted_return": {
+        "mean_across_three_seeds": 1211.1879275186839,
+        "values_seed_2_3_4": [
+          1210.7087985437288,
+          1197.7009177947502,
+          1225.1540662175726
+        ]
+      },
+      "mean_absolute_q_minus_actual": {
+        "mean_across_three_seeds": 54.33557490850632,
+        "values_seed_2_3_4": [
+          41.040633952408356,
+          78.53810089435154,
+          43.42798987875904
+        ]
+      },
+      "pooled_pearson_q_vs_actual": {
+        "mean_across_three_seeds": 0.19969509975755576,
+        "values_seed_2_3_4": [
+          0.11269740378545705,
+          0.30560383498693044,
+          0.18078406050027981
+        ]
+      },
+      "mean_spearman_per_state": {
+        "mean_across_three_seeds": 0.16666666666666666,
+        "values_seed_2_3_4": [
+          0.11249999999999999,
+          0.38125,
+          0.0062500000000000056
+        ]
+      },
+      "pairwise_concordance_rate": {
+        "mean_across_three_seeds": 0.5711805555555557,
+        "values_seed_2_3_4": [
+          0.546875,
+          0.6614583333333334,
+          0.5052083333333334
+        ]
+      },
+      "top1_oracle_accuracy": {
+        "mean_across_three_seeds": 0.23958333333333334,
+        "values_seed_2_3_4": [
+          0.1875,
+          0.3125,
+          0.21875
+        ]
+      },
+      "mean_top1_regret": {
+        "mean_across_three_seeds": -35.4601406902641,
+        "values_seed_2_3_4": [
+          -29.271021689046584,
+          -31.961351112461287,
+          -45.14804926928442
+        ]
+      }
+    }
+  },
+  "paired_action_drift": {
+    "actor_50k_minus_source_0": {
+      "2": {
+        "paired_action_rms_drift_mean": 0.24972005857863389,
+        "paired_action_rms_drift_median": 0.2525965145988146,
+        "paired_action_relative_rms_drift_mean": 0.4143087070555611,
+        "paired_candidates": 128
+      },
+      "3": {
+        "paired_action_rms_drift_mean": 0.18195489261731804,
+        "paired_action_rms_drift_median": 0.18271401323546219,
+        "paired_action_relative_rms_drift_mean": 0.2764487786572609,
+        "paired_candidates": 128
+      },
+      "4": {
+        "paired_action_rms_drift_mean": 0.1343916887226659,
+        "paired_action_rms_drift_median": 0.13671379039027265,
+        "paired_action_relative_rms_drift_mean": 0.20298657325293415,
+        "paired_candidates": 128
+      },
+      "mean_of_seed_means": 0.18868887997287262
+    },
+    "actor_200k_minus_source_0": {
+      "2": {
+        "paired_action_rms_drift_mean": 0.25147068318765403,
+        "paired_action_rms_drift_median": 0.2541362560410887,
+        "paired_action_relative_rms_drift_mean": 0.41722362581606837,
+        "paired_candidates": 128
+      },
+      "3": {
+        "paired_action_rms_drift_mean": 0.18201444344713028,
+        "paired_action_rms_drift_median": 0.18166365012626345,
+        "paired_action_relative_rms_drift_mean": 0.27650747205002185,
+        "paired_candidates": 128
+      },
+      "4": {
+        "paired_action_rms_drift_mean": 0.1332912783796855,
+        "paired_action_rms_drift_median": 0.13449365689727297,
+        "paired_action_relative_rms_drift_mean": 0.20135214191259732,
+        "paired_candidates": 128
+      },
+      "mean_of_seed_means": 0.1889254683381566
+    }
+  },
+  "interpretation_limit": "Initial-state candidate audits do not establish exact full-trajectory Q calibration and do not by themselves prove a unique causal mechanism."
+}

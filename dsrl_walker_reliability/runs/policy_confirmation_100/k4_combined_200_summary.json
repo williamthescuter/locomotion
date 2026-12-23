@@ -1,0 +1,73 @@
+{
+  "scope": "Combined disjoint 200-seed-pair evaluation of ordinary K4 versus K1 for the same 100k seed1 checkpoint",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "per_batch": {
+    "batch_1_env_14000": {
+      "episode_pairs": 100,
+      "k1_return_mean": 3264.0178841681777,
+      "k4_return_mean": 3148.78086286895,
+      "k4_minus_k1_return": -115.23702129922808,
+      "k1_early_termination_episodes": 32,
+      "k4_early_termination_episodes": 35,
+      "k1_early_termination_rate": 0.32,
+      "k4_early_termination_rate": 0.35,
+      "k4_minus_k1_early_termination_rate": 0.03,
+      "k1_worst_20pct_return_mean": 1721.9666100919246,
+      "k4_worst_20pct_return_mean": 1387.4252887547016,
+      "return_improved_episodes": 54,
+      "return_worsened_episodes": 46,
+      "early_terminations_prevented": 22,
+      "early_terminations_induced": 25
+    },
+    "batch_2_env_15100": {
+      "episode_pairs": 100,
+      "k1_return_mean": 3077.9602675640535,
+      "k4_return_mean": 3223.334198012976,
+      "k4_minus_k1_return": 145.37393044892232,
+      "k1_early_termination_episodes": 39,
+      "k4_early_termination_episodes": 36,
+      "k1_early_termination_rate": 0.39,
+      "k4_early_termination_rate": 0.36,
+      "k4_minus_k1_early_termination_rate": -0.03,
+      "k1_worst_20pct_return_mean": 1298.1305632591248,
+      "k4_worst_20pct_return_mean": 1509.9931296294556,
+      "return_improved_episodes": 57,
+      "return_worsened_episodes": 43,
+      "early_terminations_prevented": 26,
+      "early_terminations_induced": 23
+    }
+  },
+  "combined": {
+    "episode_pairs": 200,
+    "k1_return_mean": 3170.989075866116,
+    "k4_return_mean": 3186.057530440963,
+    "k4_minus_k1_return": 15.068454574847129,
+    "k1_early_termination_episodes": 71,
+    "k4_early_termination_episodes": 71,
+    "k1_early_termination_rate": 0.355,
+    "k4_early_termination_rate": 0.355,
+    "k4_minus_k1_early_termination_rate": 0.0,
+    "k1_worst_20pct_return_mean": 1484.3893911979162,
+    "k4_worst_20pct_return_mean": 1446.4972006681376,
+    "return_improved_episodes": 111,
+    "return_worsened_episodes": 89,
+    "early_terminations_prevented": 48,
+    "early_terminations_induced": 48
+  },
+  "combined_paired_uncertainty": {
+    "k4_minus_k1_return_bootstrap_95pct_ci": [
+      -165.47989255173934,
+      195.67676051741284
+    ],
+    "k4_minus_k1_early_termination_rate_bootstrap_95pct_ci": [
+      -0.1,
+      0.095
+    ]
+  },
+  "guardrails": [
+    "Both batches use the same single training checkpoint; 200 episode pairs are not 200 independent training runs.",
+    "The batches have disjoint environment and policy seed pairs and identical within-batch paired protocols.",
+    "Bootstrap intervals describe evaluation-seed variability; batch heterogeneity and one-training-seed limitations remain.",
+    "Early termination is the Walker environment proxy, not a video-annotated fall label."
+  ]
+}

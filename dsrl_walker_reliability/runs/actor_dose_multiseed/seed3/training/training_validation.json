@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "seed": 3,
+  "source_sha256": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+  "replay_sha256": "12c83fdde9f1a5def8d9e0578e43199f799e322f379a35f5ff37f18b962221e8",
+  "checkpoint_sha256": {
+    "50000": "2546a45b298b52bce2a1439ddd6e2210c6b80d24d3c470163b6625ce39bc79c4",
+    "200000": "29640ffcf85e2620309528ec20c196de0c6cf4d5aba315ff59ff2d9af99e7660"
+  },
+  "frozen_verified": [
+    "action_critic",
+    "action_critic_target",
+    "noise_critic",
+    "entropy_coefficient",
+    "action_critic_optimizer",
+    "noise_critic_optimizer",
+    "entropy_optimizer",
+    "replay_buffer"
+  ],
+  "actor_updates": [
+    0,
+    50000,
+    200000
+  ],
+  "new_environment_interactions": 0
+}

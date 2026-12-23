@@ -1,0 +1,44 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-22",
+  "status": "fixed_after_prior_online_results_and_before_any_selection_validation_or_test",
+  "evidence_status": "Exploratory evaluation of a newly defined checkpoint selector on existing training seeds; not independent new-training-seed confirmation",
+  "question": "Can a preregistered risk-aware checkpoint selector retain online-learning gains while avoiding severe tail failures on new evaluation seed pairs?",
+  "training_seeds": [2, 3, 4],
+  "candidates_per_seed": ["source_0", "online_40k", "online_80k"],
+  "selection_validation": {
+    "episodes_per_candidate_per_seed": 200,
+    "environment_seeds": "103000..103199",
+    "policy_seeds": "104000..104199",
+    "method": "stochastic_k1",
+    "total_validation_episodes": 1800,
+    "rule_ordered": [
+      "For each training seed, calculate source mean return, early-termination rate, and worst-20-percent mean return on the validation episodes.",
+      "A candidate is eligible only if its early-termination rate is no more than source plus 0.05 and its worst-20-percent mean return is at least the source value.",
+      "Among eligible candidates, select the highest validation mean return. Exact ties resolve deterministically in the order source_0, online_40k, online_80k.",
+      "Select separately for each training seed. Do not inspect test results before saving the selection."
+    ]
+  },
+  "held_out_test": {
+    "models_per_seed": ["source_0", "selected_checkpoint"],
+    "episodes_per_model_per_seed": 200,
+    "environment_seeds": "113000..113199",
+    "policy_seeds": "114000..114199",
+    "method": "stochastic_k1",
+    "total_test_episodes_including_source_pairs": 1200,
+    "primary_endpoint": "Per-training-seed paired mean K=1 return difference selected checkpoint minus source",
+    "secondary_endpoints": [
+      "Paired early-termination-rate difference",
+      "Paired difference of worst-20-percent mean returns",
+      "Paired median-return difference"
+    ],
+    "useful_effect_rule": "All three training seeds must have positive paired mean return change, early-termination-rate change no greater than +0.05, and worst-20-percent mean return change no lower than -100. A source selection has zero improvement and therefore does not pass."
+  },
+  "guardrails": [
+    "No checkpoint, validation seed, test seed, candidate, threshold, or endpoint replacement after observing validation or test policy outcomes",
+    "A source selection is reported as zero improvement, not as a positive result",
+    "The prior online-confirmation results motivated this selector, so this stage is exploratory even though its new test seeds were not previously evaluated",
+    "A passing exploratory result requires confirmation with newly trained independent seeds before claiming a reliable training method",
+    "Results remain limited to shortened Walker2D training and MuJoCo early-termination and return proxies"
+  ]
+}

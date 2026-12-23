@@ -1,0 +1,77 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-19",
+  "status": "fixed_before_training",
+  "question": "With each seed's action critic, noise critic, entropy coefficient and fixed replay dataset unchanged, does additional noise-actor optimization improve original DSRL K=1 walking, and is there a beneficial dose-response across 0, 50k and 200k actor updates?",
+  "environment": "walker2d-medium-v2",
+  "algorithm": "dsrl_na",
+  "independent_training_seeds": [2, 3, 4],
+  "training_order": [2, 3, 4],
+  "source": {
+    "checkpoint": "Each seed's own existing final 400k base checkpoint",
+    "raw_environment_steps_including_initial_collection": 400016,
+    "source_cumulative_official_gradient_updates": 230000,
+    "new_base_training": false,
+    "prior_experiments_role": "Source checkpoints and fixed replay files were created before this actor-dose protocol; no actor-dose outcomes have been observed."
+  },
+  "actor_optimization": {
+    "doses": [0, 50000, 200000],
+    "dose_unit": "Individual noise-actor gradient updates, not environment transitions",
+    "dose_rationale": "50k matches the preceding critic-continuation gradient count; 200k is a prespecified 4x dose to test whether more actor optimization helps or overfits a fixed critic.",
+    "optimization_path": "One run per seed, saving the prespecified 50k and 200k checkpoints on the same actor optimization trajectory; 0 is the untouched source checkpoint.",
+    "batch_size": 256,
+    "actor_learning_rate": 0.0003,
+    "actor_loss": "Unchanged official DSRL-NA actor loss: entropy term minus min aggregation over the twin noise critics.",
+    "new_environment_interactions": 0,
+    "fixed_replay": "Each seed's existing shared_initial_replay.npz; 2001 vector calls across 4 environments, 8004 transitions.",
+    "frozen": [
+      "action_critic",
+      "action_critic_target",
+      "noise_critic",
+      "entropy_coefficient",
+      "action_critic_optimizer",
+      "noise_critic_optimizer",
+      "entropy_optimizer",
+      "replay_buffer"
+    ],
+    "updated": ["noise_actor", "noise_actor_optimizer"],
+    "checkpoint_used_for_evaluation": "All prespecified doses; no intermediate or post-hoc checkpoint selection."
+  },
+  "evaluation": {
+    "common_seed_pairs_across_all_models_and_training_seeds": true,
+    "fresh_seed_pairs_not_used_in_prior_policy_evaluations": true,
+    "full_episodes": {
+      "episodes_per_model_per_method": 100,
+      "models": ["source_0", "actor_50k", "actor_200k"],
+      "methods": ["stochastic_k1", "stochastic_k4"],
+      "environment_seeds": "53000..53099",
+      "policy_seeds": "64000..64099",
+      "episodes_per_training_seed": 600,
+      "total_full_episodes": 1800
+    }
+  },
+  "primary_endpoint": "Within each independent training seed, paired mean K=1 return difference: actor_200k minus source_0.",
+  "key_secondary_endpoints": [
+    "Within-seed paired K=1 return difference: actor_50k minus source_0.",
+    "Within-seed paired K=1 return difference: actor_200k minus actor_50k.",
+    "Within-seed paired early-termination-rate differences for the same K=1 contrasts.",
+    "Exploratory K=4 results, recognizing that K=4 is an added inference-time intervention rather than original DSRL deployment."
+  ],
+  "analysis_plan": {
+    "experimental_unit": "Independent training seed, not evaluation episode.",
+    "within_seed_uncertainty": "Paired bootstrap over the 100 common evaluation seed pairs, reported as evaluation variability only.",
+    "cross_seed_summary": "Report every per-seed effect, arithmetic mean, minimum, maximum and a descriptive Student-t 95% interval over three training seeds (df=2). Never pool episodes as independent training replicates.",
+    "directional_replication": "Report how many of three primary effects are positive. Three positive point estimates are a directional signal, not statistical proof by themselves.",
+    "dose_response_interpretation": "A benefit at only one dose is not evidence of monotonic improvement. Monotonicity requires source <= 50k <= 200k in the prespecified K=1 return ordering within a seed.",
+    "no_cherry_picking": "Do not change doses, seeds, endpoints or evaluation populations after observing numerical results.",
+    "technical_failure": "A pre-evaluation technical failure may be rerun from the untouched source with the same seed in a new attempt directory. Observed outcomes are never grounds for seed or dose replacement."
+  },
+  "guardrails": [
+    "This is an actor-optimization ablation with fixed critics and fixed data, not a full online DSRL environment-step dose experiment.",
+    "Freezing critics can expose actor overoptimization of critic errors; a negative result does not show that full joint DSRL training must fail.",
+    "The fixed replay contains 8004 transitions rather than the source run's full historical replay, so conclusions are limited to this controlled state distribution.",
+    "K=4 is an added inference-time intervention, not original DSRL deployment.",
+    "Early termination is a MuJoCo environment proxy, not human-annotated falls.",
+    "All results are Walker simulation and do not establish real-robot performance."
+  ]
+}

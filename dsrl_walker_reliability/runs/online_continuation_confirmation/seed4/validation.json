@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "training_seed": 4,
+  "new_environment_transitions": 80000,
+  "actor_updates_added": 200000,
+  "noise_critic_updates_added": 100000,
+  "checkpoint_sha256": {
+    "source_0": "329d15b1021b8542f0fe78f6e2888d4d5d4481414ffecfe5e12c96c58b54e077",
+    "online_80k": "33b3ac3e318e2c272e256150d1250ebda1466a84a9a0282fa37151d8e7692c26"
+  },
+  "episodes_per_model": 100,
+  "evaluation_seeds": {
+    "environment": "93000..93099",
+    "policy": "94000..94099"
+  }
+}

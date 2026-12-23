@@ -1,0 +1,73 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-19",
+  "status": "fixed_before_training",
+  "question": "Does matched action-critic-only continuation improve K=4 walking relative to the source checkpoint across independent DSRL training runs, and does joint continuation primarily improve K=1?",
+  "environment": "walker2d-medium-v2",
+  "algorithm": "dsrl_na",
+  "new_independent_training_seeds": [2, 3, 4],
+  "prior_seed_1_role": "Exploratory/pilot only; excluded from the three-seed confirmatory aggregate.",
+  "training_order": [2, 3, 4],
+  "base_training": {
+    "seed": "2, 3, or 4",
+    "summed_environment_transitions_after_initial_collection": 92000,
+    "initial_rollout_vector_calls": 2001,
+    "parallel_environments": 4,
+    "action_chunk_steps": 4,
+    "expected_raw_environment_steps_including_initial_collection": 400016,
+    "num_evals": 20,
+    "eval_interval": 4000,
+    "save_model_interval": 5000,
+    "other_hyperparameters": "Same resolved configuration as runs/400k_seed1/config.yaml except seed, name and log_dir."
+  },
+  "continuation": {
+    "arms": ["critic_only", "joint"],
+    "source": "Each seed's own final 400k base checkpoint",
+    "extra_summed_transitions_per_arm": 20000,
+    "expected_extra_raw_environment_steps_per_arm": 80000,
+    "expected_extra_action_critic_gradient_updates_per_arm": 50000,
+    "shared_initial_replay_within_each_seed": true,
+    "critic_only_frozen": ["actor", "noise_critic", "entropy_coefficient", "actor_optimizer", "noise_critic_optimizer", "entropy_optimizer"],
+    "checkpoint_used_for_evaluation": "Prespecified 20k final only; no intermediate checkpoint selection."
+  },
+  "evaluation": {
+    "common_seed_pairs_across_all_models_and_training_seeds": true,
+    "critic_audit": {
+      "states_per_model": 32,
+      "candidates_per_state": 4,
+      "paired_followups_per_candidate": 4,
+      "candidate_rollouts_per_model": 512,
+      "environment_seeds": "32000..32031",
+      "candidate_policy_seeds": "42000..42031",
+      "followup_policy_seeds": "43000..43127"
+    },
+    "full_episodes": {
+      "episodes_per_model_per_method": 100,
+      "methods": ["stochastic_k1", "stochastic_k4"],
+      "environment_seeds": "33000..33099",
+      "policy_seeds": "44000..44099",
+      "episodes_per_new_training_seed": 600,
+      "total_new_full_episodes": 1800
+    }
+  },
+  "primary_endpoint": "Within each independent training seed, paired mean return difference: critic-only K4 minus source K4.",
+  "key_secondary_endpoints": [
+    "Within-seed paired early-termination-rate difference: critic-only K4 minus source K4.",
+    "Within-seed paired mean return difference: joint K1 minus source K1.",
+    "Within-seed critic-only minus source Spearman Q-versus-realized-return ranking correlation."
+  ],
+  "analysis_plan": {
+    "experimental_unit": "Independent training seed, not evaluation episode.",
+    "within_seed_uncertainty": "Paired bootstrap over evaluation episodes or states, reported as evaluation variability only.",
+    "cross_seed_summary": "Report all three per-seed effects, their arithmetic mean, minimum and maximum, and a descriptive Student-t 95% interval over three training seeds (df=2). Do not pool episodes as independent training replicates.",
+    "directional_replication": "Report how many of three primary effects are positive (0/3 through 3/3). Three positive effects are a directional replication signal, not by themselves statistical proof.",
+    "no_cherry_picking": "Do not replace the final checkpoint, seeds, endpoints or evaluation populations based on observed results.",
+    "technical_failure": "A pre-evaluation technical failure may be rerun from scratch with the same seed in a new attempt directory. Observed numerical results are never grounds for seed replacement."
+  },
+  "guardrails": [
+    "K=4 is an added inference-time intervention, not original DSRL deployment.",
+    "Early termination is an environment proxy, not human-annotated falls.",
+    "Four paired follow-ups estimate realized returns; they are not exact expected Q labels.",
+    "All results are MuJoCo Walker simulation and do not establish real-robot performance."
+  ]
+}

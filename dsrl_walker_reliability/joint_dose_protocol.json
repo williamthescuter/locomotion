@@ -1,0 +1,81 @@
+{
+  "protocol_version": 1,
+  "registered_date": "2026-12-22",
+  "status": "fixed_before_training",
+  "question": "With the same source checkpoints, fixed replay data and actor-update doses, does official joint DSRL optimization avoid the K=1 return degradation observed under actor-only optimization?",
+  "environment": "walker2d-medium-v2",
+  "algorithm": "dsrl_na",
+  "independent_training_seeds": [2, 3, 4],
+  "training_order": [2, 3, 4],
+  "source": {
+    "checkpoint": "Each seed's own existing final 400k base checkpoint used by the actor-dose experiment",
+    "source_cumulative_official_gradient_updates": 230000,
+    "new_base_training": false
+  },
+  "joint_optimization": {
+    "doses": [0, 50000, 200000],
+    "dose_unit": "Individual noise-actor gradient updates; official DSRL train calls use gradient_steps=20, so each call adds 20 actor and action-critic updates",
+    "training_path": "Unmodified official DSRL.train implementation, including action-critic, target-critic, actor, entropy and noise-critic updates",
+    "official_main_gradient_steps_per_train_call": 20,
+    "noise_critic_gradient_steps_per_train_call": 10,
+    "optimization_seed_rule": "training seed + 7000, matching the actor-only experiment",
+    "batch_size": 256,
+    "new_environment_interactions": 0,
+    "fixed_replay": "Each seed's existing shared_initial_replay.npz; 8004 transitions; replay contents must remain byte-identical in memory and in the source file",
+    "updated": [
+      "noise_actor",
+      "noise_actor_optimizer",
+      "action_critic",
+      "action_critic_optimizer",
+      "action_critic_target",
+      "noise_critic",
+      "noise_critic_optimizer",
+      "entropy_coefficient",
+      "entropy_optimizer"
+    ],
+    "frozen": ["replay_buffer"],
+    "checkpoint_used_for_evaluation": "All prespecified doses; no intermediate or post-hoc checkpoint selection",
+    "randomness_note": "The same optimization seeds are used, but actor-only and joint official paths consume random numbers differently; identical minibatch sequences are not claimed"
+  },
+  "comparison_arms": {
+    "source_0": "Existing source checkpoint; no new evaluation required",
+    "actor_50k_and_200k": "Existing actor-only checkpoints and paired evaluation results; no retraining or replacement",
+    "joint_50k_and_200k": "New official joint optimization from the same source and fixed replay"
+  },
+  "evaluation": {
+    "common_seed_pairs_across_all_models_and_training_seeds": true,
+    "full_episodes": {
+      "episodes_per_new_model_per_method": 100,
+      "new_models": ["joint_50k", "joint_200k"],
+      "methods": ["stochastic_k1", "stochastic_k4"],
+      "environment_seeds": "53000..53099",
+      "policy_seeds": "64000..64099",
+      "new_full_episodes": 1200,
+      "reason_for_reusing_pairs": "The same prespecified pairs enable direct paired comparisons with the completed source and actor-only arms"
+    }
+  },
+  "primary_endpoint": "Within each independent training seed, paired mean K=1 return difference: joint_200k minus actor_200k",
+  "key_secondary_endpoints": [
+    "Within-seed paired K=1 return difference: joint_200k minus source_0",
+    "Within-seed paired K=1 return difference: joint_50k minus actor_50k",
+    "Within-seed paired K=1 return difference: joint_50k minus source_0",
+    "Within-seed paired early-termination-rate differences for the same K=1 contrasts",
+    "Exploratory K=4 results, recognizing that K=4 is an added inference-time intervention"
+  ],
+  "analysis_plan": {
+    "experimental_unit": "Independent training seed, not evaluation episode",
+    "within_seed_uncertainty": "Paired bootstrap over the 100 common evaluation seed pairs, reported as evaluation variability only",
+    "cross_seed_summary": "Report every per-seed effect, arithmetic mean, minimum, maximum and a descriptive Student-t 95% interval over three training seeds (df=2). Never pool episodes as independent training replicates",
+    "directional_replication": "Report the sign of every per-seed primary effect. Three same-sign point estimates are directional evidence, not statistical proof by themselves",
+    "no_cherry_picking": "Do not change doses, seeds, endpoints or evaluation populations after observing numerical results",
+    "technical_failure": "A pre-evaluation technical failure may be rerun from the untouched source with the same seed in a new attempt directory. Observed outcomes are never grounds for seed or dose replacement"
+  },
+  "guardrails": [
+    "This is an official joint-gradient ablation on a fixed replay, not a full online DSRL continuation with fresh environment data",
+    "A joint-arm improvement would support a role for co-updating critics under this fixed-replay protocol; it would not prove a unique mechanism or online-training benefit",
+    "A joint-arm decline would show that actor-only freezing is not a sufficient explanation under this protocol; it would not by itself prove fixed-replay overfitting",
+    "K=4 is an added inference-time intervention, not original DSRL deployment",
+    "Early termination is a MuJoCo environment proxy, not human-annotated falls",
+    "All results are Walker simulation and do not establish real-robot performance"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "Completed 100k-seed1 fresh 100-episode paired K1/K4 confirmation",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "episodes_per_method": 100,
+  "per_method": {
+    "stochastic_k1": {
+      "episodes": 100,
+      "return_mean": 3264.0178841681777,
+      "return_std_sample": 854.9498431876002,
+      "return_median": 3673.0269559025764,
+      "return_min": 519.677707195282,
+      "return_max": 4036.0681946873665,
+      "worst_20pct_return_mean_cvar": 1721.9666100919246,
+      "worst_20pct_count": 20,
+      "raw_length_mean": 882.24,
+      "full_length_episodes": 68,
+      "full_length_episode_rate": 0.68,
+      "early_termination_episodes": 32,
+      "early_termination_rate": 0.32,
+      "mean_action_selection_ms": 7.617754135097361,
+      "elapsed_seconds": 177.47588229598477
+    },
+    "stochastic_k4": {
+      "episodes": 100,
+      "return_mean": 3148.78086286895,
+      "return_std_sample": 972.6746689232396,
+      "return_median": 3676.2930878698826,
+      "return_min": 483.272940993309,
+      "return_max": 3976.5849805548787,
+      "worst_20pct_return_mean_cvar": 1387.4252887547016,
+      "worst_20pct_count": 20,
+      "raw_length_mean": 850.96,
+      "full_length_episodes": 65,
+      "full_length_episode_rate": 0.65,
+      "early_termination_episodes": 35,
+      "early_termination_rate": 0.35,
+      "mean_action_selection_ms": 9.908346724081865,
+      "elapsed_seconds": 220.32641346601304
+    }
+  },
+  "k4_minus_k1": {
+    "return_mean_change": -115.23702129922808,
+    "return_change_bootstrap_95pct_ci": [
+      -377.6173185824789,
+      132.48202019612674
+    ],
+    "early_termination_rate_change": 0.03,
+    "early_termination_change_bootstrap_95pct_ci": [
+      -0.1,
+      0.17
+    ],
+    "return_improved_episodes": 54,
+    "return_worsened_episodes": 46,
+    "early_terminations_prevented": 22,
+    "early_terminations_induced": 25
+  },
+  "guardrail": "One training seed; bootstrap intervals describe evaluation-seed variability only. Early termination is an environment proxy, not an annotated video fall label."
+}

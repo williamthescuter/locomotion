@@ -1,0 +1,101 @@
+{
+  "scope": "Fresh-state action-critic ranking audit for three independently trained DSRL models",
+  "validation": {
+    "checkpoint_hashes_match_candidate_evaluations": true,
+    "states_per_model": 16,
+    "candidates_per_state": 4,
+    "followups_per_candidate": 2,
+    "total_candidate_rollouts": 384,
+    "same_initial_state_verified_by_evaluation_script": true,
+    "common_followup_policy_seeds_across_candidates": true
+  },
+  "practical_usefulness_standard": {
+    "ranking_above_chance": "Spearman > 0 and pairwise concordance > 50%",
+    "selection_beats_random_candidate": "Selected actual return minus candidate-pool mean > 0",
+    "top1_above_chance": "Top-1 accuracy > 25% for four candidates",
+    "robustness": "The direction should hold for all three independently trained models",
+    "note": "These are diagnostic criteria, not guarantees of downstream episode improvement."
+  },
+  "chance_reference": {
+    "spearman": 0.0,
+    "pairwise_concordance": 0.5,
+    "top1_accuracy_k4": 0.25
+  },
+  "per_training_seed": {
+    "1": {
+      "states": 16,
+      "candidate_rollouts": 128,
+      "mean_spearman_per_state": -0.0875,
+      "median_spearman_per_state": 0.0,
+      "pairwise_concordance_rate": 0.4583333333333333,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_top1_regret": -141.25863177650348,
+      "mean_selection_lift_over_candidate_pool": 10.820516394836496,
+      "mean_candidate_pool_return": 1056.8386151421655,
+      "mean_oracle_return": 1208.9177633135055,
+      "pooled_pearson_q_vs_actual": 0.017445728402705685,
+      "mean_absolute_q_minus_actual": 198.19743561158793,
+      "mean_q_score": 1254.2299118041992,
+      "mean_actual_discounted_return": 1056.8386151421655,
+      "top1_regret_magnitude_oracle_minus_selected": 141.25863177650348,
+      "mean_twin_critic_disagreement": 12.489128112792969,
+      "state_disagreement_vs_regret_pearson": 0.1992457578854541,
+      "state_disagreement_vs_regret_spearman": 0.14628495133650035
+    },
+    "2": {
+      "states": 16,
+      "candidate_rollouts": 128,
+      "mean_spearman_per_state": 0.21249999999999997,
+      "median_spearman_per_state": 0.3,
+      "pairwise_concordance_rate": 0.6041666666666666,
+      "top1_oracle_accuracy": 0.3125,
+      "mean_top1_regret": -41.969790122782086,
+      "mean_selection_lift_over_candidate_pool": 35.521676016211906,
+      "mean_candidate_pool_return": 1116.0225527898322,
+      "mean_oracle_return": 1193.5140189288263,
+      "pooled_pearson_q_vs_actual": 0.2721994161624431,
+      "mean_absolute_q_minus_actual": 134.49681633553405,
+      "mean_q_score": 1250.5193691253662,
+      "mean_actual_discounted_return": 1116.0225527898322,
+      "top1_regret_magnitude_oracle_minus_selected": 41.969790122782086,
+      "mean_twin_critic_disagreement": 10.363609313964844,
+      "state_disagreement_vs_regret_pearson": 0.056534709018405606,
+      "state_disagreement_vs_regret_spearman": 0.029854071701326604
+    },
+    "3": {
+      "states": 16,
+      "candidate_rollouts": 128,
+      "mean_spearman_per_state": 0.1875,
+      "median_spearman_per_state": 0.39999999999999997,
+      "pairwise_concordance_rate": 0.5833333333333334,
+      "top1_oracle_accuracy": 0.4375,
+      "mean_top1_regret": -47.38690882413469,
+      "mean_selection_lift_over_candidate_pool": 9.979320125582873,
+      "mean_candidate_pool_return": 1179.6642450310273,
+      "mean_oracle_return": 1237.0304739807448,
+      "pooled_pearson_q_vs_actual": 0.23081976233607557,
+      "mean_absolute_q_minus_actual": 95.04381977363187,
+      "mean_q_score": 1273.8545722961426,
+      "mean_actual_discounted_return": 1179.6642450310271,
+      "top1_regret_magnitude_oracle_minus_selected": 47.38690882413469,
+      "mean_twin_critic_disagreement": 3.187833786010742,
+      "state_disagreement_vs_regret_pearson": 0.1754083955079327,
+      "state_disagreement_vs_regret_spearman": -0.0184219031545903
+    }
+  },
+  "pooled_48_state_descriptive": {
+    "states": 48,
+    "candidate_rollouts": 384,
+    "mean_spearman_per_state": 0.10416666666666664,
+    "median_spearman_per_state": 0.19999999999999998,
+    "pairwise_concordance_rate": 0.5486111111111112,
+    "top1_oracle_accuracy": 0.3541666666666667,
+    "mean_top1_regret": -76.87177690780676,
+    "mean_selection_lift_over_candidate_pool": 18.773837512210424,
+    "mean_candidate_pool_return": 1117.5084709876749,
+    "mean_oracle_return": 1213.154085407692,
+    "state_disagreement_vs_regret_pearson": 0.31721189834664865,
+    "state_disagreement_vs_regret_spearman": 0.25073037834060696
+  },
+  "ground_truth_limitation": "Two paired Monte Carlo follow-ups per candidate reduce randomness but do not estimate the full expected Q exactly. Ranking diagnostics are more reliable here than absolute Q calibration because DSRL training also includes an entropy term."
+}

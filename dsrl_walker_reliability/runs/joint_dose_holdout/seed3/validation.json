@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "seed": 3,
+  "checkpoint_sha256": {
+    "source_0": "74e83195ac2a3413d1098124ec9451704a8b0d1ed02f82a58c5ccf0d65ebd80a",
+    "actor_200k": "29640ffcf85e2620309528ec20c196de0c6cf4d5aba315ff59ff2d9af99e7660",
+    "joint_200k": "8ccece4d7929fd415a56bd1f58f2a7f4165ca619eb56a06fc96d7177106251f4"
+  },
+  "episodes_per_model": 100,
+  "evaluation_seeds": {
+    "environment": "73000..73099",
+    "policy": "74000..74099"
+  }
+}

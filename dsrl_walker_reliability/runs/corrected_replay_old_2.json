@@ -1,0 +1,40 @@
+{
+  "scope": "fixed-seed closed-loop evaluation of the final checkpoint; no training",
+  "algorithm": "dsrl_na",
+  "environment": "walker2d-medium-v2",
+  "training_seed": 1,
+  "checkpoint": "/path/to/dsrl_walker_reliability/runs/100k_seed1/gym-dsrl/dsrl_walker_100k_seed1/2026-12-17_11-57-12_1/checkpoint/final.zip",
+  "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+  "episodes_requested": 1,
+  "episodes_completed": 1,
+  "actor_deterministic": false,
+  "diffusion_ddim_deterministic": true,
+  "action_chunk_steps": 4,
+  "max_episode_raw_steps": 1000,
+  "episodes_data": [
+    {
+      "episode_index": 0,
+      "env_seed": 10000,
+      "policy_seed": 20000,
+      "return": 3695.117604136467,
+      "action_blocks": 250,
+      "raw_steps": 1000,
+      "reached_max_episode_steps": true
+    }
+  ],
+  "elapsed_seconds_so_far": 2.32949848100543,
+  "summary": {
+    "return_mean": 3695.117604136467,
+    "return_std_sample": 0.0,
+    "return_standard_error": 0.0,
+    "return_median": 3695.117604136467,
+    "return_min": 3695.117604136467,
+    "return_max": 3695.117604136467,
+    "return_mean_95ci_half_width_student_t": NaN,
+    "raw_length_mean": 1000.0,
+    "raw_length_min": 1000,
+    "raw_length_max": 1000,
+    "full_length_episode_rate": 1.0
+  },
+  "elapsed_seconds": 2.329752900986932
+}

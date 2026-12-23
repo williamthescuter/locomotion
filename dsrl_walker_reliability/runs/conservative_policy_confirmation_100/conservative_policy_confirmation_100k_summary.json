@@ -1,0 +1,101 @@
+{
+  "scope": "Untouched-seed 100-episode paired walking confirmation of conservative K4 on the 100k seed1 model",
+  "validation": {
+    "training_dose": "100k",
+    "training_seed": 1,
+    "checkpoint_sha256": "df8ad5ed81c69c690d1e60c691789dcd274f0afba2552d4cf618e149198a6a61",
+    "episodes_per_method": 100,
+    "total_episodes": 300,
+    "fresh_seed_pairs": "env=15100..15199; policy=28100..28199",
+    "same_seed_pairs_across_methods": true,
+    "rule_frozen_before_this_evaluation": "min(Q1,Q2) - 0.5*abs(Q1-Q2), selected on disjoint development states"
+  },
+  "per_method": {
+    "stochastic_k1": {
+      "episodes": 100,
+      "return_mean": 3077.9602675640535,
+      "return_std_sample": 1008.397340043567,
+      "early_termination_rate": 0.39,
+      "early_termination_episodes": 39,
+      "worst_20pct_return_mean_cvar": 1298.1305632591248,
+      "mean_action_selection_ms": 2.80609320218964
+    },
+    "stochastic_k4": {
+      "episodes": 100,
+      "return_mean": 3223.334198012976,
+      "return_std_sample": 923.8138689195183,
+      "early_termination_rate": 0.36,
+      "early_termination_episodes": 36,
+      "worst_20pct_return_mean_cvar": 1509.9931296294556,
+      "mean_action_selection_ms": 3.2912266456032326
+    },
+    "stochastic_k4_conservative_0p5": {
+      "episodes": 100,
+      "return_mean": 3048.74231925386,
+      "return_std_sample": 1073.1652979230798,
+      "early_termination_rate": 0.39,
+      "early_termination_episodes": 39,
+      "worst_20pct_return_mean_cvar": 1177.0221504062415,
+      "mean_action_selection_ms": 3.2888783595545643
+    }
+  },
+  "paired_contrasts": {
+    "k4_vs_k1": {
+      "right_minus_left": "stochastic_k4 minus stochastic_k1",
+      "return_mean_change": 145.37393044892232,
+      "return_change_bootstrap_95pct_ci": [
+        -127.35667155029856,
+        410.1180971366172
+      ],
+      "early_termination_rate_change": -0.03,
+      "early_termination_change_bootstrap_95pct_ci": [
+        -0.17,
+        0.11
+      ],
+      "return_improved_episodes": 57,
+      "return_worsened_episodes": 43,
+      "early_terminations_prevented": 26,
+      "early_terminations_induced": 23
+    },
+    "conservative_vs_k1": {
+      "right_minus_left": "stochastic_k4_conservative_0p5 minus stochastic_k1",
+      "return_mean_change": -29.217948310193606,
+      "return_change_bootstrap_95pct_ci": [
+        -305.28159061218986,
+        248.18719762153205
+      ],
+      "early_termination_rate_change": 0.0,
+      "early_termination_change_bootstrap_95pct_ci": [
+        -0.14,
+        0.14
+      ],
+      "return_improved_episodes": 52,
+      "return_worsened_episodes": 48,
+      "early_terminations_prevented": 26,
+      "early_terminations_induced": 26
+    },
+    "conservative_vs_k4": {
+      "right_minus_left": "stochastic_k4_conservative_0p5 minus stochastic_k4",
+      "return_mean_change": -174.59187875911593,
+      "return_change_bootstrap_95pct_ci": [
+        -434.49851206151396,
+        78.65014757781101
+      ],
+      "early_termination_rate_change": 0.03,
+      "early_termination_change_bootstrap_95pct_ci": [
+        -0.1,
+        0.16
+      ],
+      "return_improved_episodes": 42,
+      "return_worsened_episodes": 58,
+      "early_terminations_prevented": 20,
+      "early_terminations_induced": 23
+    }
+  },
+  "guardrails": [
+    "One training seed and 100 evaluation seed pairs per method; not 100 independently trained models.",
+    "Early termination is an environment episode-ending proxy, not a separately annotated video fall label.",
+    "Bootstrap intervals describe evaluation-seed variability and do not establish cross-training-seed significance.",
+    "Both K4 interventions are added at inference time and are not original DSRL deployment steps."
+  ]
+}
