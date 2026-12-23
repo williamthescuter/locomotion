@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage-stratified replay for DDPG · Humanoid-v5</title>
+<meta name="description" content="Trace a real support transfer, explore three ways to sample 128 experiences and compare DDPG policies on 600 matched trials.">
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/records.js"></script>
+<script defer src="web/demo.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top">Bipedal locomotion</a><div><a href="#ddpg">DDPG</a><a href="#replay">Stages</a><a href="#results">Results</a><a href="#methods">Run</a></div></nav></header>
+<main id="top">
+<section class="wrap hero">
+<div><div class="kicker">Humanoid-v5 &nbsp; / &nbsp; Stage-stratified replay</div>
+<h1>Can a robot learn to keep walking?</h1>
+<p class="intro">In this run the robot shifted its weight between feet 12 times before falling. Most trials ended much earlier. Could DDPG learn more from the rare actions that came after transfer six?</p>
+<a class="call" href="#replay">Inspect the sixth transfer ↓</a>
+</div>
+<figure><video id="best" controls playsinline muted loop preload="metadata" poster="web/humanoid.jpg" src="assets/humanoid/twelve-transfers.mp4"></video>
+<figcaption>4.257 m in 5.67 s. Most transfers in the 72/36/20 confirmation set. Training seed 104, reset 211073. <a href="data/traces/mild_max.csv">Foot loads ↗</a></figcaption></figure>
+</section>
+<div class="dark" id="ddpg"><section class="wrap">
+<div class="kicker">01 &nbsp; / &nbsp; Deep Deterministic Policy Gradient</div>
+<h2>How does DDPG learn a movement?</h2>
+<p>Every 15 milliseconds the robot must choose 17 continuous motor commands. An actor chooses them. A critic estimates how much reward the robot can earn from that action and the movements that follow.</p>
+<ol class="loop">
+<li><strong>Act</strong><p>The actor reads posture, motion and foot support. During training we add small random changes to try nearby actions.</p></li>
+<li><strong>Remember</strong><p>Store the state, action, reward, next state and termination flag. Draw 128 past experiences for an update.</p></li>
+<li><strong>Estimate value</strong><p>The critic compares its prediction with the immediate reward plus an estimate of future rewards. A fall ends that future term.</p></li>
+<li><strong>Improve the actor</strong><p>Use the critic’s gradient to adjust the actor toward actions with higher predicted returns. Slowly updated target networks stabilize the estimates.</p></li>
+</ol>
+<details><summary>See the update used in this project</summary>
+<p>The base controller stays frozen. A trainable network makes a correction of at most 0.048 per normalized motor command. Training adds exploration noise and evaluation turns it off.</p>
+<pre><code>target = reward + 0.98 * (1 - terminated) * future_value
+critic_loss = mean((predicted_value - target) ** 2)
+actor_loss = -mean(critic(state, actor(state)))</code></pre>
+<p>The target actor proposes the next action. The target critic evaluates it. Each target network moves 0.5% toward its current network after an update. Only the actor’s parameters change during the actor step.</p>
+<div class="links"><a href="humanoid/core.py">DDPG update ↗</a><a href="humanoid/controller.py">Controller ↗</a><a href="https://arxiv.org/abs/1509.02971">Original paper ↗</a></div>
+</details>
+</section></div>
+<section class="wrap" id="replay">
+<div class="kicker">02 &nbsp; / &nbsp; The change to replay</div>
+<h2>Which stage gets the sixth transfer?</h2>
+<p>A support transfer occurs when the opposite foot lifts, lands ahead and takes the load. We label each experience using the number of transfers <strong>before the robot acts</strong>. Follow the same run shown above, one control action at a time.</p>
+<div class="inspection">
+<div class="trackbox">
+<div class="row"><label for="action">Control action <output id="at">163 / 378</output></label><span id="atTime"></span></div>
+<div id="strip" aria-hidden="true"></div>
+<input type="range" id="action" min="1" max="378" value="163" step="1" aria-label="Control action in the recorded episode">
+<div class="stops"><button id="prev" aria-label="Previous action">−1</button><button id="fourth">4th transfer</button><button id="sixth">6th transfer</button><button id="next" aria-label="Next action">+1</button></div>
+<p class="fine" id="forces"></p>
+</div>
+<div class="reading" aria-live="polite">
+<div class="kicker" id="tag"></div>
+<div class="shift"><span>Before <b id="before"></b></span><span aria-hidden="true">→</span><span>After <b id="after"></b></span></div>
+<p id="why"></p>
+</div>
+</div>
+<details><summary>How the robot earns one transfer</summary><p>The initial supporting foot sets the starting side. The opposite foot must clear the ground by more than 2 cm and land at least 5 cm ahead with at least 25% of body weight. An action that ends the episode cannot earn a transfer. The 15-second walking test also checks speed, gaps and time in the air. No archived Humanoid episode reached that time limit.</p><img alt="Ground forces on each foot over 5.67 seconds, with twelve support transfers" src="assets/figures/foot-load.png"></details>
+
+<details><summary>See how the code assigns a stage</summary>
+<pre><code>completed = env.landings                 # immediately before acting
+stage = 0 if completed &lt; 4 else 1 if completed &lt; 6 else 2</code></pre>
+<p>A single replay buffer maintains three lists of indices. The training loop reads the counter before the action, then stores the full transition under that label. All three groups feed the same actor and critic.</p>
+<div class="links"><a href="humanoid/train.py">Training loop ↗</a><a href="humanoid/replay.py">Sampler ↗</a></div>
+</details>
+</section>
+<div class="wash" id="sampling"><section class="wrap">
+<div class="kicker">03 &nbsp; / &nbsp; Stage quotas</div>
+<h2>How should we spend 128 samples?</h2>
+<p>Uniform replay sampled only 12.34 late experiences per batch on average. We tried two fixed allocations. Select a schedule to see which stages gain or lose practice.</p>
+<div class="choices" id="plans" role="group" aria-label="Replay schedule">
+<button data-arm="uniform" aria-pressed="false">Uniform</button>
+<button data-arm="stage" aria-pressed="true">48 / 48 / 32</button>
+<button data-arm="mild" aria-pressed="false">72 / 36 / 20</button>
+</div>
+<div class="distribution" id="mix"></div>
+<div class="legend"><span>Early · 0–3</span><span>Middle · 4–5</span><span>Late · 6+</span></div>
+<p id="mixNote" aria-live="polite"></p>
+<p class="fine">Uniform counts are means over 82,500 batches. Quotas are counts per update, sampled with replacement. Each schedule used the same starting checkpoint, reward, network structure and training budget. <a href="data/sampling.csv">Sampling counts ↗</a></p>
+</section></div>
+<section class="wrap" id="results">
+<div class="kicker">04 &nbsp; / &nbsp; Matched trials</div>
+<h2>Three schedules, one starting pose</h2>
+<figure><video id="compare" controls playsinline muted preload="metadata" poster="web/compare.jpg" src="assets/humanoid/comparison.mp4"></video>
+<figcaption>All three policies made five transfers. The video plays at half speed and holds the final pose after a fall. Training seed 105, reset 211107.</figcaption></figure>
+</section>
+<section class="wrap test">
+<div class="kicker">3 training seeds × 200 shared starts</div>
+<h2 id="headline">Who reached six transfers?</h2>
+<p id="sense">Change the threshold to compare matched trials at different stages.</p>
+<div class="filters">
+<label>Evaluation set <select id="split"><option value="confirm">Confirmation</option><option value="exploratory">Exploratory</option></select></label>
+<label>Training seed <select id="seed"><option value="all">All three</option><option>104</option><option>105</option><option>106</option></select></label>
+<label>Minimum transfers <input id="limit" type="range" min="1" max="12" value="6"><output id="cut">6</output></label>
+<button id="reset">Reset</button>
+</div>
+<div class="report">
+<div><h3>Share of episodes reaching the threshold</h3><div id="bars"></div><p class="fine" id="counts" aria-live="polite"></p></div>
+<div><h3>Uniform vs. 72/36/20 on the same starts</h3>
+<div class="grid" id="grid" aria-hidden="true"></div>
+<div id="key"></div><p id="hover" class="fine">Each square represents a training seed and a shared start.</p></div>
+</div>
+
+<details><summary>What changed at transfers four, six and seven?</summary>
+<p>On the confirmation set, 512 of 600 trials reached four transfers under 72/36/20, compared with 492 under uniform replay. By six the counts were equal at 256. At seven, the counts were 58 and 76. These milestones describe the same 600 trials per group.</p>
+<img src="assets/figures/replay-results.png" alt="The two stage schedules raised late sampling, but neither exceeded uniform replay at six transfers.">
+</details>
+</section>
+<div class="dark"><section class="wrap">
+<div class="kicker">05 &nbsp; / &nbsp; Findings</div>
+<h2>More late practice did not extend the walk.</h2>
+<p>On the first evaluation set, 72/36/20 led uniform replay by seven percentage points at six transfers. That set helped us choose the schedule. On fresh starts the lead disappeared. The heavier 48/48/32 allocation reached six in only 217 of 600 trials.</p>
+<p>No run reached the 15-second goal. A useful next test would hold the early quota fixed and exchange only middle and late examples.</p>
+</section></div>
+<section id="methods" class="wrap">
+<div class="kicker">Reproducibility</div><h2>Run the checks.</h2>
+<p>Use a Python 3.12 virtual environment in the project root. The offline check recomputes the stage counts, evaluation results and paired intervals.</p>
+<pre><code>python -m pip install -r requirements-analysis.txt
+python reproduce.py</code></pre>
+<details><summary>Run the simulation and training checks</summary>
+<pre><code>python -m pip install -r requirements.txt
+python -m humanoid.verify --split both --count 200 --workers 3
+python -m humanoid.replicate</code></pre>
+<p>We reproduced 4,000 episodes and all nine continuations from checkpoint E on the reference machine. The last command trains for 540,000 total control steps. For a quick check of one start per controller, use <code>python -m humanoid.verify</code>.</p></details>
+<div class="links"><a href="README.md">Project guide ↗</a><a href="README.zh-CN.md" lang="zh-CN">中文说明 ↗</a><a href="docs/methods.md">Methods ↗</a><a href="data/differences.csv">Paired intervals ↗</a><a href="#top">Back to top ↑</a></div>
+</section>
+</main>
+</body></html>

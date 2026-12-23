@@ -1,0 +1,8 @@
+gymnasium==1.4.0
+ImageIO==2.38.2
+imageio-ffmpeg==0.8.2
+matplotlib==3.11.2
+mujoco==4.1.0
+numpy==2.5.5
+pillow==13.0.0
+torch==2.15.0
