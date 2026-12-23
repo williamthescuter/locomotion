@@ -1,3 +1,24 @@
+# DSRL and checkpoint selection on Walker2d
+
+**Contributor** H
+
+We kept the pretrained diffusion network frozen and learned to choose input noise. We evaluated training runs separately and checked early termination rates and returns in the lowest-scoring 20% of episodes before selecting a checkpoint.
+
+This experiment used its own candidate policies. The [DPPO experiment](../dp-dppo/walker2d/) fine-tuned a separate policy.
+
+## Repository contents
+
+- Training and evaluation scripts, frozen protocols, upstream DSRL code, episode-level results, integrity checks, and analysis figures are stored directly in this directory.
+- `deliverables/dsrl_reliability_audit/` contains research conclusions, abstracts, speaker guides, and the final 10-page PBL presentation.
+- `deliverables/team3_integrated/` contains the integrated Team 3 abstract and presentation materials.
+- `research/` contains locomotion research direction and DPPO / DSRL comparison notes.
+
+Large model checkpoints, replay buffers, local credentials, private meeting records, and desktop working copies are not included. Machine-specific paths in this public export are placeholders; numerical results and checkpoint hashes are unchanged.
+
+New-training-seed confirmation for seeds 5, 6, and 7 is still in progress. No completed result is claimed for that confirmation.
+
+---
+
 # More Updates, Less Reliability?
 
 ## A controlled multi-seed audit of actor and critic training in DSRL
