@@ -74,9 +74,9 @@
 
 ## 结果文件
 
-- [原始联合训练图](../../dsrl_walker_reliability/runs/joint_dose_multiseed/analysis/joint_dose_primary.png)
-- [原始与复测对照图](../../dsrl_walker_reliability/runs/joint_dose_holdout/analysis/joint_dose_holdout_replication.png)
-- [原始英文分析](../../dsrl_walker_reliability/runs/joint_dose_multiseed/analysis/Joint_Dose_Findings.md)
-- [复测英文分析](../../dsrl_walker_reliability/runs/joint_dose_holdout/analysis/Joint_Dose_Holdout_Findings.md)
+- [原始联合训练图](../../runs/joint_dose_multiseed/analysis/joint_dose_primary.png)
+- [原始与复测对照图](../../runs/joint_dose_holdout/analysis/joint_dose_holdout_replication.png)
+- [原始英文分析](../../runs/joint_dose_multiseed/analysis/Joint_Dose_Findings.md)
+- [复测英文分析](../../runs/joint_dose_holdout/analysis/Joint_Dose_Holdout_Findings.md)
 
 若继续研究，下一步应保持其他条件不变，一次只恢复一个联合更新组件，并增加一个新数据联合训练组；这样才能区分固定 replay 的分布限制与具体优化组件的作用。

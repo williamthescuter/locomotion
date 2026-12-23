@@ -18,9 +18,9 @@ The training logs revealed a second problem. Every episode contains the start of
 
 ## Quick start
 
-**Explore the demo.** Download the full repository and open [index.html](index.html) locally in a browser. The demo works offline. It shows how each action gets its stage label, how training batches differ and how the policies performed on the same starting states.
+**Explore the demo.** Download and extract the full team repository. Open [ddpg/bipedal-locomotion/index.html](index.html) locally in a browser. The demo works offline. It shows how each action gets its stage label, how training batches differ and how the policies performed on the same starting states.
 
-**Recompute the results.** Run these commands from the repository root with Python 3.12. The recorded-data analysis only needs NumPy.
+**Recompute the results.** From the team repository root, run `cd ddpg/bipedal-locomotion` once. Then run these commands in that directory with Python 3.12. The recorded-data analysis only needs NumPy.
 
 ```bash
 python3.12 -m venv .venv

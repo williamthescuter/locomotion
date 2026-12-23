@@ -1,3 +1,5 @@
+> **Earlier planning draft.** See the [four-contributor team poster](../../../presentation/) for the completed studies and current attribution.
+
 # Team 3 Integrated Abstract
 
 Learning-based bipedal locomotion is often evaluated using return or travel distance, but these metrics can conceal unstable gaits and unreliable optimization. Our team investigates how to evaluate locomotion beyond short-term performance through three complementary simulation studies, rather than a direct numerical leaderboard across different robots and training protocols.

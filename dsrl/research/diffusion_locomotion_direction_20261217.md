@@ -1,3 +1,5 @@
+> **早期调研。** 这里记录的是选题阶段的设想。四位组员实际完成的实验与结论见[团队海报与实验指南](../../presentation/)。
+
 # 从 DPPO 到 DSRL：可独立复现并与团队统一的行走研究方向调研
 
 调研日期：2026-12-17  
@@ -5,7 +7,7 @@
 
 ## Executive Summary
 
-**首选方向是：在相同 Walker2d 预训练模型上独立复现 DSRL，与冯玉祥的 DPPO 做受控比较，并增加动力学扰动下的鲁棒性评估。** 推荐题目为 **Weight-Space versus Latent-Space Fine-Tuning of Diffusion Policies for Robust Locomotion**。DPPO 直接更新扩散策略网络，DSRL 则冻结扩散网络，只学习如何选择初始噪声；二者共享同一个官方 `state_3000.pt` 起点，因此比较的是微调机制，而不是谁的数据或预训练模型更好。DSRL 是 CoRL 2025 论文，官方代码直接建立在 DPPO 上，并提供 Walker2d 配置；论文报告其在线实验使用 5 个随机种子，样本效率相对已有方法提高约 5–10 倍，但这些是原论文结果，必须通过本次复现重新验证。[PMLR](kimi-cite://web?url=https%3A%2F%2Fproceedings.mlr.press%2Fv305%2Fwagenmaker25a.html&text=adapting%20the%20BC%20policy%20by%20running%20RL%20over%20its%20latent-noise%20space "citation")[DSRL 论文附录](kimi-cite://web?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmlresearch%2Fv305%2Fmain%2Fassets%2Fwagenmaker25a%2Fwagenmaker25a.pdf&text=at%20least%20a%205-10x%20improvement%20in%20efficiency "citation")
+**首选方向是：在相同 Walker2d 预训练模型上独立复现 DSRL，与冯玉祥的 DPPO 做受控比较，并增加动力学扰动下的鲁棒性评估。** 推荐题目为 **Weight-Space versus Latent-Space Fine-Tuning of Diffusion Policies for Robust Locomotion**。DPPO 直接更新扩散策略网络，DSRL 则冻结扩散网络，只学习如何选择初始噪声；二者共享同一个官方 `state_3000.pt` 起点，因此比较的是微调机制，而不是谁的数据或预训练模型更好。DSRL 是 CoRL 2025 论文，官方代码直接建立在 DPPO 上，并提供 Walker2d 配置；论文报告其在线实验使用 5 个随机种子，样本效率相对已有方法提高约 5–10 倍，但这些是原论文结果，必须通过本次复现重新验证。[PMLR](https://proceedings.mlr.press/v305/wagenmaker25a.html)[DSRL 论文附录](https://raw.githubusercontent.com/mlresearch/v305/main/assets/wagenmaker25a/wagenmaker25a.pdf)
 
 不建议为了“独立”而刻意换一个完全不同的机器人或任务。独立实验的核心是独立的算法、训练过程和研究问题；如果换成 Humanoid-v5，再与 Walker2d 比较原始 return，环境、动作空间和奖励尺度都不同，反而难以形成科学结论。最清楚的团队故事是：**同一个扩散策略起点，冯玉祥研究权重空间微调，你研究噪声空间微调，最后在相同测试条件下比较样本效率、最终表现、鲁棒性和计算成本。** ReinFlow、LP-DS、鲁棒 DPPO、DynaGuide 和 FastTD3 都有参考价值，但或因复现链条更长，或因与 DPPO 的比较不够直接，优先级低于 DSRL。
 
@@ -15,7 +17,7 @@
 
 ### 1.1 独立不等于换环境
 
-本项目的独立性应体现在研究问题和实验所有权上，而不是刻意使用不同环境。若冯玉祥完成 DPPO，你独立训练 DSRL，即使他提前完成全部标准实验，你的工作仍然存在：他的结果是权重空间微调基线，你的结果是噪声空间微调路线。双方只需在最终评估阶段共享 checkpoint、配置和测试协议，不需要你等待他的训练结束才能开跑。DSRL 官方仓库的 `dsrl_walker.yaml` 已指定 Walker2d、17 维状态、6 维动作、4 步动作块以及与 DPPO 相同的预训练权重路径，这为独立复现提供了直接依据。[DSRL 官方配置](kimi-cite://web?url=https%3A%2F%2Fraw.githubusercontent.com%2Fajwagen%2Fdsrl%2Fmain%2Fcfg%2Fgym%2Fdsrl_walker.yaml&text=base_policy_path%3A%20.%2Fdppo%2Flog%2Fgym-pretrain%2Fwalker2d-medium-v2_pre_diffusion_mlp_ta4_td20%2F2024-06-12_23-06-12%2Fcheckpoint%2Fstate_3000.pt "citation")
+本项目的独立性应体现在研究问题和实验所有权上，而不是刻意使用不同环境。若冯玉祥完成 DPPO，你独立训练 DSRL，即使他提前完成全部标准实验，你的工作仍然存在：他的结果是权重空间微调基线，你的结果是噪声空间微调路线。双方只需在最终评估阶段共享 checkpoint、配置和测试协议，不需要你等待他的训练结束才能开跑。DSRL 官方仓库的 `dsrl_walker.yaml` 已指定 Walker2d、17 维状态、6 维动作、4 步动作块以及与 DPPO 相同的预训练权重路径，这为独立复现提供了直接依据。[DSRL 官方配置](https://raw.githubusercontent.com/ajwagen/dsrl/main/cfg/gym/dsrl_walker.yaml)
 
 真正需要避免的是双方重复做同一件事。如果冯玉祥已经负责标准 DPPO 训练，你就不应再复制一套相同的 DPPO 训练；如果他已经负责正常环境下的 return 曲线，你的主要贡献就应是 DSRL 的独立训练、与 DPPO 的同起点比较，以及新增的统一鲁棒性测试。双方会在最终评价指标上相遇，这是正常的协作接口，不等于研究内容重复。Kaidi 的具体算法和评估计划仍需确认，因此本报告只能判断与冯玉祥已知计划的分工，不能提前保证与 Kaidi 完全无交集。
 
@@ -29,20 +31,20 @@
 
 ### 2.1 候选方法对比
 
-下表的项目适配评分是针对当前团队、单张云端 5090、需要独立训练并形成统一汇报的工程判断，不是论文排名。顶会出处与开源情况优先依据论文和官方仓库，而不是二手解读。DPPO 是 ICLR 2025 的扩散策略在线微调框架，官方论文将其定位为连续控制和机器人任务中的预训练后微调方法。[ICLR 2025](kimi-cite://web?url=https%3A%2F%2Fproceedings.iclr.cc%2Fpaper_files%2Fpaper%2F2025%2Fhash%2Fc0749c39aaff9e9e4c91f7118bf21b1e-Abstract-Conference.html&text=DPPO%20achieves%20the%20strongest%20overall%20performance%20and%20efficiency%20for%20fine-tuning%20in%20common%20benchmarks "citation")
+下表的项目适配评分是针对当前团队、单张云端 5090、需要独立训练并形成统一汇报的工程判断，不是论文排名。顶会出处与开源情况优先依据论文和官方仓库，而不是二手解读。DPPO 是 ICLR 2025 的扩散策略在线微调框架，官方论文将其定位为连续控制和机器人任务中的预训练后微调方法。[ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c0749c39aaff9e9e4c91f7118bf21b1e-Abstract-Conference.html)
 
 | 候选 | 核心问题 | 与 DPPO 的关系 | 复现条件与主要障碍 | 项目适配判断 |
 |---|---|---|---|---|
 | **DSRL，CoRL 2025** | 冻结扩散网络，在 latent-noise 空间进行 RL | 官方代码直接基于 DPPO；同一 Walker2d 权重 | 配置完整；主要风险是旧依赖和训练成本实测 | **首选：独立训练、直接比较、故事最清楚** |
-| **ReinFlow，NeurIPS 2025** | 用 flow matching 减少去噪步数和微调成本 | 论文直接比较 DPPO，包含 Walker2d | 更换策略表示和预训练流程，复现链条更长 | 第二候选，适合效率主题；官方称代码、模型和 checkpoint 可用。[NeurIPS 2025](kimi-cite://web?url=https%3A%2F%2Fproceedings.neurips.cc%2Fpaper_files%2Fpaper%2F2025%2Fhash%2F98d6f928497d9eaad9f320fb2db3040d-Abstract-Conference.html&text=Code%2C%20model%2C%20and%20checkpoints%20available%20on%20the%20project%20website "citation") |
-| **LP-DS，ICML 2026** | 给噪声空间控制加入拉格朗日信任区域，缓解不稳定和 mode collapse | 直接比较 DSRL、DPPO，包含 Walker2d | 很前沿，但本次未核实到明确官方训练仓库 | 适合作为最新相关工作，不宜把“简单加约束”再宣称创新。[ICML 2026](kimi-cite://web?url=https%3A%2F%2Ficml.cc%2Fvirtual%2F2026%2Fposter%2F65007&text=We%20propose%20Lagrangian%20Perturbation%20Diffusion%20Steering "citation") |
+| **ReinFlow，NeurIPS 2025** | 用 flow matching 减少去噪步数和微调成本 | 论文直接比较 DPPO，包含 Walker2d | 更换策略表示和预训练流程，复现链条更长 | 第二候选，适合效率主题；官方称代码、模型和 checkpoint 可用。[NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/98d6f928497d9eaad9f320fb2db3040d-Abstract-Conference.html) |
+| **LP-DS，ICML 2026** | 给噪声空间控制加入拉格朗日信任区域，缓解不稳定和 mode collapse | 直接比较 DSRL、DPPO，包含 Walker2d | 很前沿，但本次未核实到明确官方训练仓库 | 适合作为最新相关工作，不宜把“简单加约束”再宣称创新。[ICML 2026](https://icml.cc/virtual/2026/poster/65007) |
 | **扰动训练 DPPO** | 微调时随机化外力或动力学，提升抗扰动 | 与冯玉祥标准 DPPO 互补 | 需要修改环境、训练两组策略并标定扰动范围 | 有价值但范围较大；DPPO 原论文已讨论一定鲁棒性，必须谨慎界定增量 |
-| **DynaGuide，NeurIPS 2025** | 用外部动力学模型在推理时引导扩散策略 | 与旧 GRITS 引导思路相近 | 需要额外动力学模型；原实验集中于 CALVIN 操作任务 | 迁移成本高，不建议当前转向。[NeurIPS 2025](kimi-cite://web?url=https%3A%2F%2Fproceedings.neurips.cc%2Fpaper_files%2Fpaper%2F2025%2Fhash%2F3ec6c6fc9065aa57785eb05dffe7c3db-Abstract-Conference.html&text=integrating%20an%20external%20dynamics%20model "citation") |
-| **HumanoidBench＋FastTD3** | 用高效 off-policy RL 训练完整人形 | 无扩散预训练，和 DPPO 关系较远 | FastTD3 是 arXiv 技术报告；完整人形比较难以统一 | 可作补充背景，不作主线；官方报告部分任务单张 A100 三小时内完成。[FastTD3](kimi-cite://web?url=https%3A%2F%2Farxiv.org%2Fabs%2F2505.22642&text=under%203%20hours%20on%20a%20single%20A100%20GPU "citation") |
+| **DynaGuide，NeurIPS 2025** | 用外部动力学模型在推理时引导扩散策略 | 与旧 GRITS 引导思路相近 | 需要额外动力学模型；原实验集中于 CALVIN 操作任务 | 迁移成本高，不建议当前转向。[NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3ec6c6fc9065aa57785eb05dffe7c3db-Abstract-Conference.html) |
+| **HumanoidBench＋FastTD3** | 用高效 off-policy RL 训练完整人形 | 无扩散预训练，和 DPPO 关系较远 | FastTD3 是 arXiv 技术报告；完整人形比较难以统一 | 可作补充背景，不作主线；官方报告部分任务单张 A100 三小时内完成。[FastTD3](https://arxiv.org/abs/2505.22642) |
 
 ### 2.2 被排除路线的原因
 
-Policy Decorator 虽是 ICLR 2025 的模型无关在线改进方法，也能处理 Diffusion Policy，但其官方实验是 ManiSkill 和 Adroit 的八个任务，迁移到双足行走需要自行补齐环境、预训练策略与比较基线，容易重新演变成另一项操作任务研究。[ICLR 2025](kimi-cite://web?url=https%3A%2F%2Fproceedings.iclr.cc%2Fpaper_files%2Fpaper%2F2025%2Fhash%2F45c361d4117d598d4bb6568b407e9ac9-Abstract-Conference.html&text=eight%20tasks%20across%20two%20benchmarks%E2%80%94ManiSkill%20and%20Adroit "citation") HumanoidBench 本身是 RSS 2024 的完整基准，提供 PPO、SAC、DreamerV3 和 TD-MPC2，但官方训练设置包含 10M 环境步，部分配置约 48 小时，短期复现成本明显偏高。[RSS 2024](kimi-cite://web?url=https%3A%2F%2Fwww.roboticsproceedings.org%2Frss20%2Fp061.pdf&text=DreamerV3%20and%20SAC%20are%20trained%20for%2010M "citation")
+Policy Decorator 虽是 ICLR 2025 的模型无关在线改进方法，也能处理 Diffusion Policy，但其官方实验是 ManiSkill 和 Adroit 的八个任务，迁移到双足行走需要自行补齐环境、预训练策略与比较基线，容易重新演变成另一项操作任务研究。[ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/45c361d4117d598d4bb6568b407e9ac9-Abstract-Conference.html) HumanoidBench 本身是 RSS 2024 的完整基准，提供 PPO、SAC、DreamerV3 和 TD-MPC2，但官方训练设置包含 10M 环境步，部分配置约 48 小时，短期复现成本明显偏高。[RSS 2024](https://www.roboticsproceedings.org/rss20/p061.pdf)
 
 只做 checkpoint 选择、只减少去噪步数或只施加一种外力，也不建议作为核心题目。这些实验可以成为消融，但单独拿出来容易再次落入“只调整一个变量”的小问题。DSRL 路线则包含一个明确的算法级对照：更新整个扩散策略的一部分权重，与冻结网络并训练外部噪声控制器，是两种不同的在线适配范式。鲁棒性扩展应服务于这个主问题，而不是重新变成孤立的扰动工程。
 
@@ -53,7 +55,7 @@ Policy Decorator 虽是 ICLR 2025 的模型无关在线改进方法，也能处�
 **Weight-Space versus Latent-Space Fine-Tuning of Diffusion Policies for Robust Locomotion**  
 中文解释：**面向鲁棒行走的扩散策略微调：修改网络权重，还是学习控制噪声空间？**
 
-DPPO 官方 Walker2d 配置使用 20 个去噪步骤，并微调其中 10 步；DSRL 配置则冻结同一个预训练网络，通过 5 步 DDIM 前向生成动作，训练噪声空间控制器。两种方法并不只是“两个名字不同的 RL 算法”，而是对预训练知识采取不同处理：DPPO 允许原策略网络改变，DSRL 试图保留原策略并改变其采样过程。[DPPO 官方配置](kimi-cite://web?url=https%3A%2F%2Fraw.githubusercontent.com%2Firom-princeton%2Fdppo%2Fmain%2Fcfg%2Fgym%2Ffinetune%2Fwalker2d-v2%2Fft_ppo_diffusion_mlp.yaml&text=denoising_steps%3A%2020%0Aft_denoising_steps%3A%2010 "citation")[DSRL 官方配置](kimi-cite://web?url=https%3A%2F%2Fraw.githubusercontent.com%2Fajwagen%2Fdsrl%2Fmain%2Fcfg%2Fgym%2Fdsrl_walker.yaml&text=ddim_steps%3A%205 "citation")
+DPPO 官方 Walker2d 配置使用 20 个去噪步骤，并微调其中 10 步；DSRL 配置则冻结同一个预训练网络，通过 5 步 DDIM 前向生成动作，训练噪声空间控制器。两种方法并不只是“两个名字不同的 RL 算法”，而是对预训练知识采取不同处理：DPPO 允许原策略网络改变，DSRL 试图保留原策略并改变其采样过程。[DPPO 官方配置](https://raw.githubusercontent.com/irom-princeton/dppo/main/cfg/gym/finetune/walker2d-v2/ft_ppo_diffusion_mlp.yaml)[DSRL 官方配置](https://raw.githubusercontent.com/ajwagen/dsrl/main/cfg/gym/dsrl_walker.yaml)
 
 ### 3.2 四个研究问题
 
@@ -70,7 +72,7 @@ DPPO 官方 Walker2d 配置使用 20 个去噪步骤，并微调其中 10 步；
 
 ### 4.1 最小训练与评估矩阵
 
-正式复现最好使用 3 个训练随机种子；若要严格对齐 DSRL 原论文的在线实验，应扩展到 5 个。工程上可先用 1 个种子完成短程 smoke test，确认环境、日志和 checkpoint 均能运行，再启动 3 个正式种子。原论文报告 5 个种子和 5–10 倍样本效率提升，本项目的职责是验证这些结论能否在当前配置下重现，而不是预先写成自己的结果。[DSRL 论文附录](kimi-cite://web?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmlresearch%2Fv305%2Fmain%2Fassets%2Fwagenmaker25a%2Fwagenmaker25a.pdf&text=Each%20experiment%20is%20averaged%20over%205%20seeds "citation")
+正式复现最好使用 3 个训练随机种子；若要严格对齐 DSRL 原论文的在线实验，应扩展到 5 个。工程上可先用 1 个种子完成短程 smoke test，确认环境、日志和 checkpoint 均能运行，再启动 3 个正式种子。原论文报告 5 个种子和 5–10 倍样本效率提升，本项目的职责是验证这些结论能否在当前配置下重现，而不是预先写成自己的结果。[DSRL 论文附录](https://raw.githubusercontent.com/mlresearch/v305/main/assets/wagenmaker25a/wagenmaker25a.pdf)
 
 | 组别 | 预训练起点 | 微调方式 | 训练责任 | 主要用途 |
 |---|---|---|---|---|

@@ -1,27 +1,34 @@
 # DSRL and checkpoint selection on Walker2d
 
-**Contributor** H
+**He Yangzhang** · [Team poster and study guide](../presentation/) · [Back to the project](../)
 
-We kept the pretrained diffusion network frozen and learned to choose input noise. We evaluated training runs separately and checked early termination rates and returns in the lowest-scoring 20% of episodes before selecting a checkpoint.
+We kept the pretrained diffusion network frozen and learned to choose its input noise. We evaluated DSRL on its own policies, independently of the [DPPO fine-tuning study](../dp-dppo/walker2d/).
 
-This experiment used its own candidate policies. The [DPPO experiment](../dp-dppo/walker2d/) fine-tuned a separate policy.
+## Results on the team poster
 
-## Repository contents
+| Study | Evaluation | Mean return change across training seeds |
+| --- | --- | ---: |
+| [80,000 more training steps](runs/online_continuation_confirmation/analysis/Online_Continuation_Confirmation_Findings.md) | 100 new matched pairs per seed. Mean return improved on one of three seeds. | −43.74 |
+| [Exploratory checkpoint selection](runs/risk_checkpoint_selection_exploratory/analysis/Risk_Checkpoint_Selection_Findings.md) | 1,800 validation and 1,200 test episodes. The rule selected the 80k checkpoint on seeds 2 and 4 and kept the original on seed 3. | +75.43 |
 
-- Training and evaluation scripts, frozen protocols, upstream DSRL code, episode-level results, integrity checks, and analysis figures are stored directly in this directory.
-- `deliverables/dsrl_reliability_audit/` contains research conclusions, abstracts, speaker guides, and the final 10-page PBL presentation.
-- `deliverables/team3_integrated/` contains the integrated Team 3 abstract and presentation materials.
-- `research/` contains locomotion research direction and DPPO / DSRL comparison notes.
+Return is the sum of rewards in an episode. The selection rule considers early stops and returns in the worst 20% of episodes. The two studies used different evaluation panels. Their changes each compare against the source policy within that study. Confirmation on new training seeds 5–7 remains open.
 
-Large model checkpoints, replay buffers, local credentials, private meeting records, and desktop working copies are not included. Machine-specific paths in this public export are placeholders; numerical results and checkpoint hashes are unchanged.
+From the team repository root, `python scripts/check_results.py` reads the saved episode results for both studies. A working simulator and trained weights are unnecessary for this check.
 
-New-training-seed confirmation for seeds 5, 6, and 7 is still in progress. No completed result is claimed for that confirmation.
+## Research archive
+
+- [Runs and analyses](runs/) include the training protocols, episode records and figures.
+- [DSRL report and slides](deliverables/dsrl_reliability_audit/) cover the separate actor and critic experiments below.
+- [Earlier team drafts](deliverables/team3_integrated/) predate the four-contributor poster.
+- [Research notes](research/) give background on the project.
+
+Large model checkpoints and replay buffers are omitted. The training commands below document the original environment and require a separate workspace.
 
 ---
 
-# More Updates, Less Reliability?
+## More Updates, Less Reliability?
 
-## A controlled multi-seed audit of actor and critic training in DSRL
+**A controlled multi-seed audit of actor and critic training in DSRL**
 
 This project studies whether additional optimization of a single DSRL-NA module improves deployed walking reliability. Using three independent training seeds in MuJoCo Walker2D, we isolate action-critic continuation and noise-actor optimization, evaluate original K=1 deployment and an added K=4 candidate-selection intervention, and release protocols, code, raw per-episode results, validation files, figures, and a rendered comparison video.
 
@@ -115,7 +122,11 @@ K=4 samples four action chunks and selects `argmax_i min(Q1(s, ai), Q2(s, ai))`.
 └── Actor_Dose_Multiseed_Findings.md
 ```
 
-## Installation
+## Original training environment
+
+The following commands assume a separate Linux workspace. In that workspace `cloud_setup.sh` expects an independent DSRL Git clone at `./dsrl/.git` beside the script, plus the local `uv` executable. The team checkout contains an `upstream/` export. Running setup directly in this directory will fail the clone check.
+
+Keep the published results intact. Both training launchers stop if their destination already exists. Prepare a fresh workspace with the scripts and dependencies before attempting a rerun. The archive already contains `runs/critic_continuation_multiseed/` and `runs/actor_dose_multiseed/`.
 
 The tested environment is Linux with CUDA, MuJoCo 2.1, D4RL, Python 3.10, and an RTX 5090. The upstream DSRL/DPPO code and the required pretrained DPPO checkpoint and normalization files must be available. The base-policy configuration uses:
 
@@ -131,7 +142,7 @@ bash cloud_setup.sh
 
 The RTX 5090 setup uses a Blackwell-compatible PyTorch build rather than the upstream pinned version. This is a runtime compatibility change, not an algorithmic change.
 
-## Reproduce the experiments
+## Original actor and critic training commands
 
 Run the critic protocol first because the actor protocol uses its source checkpoints and saved replay files. Training scripts intentionally refuse to reuse an existing output directory.
 

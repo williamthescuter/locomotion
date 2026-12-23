@@ -2,7 +2,6 @@
 
 ```text
 dp-dppo/pusht/
-├── .gitignore
 ├── FILE_MANIFEST.md
 ├── README.md
 ├── RELEASE_CHECKS.md
@@ -38,11 +37,10 @@ dp-dppo/pusht/
     └── run_training.sh
 ```
 
-26 files.
+25 files in the canonical PushT package.
 
 | File | Purpose |
 | --- | --- |
-| `.gitignore` | Excludes generated evaluation outputs, datasets, environments, caches and weight files. |
 | `FILE_MANIFEST.md` | Complete tree and file-by-file inventory. |
 | `README.md` | Full English project description, results and reproduction instructions. |
 | `RELEASE_CHECKS.md` | Evidence, verification scope, external access, gaps and attribution. |

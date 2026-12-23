@@ -37,11 +37,21 @@ E20-250K exceeded Official by 19 percentage points on this panel. The paired boo
 
 ![E20 validation loss by optimizer update](figures/e20_validation_loss.png)
 
-## Pretrained model on Hugging Face
+## E20 checkpoint and access
 
-Our best-performing PushT checkpoint (E20, batch size 128, 250,000 updates) is hosted on [Hugging Face](https://huggingface.co/WilliamFeng/pusht-dp-e20-bs128-250k).
+The [E20 checkpoint](https://huggingface.co/WilliamFeng/pusht-dp-e20-bs128-250k) (batch size 128, 250,000 updates) had the highest success count on the shared panel, 78/100. The official policy had higher mean cumulative reward, 107.96 versus 87.56 for E20. See the [results table](results/formal100.csv). Access to the model weights may require permission.
 
-## Reproduction
+## Check the recorded comparisons
+
+Run this command from `dp-dppo/pusht/` with Python 3.10 or later. It only needs the standard library and [archived discordant counts](results/paired_counts.csv). No GPU, weights or simulator are required.
+
+```bash
+python analysis/paired_tests.py
+```
+
+The Holm-adjusted p-values are 0.046262 for Official versus E20-250K and 0.366234 for E20-200K versus E20-250K. The comparisons belong to different test families.
+
+## Run a policy in simulation
 
 Run from this directory on a compatible Linux environment. The historical notes report Python 3.12, LeRobot 0.7.0 and an NVIDIA CUDA environment. The dependency list records direct versions and does not lock the complete system.
 
@@ -51,7 +61,6 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 EPISODES=1 bash evaluation/evaluate.sh /path/to/exported-policy outputs/evaluation/smoke
 bash evaluation/evaluate.sh /path/to/exported-policy outputs/evaluation/extended-formal100
-python analysis/paired_tests.py
 ```
 
 Install a compatible CUDA-enabled PyTorch build using the official instructions for your platform. The smoke command is a loading and rollout check. Use a new output directory each time. The evaluation wrapper adapts the archived CLI flags and was statically checked for this release. Historical model inference used the local checkpoint path. For training, the archived shell launcher takes the original training config as its first argument and expects tmux. For continuation, preserve the corresponding optimizer, scheduler, RNG and step files alongside the weights and use the original resume configuration.

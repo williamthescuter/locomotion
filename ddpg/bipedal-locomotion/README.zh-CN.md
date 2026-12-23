@@ -18,9 +18,9 @@
 
 ## 快速开始
 
-**查看演示**　下载并解压整个仓库，在浏览器中打开根目录下的 [index.html](index.html)。页面可以离线查看每个动作的分段、切换抽样比例，并比较同一起点下的测试结果。
+**查看演示**　下载并解压整个仓库，在浏览器中打开 [ddpg/bipedal-locomotion/index.html](index.html)。页面可以离线查看每个动作的分段、切换抽样比例，并比较同一起点下的测试结果。
 
-**复算实验结果**　在仓库根目录使用 Python 3.12 执行以下命令。仅需 NumPy，无需重新训练模型。
+**复算实验结果**　从团队仓库根目录执行一次 `cd ddpg/bipedal-locomotion`，再在该目录中使用 Python 3.12 执行以下命令。仅需 NumPy，无需重新训练模型。
 
 ```bash
 python3.12 -m venv .venv

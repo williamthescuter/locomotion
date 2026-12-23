@@ -4,7 +4,7 @@
 
 ## Replication
 
-Run all commands from the repository root. The complete simulation workflow was checked on an Apple silicon Mac with Python 3.12.10 on CPU. Use the exact [simulation versions](../requirements.txt) for numerical comparisons. Small floating-point changes can alter contact timing and eventually a fall. If a different platform diverges, report the first mismatched seed, metric and dependency versions.
+Run `cd ddpg/bipedal-locomotion` once from the team repository root. Use this subdirectory for all commands below. The complete simulation workflow was checked on an Apple silicon Mac with Python 3.12.10 on CPU. Use the exact [simulation versions](../requirements.txt) for numerical comparisons. Small floating-point changes can alter contact timing and eventually a fall. If a different platform diverges, report the first mismatched seed, metric and dependency versions.
 
 ### Release checks
 
