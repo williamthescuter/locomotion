@@ -1,0 +1,94 @@
+{
+  "robot": "walker2d",
+  "synthetic": false,
+  "split_seed": 42,
+  "files": [
+    "walker_dp.csv.gz",
+    "walker_dppo.csv.gz"
+  ],
+  "policies": [
+    "dp_pretrained",
+    "dppo_finetuned"
+  ],
+  "numbers": {
+    "train": {
+      "episodes": 240,
+      "seeds": 120,
+      "falls": 58,
+      "timeouts": 182,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 3596,
+      "negative_windows": 199504
+    },
+    "validation": {
+      "episodes": 80,
+      "seeds": 40,
+      "falls": 24,
+      "timeouts": 56,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 1488,
+      "negative_windows": 63207
+    },
+    "test": {
+      "episodes": 80,
+      "seeds": 40,
+      "falls": 25,
+      "timeouts": 55,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 1550,
+      "negative_windows": 65614
+    }
+  },
+  "history_s": 0.2,
+  "horizon_s": 0.5,
+  "minimum_lead_s": 0.1,
+  "rearm_s": 0.25,
+  "validation_false_alarms_per_min": 2.0,
+  "features": {
+    "A": [
+      "height_m"
+    ],
+    "B": [
+      "height_m",
+      "tilt_rad"
+    ],
+    "C": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps"
+    ],
+    "D": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps",
+      "tilt_rate_rad_s"
+    ],
+    "E": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps",
+      "tilt_rate_rad_s",
+      "change_height_m",
+      "change_tilt_rad",
+      "change_forward_mps",
+      "change_vertical_mps",
+      "change_tilt_rate_rad_s"
+    ]
+  },
+  "regression": {
+    "solver": "lbfgs",
+    "max_iter": 1500,
+    "C": 1.0
+  },
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "notes": [
+    "Test false alarms exceeded the validation target for C."
+  ]
+}

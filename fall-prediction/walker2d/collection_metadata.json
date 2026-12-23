@@ -1,0 +1,92 @@
+{
+  "checkpoints": {
+    "dp_pretrained": {
+      "branch": "ema",
+      "bytes": 4565995,
+      "epoch": 3000,
+      "file": "state_3000.pt",
+      "sha256": "1a650d5d882c78cfef1d753c532c0bdbced054738b0076efe6ce29d088681fa0"
+    },
+    "dppo_finetuned": {
+      "branch": "model",
+      "bytes": 5107791,
+      "file": "state_999.pt",
+      "itr": 999,
+      "sha256": "591515604b4d1c9b6415d8eefbc9791972372705f5788d1aff20f16311281fce",
+      "strict": true
+    }
+  },
+  "collection": "W01",
+  "dppo_commit": "dc8e0c9edce7ac2b2ff112abe460e1c21b0b3bdc",
+  "dppo_version": "v0.6",
+  "dt_s": 0.008,
+  "end_field": "Only the final row is labeled.",
+  "environment": {
+    "auto_reset": false,
+    "default_reset": true,
+    "dt_s": 0.008,
+    "frame_skip": 4,
+    "health_open_intervals": {
+      "angle_rad": [
+        -1,
+        1
+      ],
+      "height_m": [
+        0.8,
+        2
+      ]
+    },
+    "id": "walker2d-medium-v2",
+    "limit": 1000,
+    "termination": "unhealthy before reset takes priority at limit; healthy limit is truncation; inconsistent flags require review"
+  },
+  "events_take_precedence_over_timeout": true,
+  "first_seed": 91001,
+  "inference": {
+    "act_steps": 4,
+    "action_dim": 6,
+    "batch_size": 1,
+    "class": "model.diffusion.diffusion_ppo.PPODiffusion",
+    "cond_steps": 1,
+    "denoising_steps": 20,
+    "deterministic": true,
+    "eval": true,
+    "ft_denoising_steps": 10,
+    "grad": false,
+    "horizon_steps": 4,
+    "init_seed": 42,
+    "net_calls_per_plan": 30,
+    "obs_dim": 17,
+    "optimization_steps": 0,
+    "randn_clip_value": 3,
+    "sampler": "DDPM",
+    "use_base_policy": false
+  },
+  "last_seed": 91200,
+  "logged_start": "One time-zero reset row per episode",
+  "logging": "Postprocess the new raw reset and scalar step logs via EpisodeLog. No interpolation or extra controls.",
+  "mujoco_version": "2.1.0",
+  "normalization_sha256": "7d103b793b591081947fca807ae13c2752bd6964621374101f5a89a19346ae16",
+  "paired_sampling": "sample_seed = reset seed + 100000. GPU draws matched through the last common action block.",
+  "pairs": 200,
+  "policy_updates": 0,
+  "previous_evaluation_reused": false,
+  "purpose": "Paired raw trajectories for early warning research",
+  "simulation": {
+    "d4rl": "1.1",
+    "engine_version": 210,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gym": "0.22.0",
+    "mujoco_py": "2.1.2.14",
+    "numpy": "1.26.4",
+    "python": "3.10.22",
+    "torch": "2.7.1+cu128"
+  },
+  "synthetic": false,
+  "tags": {
+    "fall": "height <= 0.8 m or absolute pitch >= 1 rad",
+    "other": "height >= 2 m without a fall trigger",
+    "timeout": "healthy after control 1000"
+  },
+  "training_seed_of_finetuned_policy": 8501
+}

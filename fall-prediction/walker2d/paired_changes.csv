@@ -1,0 +1,6 @@
+before,after,gained_timely,lost_timely,both_timely,median_paired_lead_change_ms,false_alert_count_change
+A,B,2,1,18,-8.0,-1
+B,C,4,2,18,180.0,18
+C,D,0,3,19,0.0,-6
+D,E,0,0,19,0.0,-4
+A,E,4,4,15,144.0,7

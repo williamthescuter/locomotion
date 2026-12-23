@@ -1,0 +1,44 @@
+{
+  "humanoid": {
+    "model": "E",
+    "rule": "Most timely validation detections, then fewer false alarms, longer median lead and fewer inputs",
+    "validation": {
+      "experiment": "E",
+      "inputs": "10",
+      "features": "height_m + tilt_rad + forward_mps + vertical_mps + tilt_rate_rad_s + change_height_m + change_tilt_rad + change_forward_mps + change_vertical_mps + change_tilt_rate_rad_s",
+      "score_threshold": "0.8391353072088582",
+      "timely": "38",
+      "falls": "40",
+      "timely_percent": "95.0",
+      "median_timely_lead_ms": "225.0",
+      "late_only": "2",
+      "missed": "0",
+      "false_alerts": "1",
+      "background_minutes": "1.84275",
+      "false_alarms_per_min": "0.542667",
+      "average_precision": "0.875951"
+    },
+    "purpose": "Example and demonstration only; all A-E test results remain reported"
+  },
+  "walker2d": {
+    "model": "D",
+    "rule": "Most timely validation detections, then fewer false alarms, longer median lead and fewer inputs",
+    "validation": {
+      "experiment": "D",
+      "inputs": "5",
+      "features": "height_m + tilt_rad + forward_mps + vertical_mps + tilt_rate_rad_s",
+      "score_threshold": "0.5889595321249773",
+      "timely": "21",
+      "falls": "24",
+      "timely_percent": "87.5",
+      "median_timely_lead_ms": "280.0",
+      "late_only": "0",
+      "missed": "3",
+      "false_alerts": "7",
+      "background_minutes": "8.4276",
+      "false_alarms_per_min": "0.830604",
+      "average_precision": "0.778893"
+    },
+    "purpose": "Example and demonstration only; all A-E test results remain reported"
+  }
+}

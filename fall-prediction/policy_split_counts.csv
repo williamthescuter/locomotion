@@ -1,0 +1,10 @@
+robot,policy,split,episodes,seeds,falls,timeouts,other,too_short_for_timely_warning,positive_windows,negative_windows
+humanoid,ddpg_E_135000,train,120,120,120,0,0,0,3960,20760
+humanoid,ddpg_E_135000,validation,40,40,40,0,0,0,1320,7371
+humanoid,ddpg_E_135000,test,40,40,40,0,0,0,1320,6926
+walker2d,dp_pretrained,train,120,120,57,63,0,0,3534,90537
+walker2d,dppo_finetuned,train,120,120,1,119,0,0,62,108967
+walker2d,dp_pretrained,validation,40,40,23,17,0,0,1426,27494
+walker2d,dppo_finetuned,validation,40,40,1,39,0,0,62,35713
+walker2d,dp_pretrained,test,40,40,25,15,0,0,1550,29094
+walker2d,dppo_finetuned,test,40,40,0,40,0,0,0,36520

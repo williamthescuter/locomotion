@@ -1,0 +1,75 @@
+{
+  "humanoid": {
+    "sources": [
+      {
+        "file": "humanoid_ddpg.csv.gz",
+        "bytes": 7392011,
+        "sha256": "5839a2e517840205f347578a53d4ab12ae672cc8f3c0b12ffd7a28d3c217384a"
+      }
+    ],
+    "counts": {
+      "episodes": 200,
+      "seeds": 200,
+      "falls": 200,
+      "timeouts": 0,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 6600,
+      "negative_windows": 35057
+    },
+    "rows": 44657,
+    "policies": {
+      "ddpg_E_135000": {
+        "episodes": 200,
+        "endings": {
+          "fall": 200
+        }
+      }
+    },
+    "all_seed_groups_stay_in_one_split": true,
+    "sampling_interval_s": 0.015
+  },
+  "walker2d": {
+    "sources": [
+      {
+        "file": "walker_dp.csv.gz",
+        "bytes": 23985801,
+        "sha256": "45b4803ec87dde3371212d7d9b164f1104c4ce90a4fa308d49f8abf7248fc517"
+      },
+      {
+        "file": "walker_dppo.csv.gz",
+        "bytes": 29427799,
+        "sha256": "cf225ffe834d5c43d8785964fc301e8a38f449e59ea03b791c373a49cdba97b1"
+      }
+    ],
+    "counts": {
+      "episodes": 400,
+      "seeds": 200,
+      "falls": 107,
+      "timeouts": 293,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 6634,
+      "negative_windows": 328325
+    },
+    "rows": 363525,
+    "policies": {
+      "dp_pretrained": {
+        "episodes": 200,
+        "endings": {
+          "fall": 105,
+          "timeout": 95
+        }
+      },
+      "dppo_finetuned": {
+        "episodes": 200,
+        "endings": {
+          "timeout": 198,
+          "fall": 2
+        }
+      }
+    },
+    "all_seed_groups_stay_in_one_split": true,
+    "sampling_interval_s": 0.008
+  }
+}

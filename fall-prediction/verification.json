@@ -1,0 +1,12 @@
+{
+  "humanoid": {
+    "model_episode_checks": 200,
+    "eligible_score_checks": 41230,
+    "online_and_offline_alerts_match": true
+  },
+  "walker2d": {
+    "model_episode_checks": 400,
+    "eligible_score_checks": 335820,
+    "online_and_offline_alerts_match": true
+  }
+}

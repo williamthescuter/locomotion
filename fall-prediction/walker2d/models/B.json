@@ -1,0 +1,62 @@
+{
+  "features": [
+    "height_m",
+    "tilt_rad",
+    "forward_mps",
+    "vertical_mps",
+    "tilt_rate_rad_s",
+    "change_height_m",
+    "change_tilt_rad",
+    "change_forward_mps",
+    "change_vertical_mps",
+    "change_tilt_rate_rad_s"
+  ],
+  "active_features": [
+    "height_m",
+    "tilt_rad"
+  ],
+  "mean": [
+    1.1974923660399983,
+    0.3506503719039418,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    0.08638567739791388,
+    0.1399839194716672,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "weights": [
+    -0.8366067877179065,
+    0.5679091625532009,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bias": -4.912892695245954,
+  "robot": "walker2d",
+  "experiment": "B",
+  "threshold": 0.1892121401645285,
+  "synthetic": false,
+  "history": 0.2,
+  "horizon": 0.5,
+  "rearm": 0.25
+}

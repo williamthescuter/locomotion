@@ -1,0 +1,93 @@
+{
+  "robot": "humanoid",
+  "synthetic": false,
+  "split_seed": 42,
+  "files": [
+    "humanoid_ddpg.csv.gz"
+  ],
+  "policies": [
+    "ddpg_E_135000"
+  ],
+  "numbers": {
+    "train": {
+      "episodes": 120,
+      "seeds": 120,
+      "falls": 120,
+      "timeouts": 0,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 3960,
+      "negative_windows": 20760
+    },
+    "validation": {
+      "episodes": 40,
+      "seeds": 40,
+      "falls": 40,
+      "timeouts": 0,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 1320,
+      "negative_windows": 7371
+    },
+    "test": {
+      "episodes": 40,
+      "seeds": 40,
+      "falls": 40,
+      "timeouts": 0,
+      "other": 0,
+      "too_short_for_timely_warning": 0,
+      "positive_windows": 1320,
+      "negative_windows": 6926
+    }
+  },
+  "history_s": 0.2,
+  "horizon_s": 0.5,
+  "minimum_lead_s": 0.1,
+  "rearm_s": 0.25,
+  "validation_false_alarms_per_min": 2.0,
+  "features": {
+    "A": [
+      "height_m"
+    ],
+    "B": [
+      "height_m",
+      "tilt_rad"
+    ],
+    "C": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps"
+    ],
+    "D": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps",
+      "tilt_rate_rad_s"
+    ],
+    "E": [
+      "height_m",
+      "tilt_rad",
+      "forward_mps",
+      "vertical_mps",
+      "tilt_rate_rad_s",
+      "change_height_m",
+      "change_tilt_rad",
+      "change_forward_mps",
+      "change_vertical_mps",
+      "change_tilt_rate_rad_s"
+    ]
+  },
+  "regression": {
+    "solver": "lbfgs",
+    "max_iter": 1500,
+    "C": 1.0
+  },
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "notes": [
+    "All runs end in falls. False alarm rates cover only earlier parts of failed attempts.",
+    "Test false alarms exceeded the validation target for A, B, C, D, E."
+  ]
+}

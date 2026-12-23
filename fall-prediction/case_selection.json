@@ -1,0 +1,8 @@
+{
+  "seed": "91021",
+  "model": "D",
+  "selection": "First sorted test seed with pretrained fall and fine-tuned timeout, without inspecting alarms",
+  "pretrained_end_s": 3.552,
+  "finetuned_end_s": 8.0,
+  "score_plot": "Timeout final incomplete horizon is omitted from score evaluation. Raw state plots include terminal states for context only."
+}

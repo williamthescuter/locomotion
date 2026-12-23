@@ -1,0 +1,6 @@
+experiment,inputs,features,score_threshold,timely,falls,timely_percent,median_timely_lead_ms,late_only,missed,false_alerts,background_minutes,false_alarms_per_min,average_precision
+A,1,height_m,0.823308409878877,39,40,97.5,165.0,0,1,6,1.7315,3.465204,0.814263
+B,2,height_m + tilt_rad,0.8258583387370723,36,40,90.0,172.5,2,2,6,1.7315,3.465204,0.82003
+C,4,height_m + tilt_rad + forward_mps + vertical_mps,0.8685035995028194,35,40,87.5,180.0,3,2,7,1.7315,4.042738,0.833693
+D,5,height_m + tilt_rad + forward_mps + vertical_mps + tilt_rate_rad_s,0.864897551449735,37,40,92.5,180.0,2,1,7,1.7315,4.042738,0.835307
+E,10,height_m + tilt_rad + forward_mps + vertical_mps + tilt_rate_rad_s + change_height_m + change_tilt_rad + change_forward_mps + change_vertical_mps + change_tilt_rate_rad_s,0.8391353072088582,35,40,87.5,255.0,1,4,5,1.7315,2.88767,0.865115
